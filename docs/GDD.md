@@ -29,7 +29,6 @@ Números aprovados pelo PO para começar; ficam em `src/shared/Config/Classes.lu
 - **Laser:** 220 studs/s; procura o prédio mais perto da mira, até 350 studs de distância e 45 graus para cada lado.
 - **Bomba:** cai com o embalo do OVNI e explode num raio de 45 studs.
 - A recarga continua valendo depois de reiniciar ou trocar de OVNI.
-- Os poderes ainda não tiram vida dos prédios: isso é a M04.
 
 ## Cidade (M01)
 Gerada por código (D-002, aprovada) a partir de `src/shared/Config/Cidade.luau`. Valores atuais:
@@ -47,7 +46,7 @@ Gerada por código (D-002, aprovada) a partir de `src/shared/Config/Cidade.luau`
 | Teto do voo | 300 studs |
 | Partes | 185 |
 
-Tipos de alvo por altura (vida e pontos **provisórios**, definir na M04):
+Tipos de alvo por altura (vida e pontos aprovados pelo PO na M04):
 
 | Tipo | Altura até | Vida | Pontos | Quantos na semente 2026 |
 |---|---|---|---|---|
@@ -65,6 +64,7 @@ O jogador nasce como OVNI num dos 4 pontos do céu. O voo tem **embalo** (escolh
 | Frente, trás e lados | W A S D | Analógico esquerdo |
 | Subir / descer | Espaço / Shift esquerdo | R2 / L2 |
 | Girar a câmera | Botão direito do mouse ou setas | Analógico direito |
+| Atirar | Segurar o botão esquerdo do mouse | R1 |
 | Usar o poder | Q | X |
 | Reiniciar | Botão na tela ou menu (Esc) | Menu |
 
@@ -80,8 +80,20 @@ O jogador nasce como OVNI num dos 4 pontos do céu. O voo tem **embalo** (escolh
 
 Celular: planejado (botões na tela para voar, subir e descer), ainda não feito.
 
-## Pontuação- Pontos por alvo destruído *(valores a definir na M04)*.
-- Calculada no servidor.
+## Invasão e pontos (M04)
+O tiro vai para onde está o círculo no meio da tela. São 4 tiros por segundo, com alcance de 500 studs.
+
+| Classe | Dano de cada tiro | Dano do poder |
+|---|---|---|
+| Scout | 20 | — |
+| Hunter | 25 | Laser: 250 |
+| Destroyer | 35 | Bomba: 250 em cada prédio dentro da explosão |
+
+- Um prédio acertado mostra a vida; quando ela acaba, ele desaba. Os pontos vão para **quem derruba**.
+- **Rodada:** 3 minutos. Começa quando alguém escolhe um OVNI e acaba antes se a cidade inteira cair.
+- **Placar:** 15 segundos, em ordem de pontos. Nesse tempo os tiros não valem.
+- Depois a cidade volta inteira, os pontos zeram e todos voltam para o céu.
+- Vida, dano, pontos e tempo são calculados no servidor. Números em `src/shared/Config/Invasao.luau`, `Classes.luau` e `Cidade.luau`.
 
 ## Defesa da cidade
 - Torres antiaéreas e outras defesas *(a definir na M05)*.

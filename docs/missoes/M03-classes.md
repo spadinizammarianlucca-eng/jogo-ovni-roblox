@@ -2,7 +2,8 @@
 
 - **Issue:** #4
 - **Branch:** `m03-classes`
-- **Status:** Em revisão — aguarda o PO jogar e aprovar
+- **PR:** #15
+- **Status:** Concluída — PR #15 aprovado pelo PO e juntado em 2026-12-23
 
 ## Resultado
 - Classes num módulo de dados: `src/shared/Config/Classes.luau`. Regras e validação em `src/shared/Classes/Regras.luau` (puro).

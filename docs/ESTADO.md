@@ -1,18 +1,26 @@
 # Estado do projeto
 
 ## Agora
-- **Missão atual:** M03 — Classes de OVNI (#4)
-- **Branch:** `m03-classes`
-- **Situação:** classes, escolha e poderes prontos e testados no Studio pelo Claude; aguarda o PO jogar e aprovar
-- **Próxima missão:** M04 — Invasão e pontos (#5), após o merge da M03
+- **Missão atual:** M04 — Invasão e pontos (#5)
+- **Branch:** `m04-invasao`
+- **Situação:** tiro, prédios que caem, pontos, rodada e placar prontos e testados no Studio pelo Claude; aguarda o PO jogar e aprovar
+- **Próxima missão:** M05 — Defesa da cidade (#6), após o merge da M04
 - **Bloqueios:** nenhum
-- **Decisões pendentes:** aprovação da M03 e do PR #13
+- **Decisões pendentes:** aprovação da M04 e do PR #13
 
 ## Checkpoints
 <!-- Mais recente no topo. Formato: data — missão — o que mudou — testado/não testado — próximo passo -->
 
-### 2026-12-23 — M03
-- Três classes (Scout, Hunter, Destroyer) com os números aprovados pelo PO, tela de escolha, poder na tecla Q e recarga.
+### 2026-12-23 — M04
+- Tiro normal, prédios que perdem vida e desabam, pontos, rodada de 3 minutos e placar, com os números aprovados pelo PO.
+- A câmera subiu um pouco, para o OVNI não tampar a mira.
+- **Testado / não testado:** ver docs/missoes/M04-invasao-e-pontos.md.
+- **Próximo passo:** PO jogar uma rodada e dizer se aprova.
+
+### 2026-12-23 — M03 concluída
+- PR #15 aprovado pelo PO e juntado na `main`; issue #4 fechada.
+
+### 2026-12-23 — M03- Três classes (Scout, Hunter, Destroyer) com os números aprovados pelo PO, tela de escolha, poder na tecla Q e recarga.
 - **Testado / não testado:** ver docs/missoes/M03-classes.md.
 - **Próximo passo:** PO jogar com as três classes e dizer se aprova.
 
