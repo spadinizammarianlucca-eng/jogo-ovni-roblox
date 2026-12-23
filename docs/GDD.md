@@ -18,6 +18,7 @@ O jogador é um **OVNI** que invade uma cidade. Voa sobre ruas e prédios, ataca
 ## Classes
 | OVNI | Velocidade | Vida | Dano do tiro | Poder | Recarga |
 |---|---|---|---|---|---|
+| **Sem listra** | | | | | |
 | Recruta | 80 | 100 | 25 | Laser (250) | 6 s |
 | Vigia | 110 | 70 | 20 | Invisível por 5 s | 15 s |
 | Estrela | 105 | 75 | 20 | Invisível por 5 s | 14 s |
@@ -29,15 +30,22 @@ O jogador é um **OVNI** que invade uma cidade. Voa sobre ruas e prédios, ataca
 | Aranha | 60 | 160 | 30 | Bomba, raio 45 | 12 s |
 | Canhão | 55 | 170 | 35 | Laser (350) | 8 s |
 | Cargueiro | 55 | 180 | 35 | Bomba, raio 45 | 12 s |
+| **1 listra** | | | | | |
+| Falcão | 105 | 95 | 28 | Laser (250) | 5 s |
+| Caçador | 95 | 110 | 34 | Invisível por 5 s | 12 s |
+| Garra | 85 | 130 | 32 | Invisível por 6 s | 14 s |
+| Bombardeiro | 80 | 125 | 26 | Bomba, raio 45 | 8 s |
+| Vulcão | 70 | 150 | 36 | Laser (400) | 8 s |
+| Aríete | 60 | 175 | 38 | Bomba, raio 50 | 11 s |
 
-Da M08; os números aguardam a aprovação do PO e ficam em `src/shared/Config/Classes.luau`. Substituem o Scout, o Hunter e o Destroyer. São o grupo "sem listra"; faltam os de 1, 3 e 5 listras.
+Os números ficam em `src/shared/Config/Classes.luau`. Os sem listra são da M08, aprovada; os de 1 listra são da M09 e aguardam a aprovação do PO. As listras acesas no capacete mostram o grupo. Faltam os de 3 e 5 listras.
 
 - **Modelos:** feitos no Blender pelos programas da pasta `arte/`, com rosto de robô e nomes nossos. Cada um tem três malhas (Escuro, Metal e Luz) enviadas à conta do PO no Roblox; os números delas ficam em `arte/malhas.json`. Se um modelo não carregar, aparece um disco simples.
 - **Caixa de colisão:** igual para todos, 11 × 4 × 11 studs. As pontas dos modelos maiores passam dela.
 - A escolha aparece ao entrar e no botão **Trocar OVNI**. Subir, descer e acelerar mudam na mesma proporção da velocidade.
 - **Invisível:** os outros não veem o OVNI; o dono vê um fantasma.
 - **Laser:** 220 studs/s; procura o prédio mais perto da mira, até 350 studs de distância e 45 graus para cada lado.
-- **Bomba:** cai com o embalo do OVNI e explode num raio de 35 a 45 studs, conforme o OVNI.
+- **Bomba:** cai com o embalo do OVNI e explode num raio de 35 a 50 studs, conforme o OVNI.
 - A recarga continua valendo depois de reiniciar ou trocar de OVNI.
 
 ## Cidade (M01)

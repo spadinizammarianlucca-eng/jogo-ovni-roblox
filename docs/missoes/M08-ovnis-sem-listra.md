@@ -3,7 +3,7 @@
 - **Issue:** #21
 - **Branch:** `m08-ovnis-sem-listra`
 - **PR:** #22
-- **Status:** Em revisão — aguarda o PO jogar e aprovar
+- **Status:** Concluída — PR #22 aprovado pelo PO e juntado em 2026-12-24
 
 ## Resultado
 - `arte/`: programas que montam os 11 OVNIs no Blender 4.4.3 e geram `Config/Modelos.luau`.
@@ -18,7 +18,7 @@ No Windows, com Lune 0.10.4 e Rojo 7.5.1:
 - `lune run tests/rodar.luau`: **118/118 passaram**. `rojo build`: gerou o place.
 
 No Roblox Studio (Windows), pelo Claude via MCP, com Play e 1 jogador:
-- Os 11 modelos carregam e, vestidos no OVNI, têm o tamanho e a posição do Blender.
+- Os 11 modelos carregam e, vestidos no OVNI, têm o tamanho e a posição do Blender. **Correção (M09):** o lado das peças não foi conferido e estava errado; ver #24.
 - O OVNI fica virado para a câmera em todas as direções testadas (desvio de 0,0 grau).
 - Escolher pelo cartão e pelo botão Jogar, voltar depois de explodir, e a explosão tirando o modelo inteiro da tela.
 - Invisível, laser, tiro e bomba. Uma bomba do Cargueiro derrubou 3 prédios.
