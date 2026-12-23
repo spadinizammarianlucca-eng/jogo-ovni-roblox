@@ -6,10 +6,21 @@ Só o PO muda uma decisão para Aprovada/Rejeitada.
 ---
 
 ## D-001 — Código em `src/` sincronizado com o Studio via Rojo
-- **Status:** Proposta
+- **Status:** Aprovada (PO, 2026-12-23)
 - **Data:** 2026-12-23
 - **Issue:** #8
 - **Contexto:** o desenvolvedor (Claude Code) trabalha com arquivos e Git, sem acesso ao Roblox Studio. É preciso que o código seja revisável em PR e verificável em CI.
-- **Proposta:** todo o código Luau fica em `src/` no repositório e é sincronizado com o Studio usando Rojo (`default.project.json` a criar quando aprovado). Formatação com StyLua, verificada no CI.
+- **Proposta:** todo o código Luau fica em `src/` no repositório e é sincronizado com o Studio usando Rojo (`default.project.json`, criado na M01). Formatação com StyLua, verificada no CI.
 - **Consequências:** o PO precisa instalar Rojo e o plugin do Studio. Mapa e modelos grandes podem ficar no place do Studio; definir na M01.
 - **Alternativas:** editar scripts direto no Studio (sem revisão em PR nem CI).
+
+---
+
+## D-002 — Cidade base gerada por código a partir de configuração
+- **Status:** Aprovada (PO, 2026-12-23)
+- **Data:** 2026-12-23
+- **Issue:** #10
+- **Contexto:** a M01 precisa de uma cidade. Construí-la à mão no Studio deixaria o mapa fora do Git e sem revisão em PR (contra o espírito da D-001), e o desenvolvedor não tem o Studio.
+- **Proposta:** o servidor gera a cidade ao iniciar, a partir de `src/shared/Config/Cidade.luau`. O cálculo do layout fica em `src/shared/Cidade/Layout.luau`, um módulo puro e determinístico (semente fixa) testado com Lune; `src/server/Cidade/Construtor.luau` transforma o layout em partes no Workspace.
+- **Consequências:** visual inicial simples (blocos); a cidade só aparece ao dar Play. Arte detalhada pode vir depois por cima do mesmo layout (híbrido).
+- **Alternativas:** cidade feita à mão no Studio; híbrido desde já.

@@ -1,0 +1,47 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+env:
+  STYLUA_VERSAO: "2.0.2"
+  LUNE_VERSAO: "0.10.4"
+  ROJO_VERSAO: "7.5.1"
+
+jobs:
+  stylua:
+    name: StyLua
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: JohnnyMorganz/stylua-action@v4
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+          version: v${{ env.STYLUA_VERSAO }}
+          args: --check src/ tests/
+
+  testes:
+    name: Testes (Lune)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Instalar Lune
+        run: |
+          curl -sSL -o lune.zip "https://github.com/lune-org/lune/releases/download/v${LUNE_VERSAO}/lune-${LUNE_VERSAO}-linux-x86_64.zip"
+          unzip -q lune.zip -d "$HOME/bin" && chmod +x "$HOME/bin/lune"
+          echo "$HOME/bin" >> "$GITHUB_PATH"
+      - run: lune run tests/rodar.luau
+
+  rojo:
+    name: Build (Rojo)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Instalar Rojo
+        run: |
+          curl -sSL -o rojo.zip "https://github.com/rojo-rbx/rojo/releases/download/v${ROJO_VERSAO}/rojo-${ROJO_VERSAO}-linux-x86_64.zip"
+          unzip -q rojo.zip -d "$HOME/bin" && chmod +x "$HOME/bin/rojo"
+          echo "$HOME/bin" >> "$GITHUB_PATH"
+      - run: rojo build default.project.json -o jogo.rbxl

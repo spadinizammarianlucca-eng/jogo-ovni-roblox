@@ -1,18 +1,52 @@
 # Estado do projeto
 
 ## Agora
-- **Missão atual:** M00 — Organização do projeto (#1)
-- **Branch:** `m00-organizacao`
-- **Situação:** PR aberto, aguardando aprovação do PO
-- **Próxima missão:** M01 — Cidade base (#2), após o merge da M00
+- **Missão atual:** M01 — Cidade base (#2)
+- **Branch:** `m01-cidade-base`
+- **Situação:** PR aberto; o Claude rodou a M01 no Studio e funcionou. Aguarda o PO confirmar e aprovar
+- **Próxima missão:** M02 — Voo do OVNI (#3), após o merge da M01
 - **Bloqueios:** nenhum
-- **Decisões pendentes:** D-001 (Rojo) — aguarda aprovação (#8)
+- **Decisões pendentes:** layout da cidade e merge do PR #11
 
 ## Checkpoints
 <!-- Mais recente no topo. Formato: data — missão — o que mudou — testado/não testado — próximo passo -->
+
+### 2026-12-23 — D-002 aprovada
+- O PO aprovou a D-002 (cidade gerada por código). A issue #10 fecha com o merge do PR #11.
+- Só documentos mudaram; nada novo para testar.
+- **Próximo passo:** PO aprovar o layout e o merge do PR #11; decidir sobre o PR #13.
+
+### 2026-12-23 — M01 rodada no Roblox Studio
+- MCP oficial do Studio ligado ao Claude no computador do PO; Git instalado e projeto clonado.
+- **Testado (pelo Claude, via MCP, com Play no Studio):** a cidade é construída e o personagem anda nela. Detalhes em docs/missoes/M01-cidade-base.md.
+- **Não testado:** celular, vários jogadores e confirmação do PO.
+- UFO INVASION não foi aberto nem alterado.
+- **Próximo passo:** PO olhar a cidade e decidir sobre o layout, a D-002 (#10), o PR #13 e o PR #11.
+
+### 2026-12-23 — Mudança para sessão local
+- O trabalho continua numa sessão do Claude Code **no computador do PO** (modo Local), para ligar o Roblox Studio ao Claude pelo servidor MCP oficial do Studio.
+- Pendente: ligar o MCP do Studio; testar a M01 (PR #11) no Studio; aprovação do PR #13, da D-002 (#10) e do PR #11.
+- Cuidado: o MCP mexe no jogo aberto no Studio. O UFO INVASION tem que estar fechado.
+
+### 2026-12-23 — Tarefa #12 (instruções simples) + teste da M01
+- Pedido do responsável: o PO tem 12 anos; instruções sempre simples, com links e onde clicar. Regra no CLAUDE.md, guia `docs/COMO-TESTAR.md` e modelo de PR (PR #13).
+- Esta sessão não pode criar releases no GitHub. Os arquivos de teste ficam na branch `testes`.
+- Arquivo da M01: https://github.com/spadinizammarianlucca-eng/jogo-ovni-roblox/raw/testes/jogo-m01.rbxl. **Testado:** o link baixa (200) e o arquivo é idêntico ao gerado. **Não testado:** abrir no Studio.
+- **Próximo passo:** PO testar a M01 seguindo o guia; aprovar PR #13, layout, D-002 e PR #11.
+
+### 2026-12-23 — M01
+- `default.project.json` (Rojo): `src/shared` → ReplicatedStorage.Shared, `src/server` → ServerScriptService.Server.
+- Cidade gerada por código: configuração, gerador de layout puro, construtor no servidor, script `Main`.
+- Testes com Lune em `tests/` e CI com três jobs: StyLua, testes (Lune) e build (Rojo). Os três passaram no PR #11.
+- D-001 aprovada; D-002 proposta (#10).
+- **Testado / não testado:** ver docs/missoes/M01-cidade-base.md.
+- **Próximo passo:** PO testar no Studio, aprovar o layout e a D-002, e aprovar o merge.
+
+### 2026-12-23 — M00 concluída
+- PR #9 aprovado pelo PO e mergeado na `main`; issue #1 fechada.
+- D-001 (Rojo) aprovada pelo PO; issue #8 fechada.
 
 ### 2026-12-23 — M00
 - Criados README.md, CLAUDE.md, docs (ESTADO, GDD, BACKLOG, DECISOES, missoes/), modelos de issue/PR, CI com StyLua, `stylua.toml`.
 - No GitHub: labels, milestone **MVP**, issues #1–#7 (missões) e #8 (decisão D-001).
 - **Testado:** ver docs/missoes/M00-organizacao.md.
-- **Próximo passo:** PO revisar e aprovar o PR da M00 e a decisão D-001.
