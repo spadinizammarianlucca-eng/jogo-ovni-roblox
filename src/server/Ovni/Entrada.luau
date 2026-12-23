@@ -3,16 +3,26 @@
 -- O nascimento automático está desligado no projeto: assim ninguém aparece antes de a cidade existir.
 
 local Players = game:GetService("Players")
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local StarterPlayer = game:GetService("StarterPlayer")
 
 local Modelo = require(script.Parent.Modelo)
+
+-- Espera mínima entre dois pedidos de reiniciar do mesmo jogador, em segundos.
+local ESPERA_REINICIO = 2
 
 local Entrada = {}
 
 function Entrada.iniciar(pontos: { Vector3 })
 	Modelo.criar().Parent = StarterPlayer
 
+	-- O cliente só pede para reiniciar; quem faz é o servidor (ver Shared/Interface/Reiniciar).
+	local pedido = Instance.new("RemoteEvent")
+	pedido.Name = "PedirReinicio"
+	pedido.Parent = ReplicatedStorage
+
 	local proximo = 0
+	local ultimoPedido: { [Player]: number } = {}
 	local nascer: (Player) -> ()
 
 	local function aoNascer(jogador: Player, personagem: Model)
@@ -36,7 +46,10 @@ function Entrada.iniciar(pontos: { Vector3 })
 	end
 
 	function nascer(jogador: Player)
-		jogador:LoadCharacterAsync()
+		local ok, erro = pcall(jogador.LoadCharacterAsync, jogador)
+		if not ok and jogador.Parent then
+			warn(`[OVNI] não consegui criar o OVNI de {jogador.Name}: {erro}`)
+		end
 	end
 
 	local function aoEntrar(jogador: Player)
@@ -46,6 +59,17 @@ function Entrada.iniciar(pontos: { Vector3 })
 		nascer(jogador)
 	end
 
+	pedido.OnServerEvent:Connect(function(jogador)
+		local agora = os.clock()
+		if agora - (ultimoPedido[jogador] or -math.huge) < ESPERA_REINICIO then
+			return
+		end
+		ultimoPedido[jogador] = agora
+		nascer(jogador)
+	end)
+	Players.PlayerRemoving:Connect(function(jogador)
+		ultimoPedido[jogador] = nil
+	end)
 	Players.PlayerAdded:Connect(aoEntrar)
 	for _, jogador in Players:GetPlayers() do
 		task.spawn(aoEntrar, jogador)

@@ -58,6 +58,7 @@ O jogador nasce como OVNI num dos 4 pontos do céu. O voo tem **embalo** (escolh
 | Frente, trás e lados | W A S D | Analógico esquerdo |
 | Subir / descer | Espaço / Shift esquerdo | R2 / L2 |
 | Girar a câmera | Botão direito do mouse ou setas | Analógico direito |
+| Reiniciar | Botão na tela ou menu (Esc) | Menu |
 
 "Frente" é para onde a câmera olha. Os números ficam em `src/shared/Config/Voo.luau`:
 

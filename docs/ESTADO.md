@@ -3,7 +3,7 @@
 ## Agora
 - **Missão atual:** M02 — Voo do OVNI (#3)
 - **Branch:** `m02-voo`
-- **Situação:** voo pronto e testado no Studio pelo Claude; aguarda o PO voar e aprovar
+- **Situação:** voo pronto e testado no Studio pelo Claude; PR #14 aberto; o PO aprovou o embalo; aguarda aprovação do merge
 - **Próxima missão:** M03 — Classes de OVNI (#4), após o merge da M02
 - **Bloqueios:** nenhum
 - **Decisões pendentes:** aprovação da M02 e do PR #13
@@ -15,7 +15,8 @@
 - OVNI no lugar do personagem, voo com embalo (escolha do PO), limites do mapa, câmera e renascimento.
 - D-003 (o servidor manda no movimento) aprovada pelo PO.
 - **Testado / não testado:** ver docs/missoes/M02-voo.md.
-- **Próximo passo:** PO voar no Studio, dizer se o embalo está bom e aprovar.
+- O PO voou e aprovou o embalo. Achou um defeito no reiniciar pelo Esc: corrigido e testado.
+- **Próximo passo:** PO aprovar o merge do PR #14.
 
 ### 2026-12-23 — M01 concluída
 - PR #11 aprovado pelo PO e juntado na `main`; issues #2 e #10 fechadas.
