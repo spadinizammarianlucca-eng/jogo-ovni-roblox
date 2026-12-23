@@ -1,15 +1,23 @@
 # Estado do projeto
 
 ## Agora
-- **Missão atual:** M06 — HUD e progresso salvo (#7)
-- **Branch:** `m06-progresso`
-- **Situação:** progresso salvo pronto e testado no Studio com o DataStore de verdade; aguarda o PO jogar e aprovar
-- **Próxima missão:** nenhuma; a M06 é a última do MVP. O PO escolhe o que vem depois
+- **Missão atual:** M07 — Cidade mais bonita (#19)
+- **Branch:** `m07-cidade-bonita`
+- **Situação:** cidade enfeitada e testada no Studio; aguarda o PO jogar e aprovar
+- **Próxima missão:** o PO escolhe
 - **Bloqueios:** nenhum
-- **Decisões pendentes:** aprovação da M06 e do PR #13
+- **Decisões pendentes:** aprovação da M07 e do PR #13
 
 ## Checkpoints
 <!-- Mais recente no topo. Formato: data — missão — o que mudou — testado/não testado — próximo passo -->
+
+### 2026-12-23 — M07
+- Janelas, telhados, ruas enfeitadas e céu de começo da noite (horário escolhido pelo PO). Lugar, tamanho, vida e pontos dos prédios não mudaram.
+- **Testado / não testado:** ver docs/missoes/M07-cidade-bonita.md.
+- **Próximo passo:** PO jogar uma rodada e dizer se aprova.
+
+### 2026-12-23 — M06 concluída
+- PR #18 aprovado pelo PO e juntado na `main`; issue #7 fechada. O MVP está completo.
 
 ### 2026-12-23 — M06
 - Recorde, totais e último OVNI salvos com DataStore; "Novo recorde!" no placar; avisos quando não dá para abrir ou salvar.

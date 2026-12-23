@@ -9,6 +9,52 @@
         "StreamingEnabled": true
       }
     },
+    "Lighting": {
+      "$properties": {
+        "Technology": "Future",
+        "LightingStyle": "Realistic",
+        "ClockTime": 17.85,
+        "GeographicLatitude": 20,
+        "Brightness": 2.5,
+        "Ambient": [0.47, 0.39, 0.55],
+        "OutdoorAmbient": [0.65, 0.53, 0.71],
+        "EnvironmentDiffuseScale": 0.5,
+        "EnvironmentSpecularScale": 0.5,
+        "ExposureCompensation": 0.3,
+        "GlobalShadows": true
+      },
+      "Sky": {
+        "$className": "Sky",
+        "$properties": {
+          "SunAngularSize": 14
+        }
+      },
+      "Atmosphere": {
+        "$className": "Atmosphere",
+        "$properties": {
+          "Density": 0.3,
+          "Offset": 0,
+          "Color": [1, 0.47, 0.31],
+          "Decay": [0.43, 0.24, 0.75],
+          "Glare": 5,
+          "Haze": 1.6
+        }
+      },
+      "Tom": {
+        "$className": "ColorCorrectionEffect",
+        "$properties": {
+          "TintColor": [1, 0.92, 0.98]
+        }
+      },
+      "Bloom": {
+        "$className": "BloomEffect",
+        "$properties": {
+          "Intensity": 0.4,
+          "Size": 18,
+          "Threshold": 1.4
+        }
+      }
+    },
     "Players": {
       "$properties": {
         "CharacterAutoLoads": false

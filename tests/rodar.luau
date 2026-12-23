@@ -7,6 +7,7 @@ local process = require("@lune/process")
 local arquivos = {
 	"./Compilacao.spec",
 	"./Layout.spec",
+	"./Decoracao.spec",
 	"./Voo.spec",
 	"./Classes.spec",
 	"./Invasao.spec",

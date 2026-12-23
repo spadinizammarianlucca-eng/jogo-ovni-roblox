@@ -3,7 +3,7 @@
 - **Issue:** #7
 - **Branch:** `m06-progresso`
 - **PR:** #18
-- **Status:** Em revisão — aguarda o PO jogar e aprovar
+- **Status:** Concluída — PR #18 aprovado pelo PO e juntado em 2026-12-23
 
 ## Resultado
 - HUD: vida (M05), pontos e tempo (M04) e recarga do poder (M03) já estavam na tela. Entraram o recorde, os totais, o último OVNI e "Novo recorde!".

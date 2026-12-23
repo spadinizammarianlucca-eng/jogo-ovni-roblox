@@ -3,18 +3,18 @@
 
 local CollectionService = game:GetService("CollectionService")
 
-local Layout = require(game:GetService("ReplicatedStorage").Shared.Cidade.Layout)
+local Shared = game:GetService("ReplicatedStorage").Shared
+local Config = require(Shared.Config.Cidade)
+local Decoracao = require(Shared.Cidade.Decoracao)
+local Layout = require(Shared.Cidade.Layout)
+local Visual = require(Shared.Config.Visual)
+
+assert(Decoracao.validar(Visual))
 
 local Construtor = {}
 
 Construtor.TAG_ALVO = "AlvoCidade"
 Construtor.TAG_SPAWN = "SpawnOVNI"
-
-local CORES_POR_TIPO: { [string]: Color3 } = {
-	Pequeno = Color3.fromRGB(196, 190, 176),
-	Medio = Color3.fromRGB(150, 160, 175),
-	Grande = Color3.fromRGB(95, 110, 130),
-}
 
 local function v3(v: Layout.Vetor): Vector3
 	return Vector3.new(v.x, v.y, v.z)
@@ -58,9 +58,10 @@ function Construtor.construir(layout: Layout.LayoutCidade, pai: Instance): Folde
 
 	local predios = pasta("Predios", cidade)
 	for _, predio in layout.predios do
-		local parte = novaParte(string.format("Predio_%03d", predio.id), predio, predios)
-		parte.Material = Enum.Material.SmoothPlastic
-		parte.Color = CORES_POR_TIPO[predio.tipo] or Color3.fromRGB(128, 128, 128)
+		local parte = novaParte(Layout.nomeDoPredio(predio.id), predio, predios)
+		local estilo = Decoracao.estilo(predio, Config, Visual)
+		parte.Material = (Enum.Material :: any)[estilo.material]
+		parte.Color = Color3.fromRGB(estilo.cor[1], estilo.cor[2], estilo.cor[3])
 		parte:SetAttribute("Tipo", predio.tipo)
 		parte:SetAttribute("Vida", predio.vida)
 		parte:SetAttribute("VidaMax", predio.vida)

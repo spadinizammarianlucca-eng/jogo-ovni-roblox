@@ -189,6 +189,11 @@ function Layout.gerar(config: any): LayoutCidade
 	return layout
 end
 
+-- O nome da parte de um prédio no Workspace. O cliente usa para achar os enfeites dele.
+function Layout.nomeDoPredio(id: number): string
+	return string.format("Predio_%03d", id)
+end
+
 -- Quantas partes o Construtor cria: chão + calçadas + prédios + spawns.
 function Layout.contarPartes(layout: LayoutCidade): number
 	return 1 + #layout.calcadas + #layout.predios + #layout.spawns
