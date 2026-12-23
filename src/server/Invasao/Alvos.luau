@@ -1,5 +1,5 @@
 --!strict
--- Vida dos prédios e pontos dos jogadores (M04). Só o servidor mexe aqui.
+-- Vida dos prédios e das torres, e pontos dos jogadores (M04, M05). Só o servidor mexe aqui.
 -- O cliente recebe avisos pelo RemoteEvent EfeitoInvasao e só desenha (ver Shared/Efeitos).
 
 local CollectionService = game:GetService("CollectionService")
@@ -26,17 +26,52 @@ local function zerar(jogador: Player)
 	jogador:SetAttribute("Predios", 0)
 end
 
--- Um prédio caído continua existindo, escondido, para voltar na próxima rodada.
-local function mudarEstado(predio: BasePart, dePe: boolean)
-	predio.Transparency = if dePe then 0 else 1
-	predio.CanCollide = dePe
-	predio.CanQuery = dePe
-	predio.CanTouch = dePe
-	if dePe then
-		CollectionService:AddTag(predio, TAG_ALVO)
-	else
-		CollectionService:RemoveTag(predio, TAG_ALVO)
+-- Como cada parte é quando está de pé.
+local normais: { [BasePart]: any } = {}
+
+local function mudarParte(parte: BasePart, dePe: boolean)
+	local normal = normais[parte]
+	if not normal then
+		normal = {
+			Transparency = parte.Transparency,
+			CanCollide = parte.CanCollide,
+			CanQuery = parte.CanQuery,
+			CanTouch = parte.CanTouch,
+		}
+		normais[parte] = normal
 	end
+	parte.Transparency = if dePe then normal.Transparency else 1
+	parte.CanCollide = dePe and normal.CanCollide
+	parte.CanQuery = dePe and normal.CanQuery
+	parte.CanTouch = dePe and normal.CanTouch
+end
+
+-- Um alvo caído continua existindo, escondido, para voltar na próxima rodada.
+local function mudarEstado(alvo: BasePart, dePe: boolean)
+	mudarParte(alvo, dePe)
+	for _, parte in alvo:GetDescendants() do
+		if parte:IsA("BasePart") then
+			mudarParte(parte, dePe)
+		end
+	end
+	if dePe then
+		CollectionService:AddTag(alvo, TAG_ALVO)
+	else
+		CollectionService:RemoveTag(alvo, TAG_ALVO)
+	end
+end
+
+function Alvos.esconder(alvo: BasePart)
+	mudarEstado(alvo, false)
+end
+
+function Alvos.levantar(alvo: BasePart)
+	alvo:SetAttribute("Vida", alvo:GetAttribute("VidaMax"))
+	mudarEstado(alvo, true)
+end
+
+function Alvos.dePe(alvo: BasePart): boolean
+	return CollectionService:HasTag(alvo, TAG_ALVO)
 end
 
 function Alvos.iniciar()
@@ -71,7 +106,10 @@ function Alvos.acertar(jogador: Player, alvos: { BasePart }, dano: number, ponto
 		predio:SetAttribute("Vida", vida)
 		local pontos = predio:GetAttribute("Pontos") :: number
 		if caiu then
-			restantes -= 1
+			-- A rodada acaba quando caem todos os prédios; as torres não contam.
+			if predio:GetAttribute("Tipo") ~= "Torre" then
+				restantes -= 1
+			end
 			mudarEstado(predio, false)
 			if jogador.Parent then
 				somar(jogador, "Pontos", pontos)
@@ -102,10 +140,7 @@ end
 -- Levanta a cidade de novo e zera os pontos.
 function Alvos.recomecar()
 	for _, predio in predios do
-		predio:SetAttribute("Vida", predio:GetAttribute("VidaMax"))
-		if not CollectionService:HasTag(predio, TAG_ALVO) then
-			mudarEstado(predio, true)
-		end
+		Alvos.levantar(predio)
 	end
 	restantes = #predios
 	for _, jogador in Players:GetPlayers() do

@@ -96,9 +96,31 @@ O tiro vai para onde está o círculo no meio da tela. São 4 tiros por segundo,
 - Vida, dano, pontos e tempo são calculados no servidor. Números em `src/shared/Config/Invasao.luau`, `Classes.luau` e `Cidade.luau`.
 
 ## Defesa da cidade
-- Torres antiaéreas e outras defesas *(a definir na M05)*.
-- Dificuldade crescente durante a rodada.
+Feita na M05, com números aprovados pelo PO. Ficam em `src/shared/Config/Defesa.luau`.
 
+**Torres antiaéreas**, nos cruzamentos das ruas:
+
+| Item | Valor |
+|---|---|
+| Alcance | 220 studs |
+| Tiro | bola de energia a 150 studs/s; tira 10 de vida |
+| Vida da torre | 300 |
+| Pontos para quem derruba | 40 |
+
+A torre mira onde o OVNI vai estar se continuar reto: mudar de direção faz ela errar. Ela não vê OVNI invisível, protegido ou atrás de um prédio. Uma torre destruída só volta na próxima rodada.
+
+| Tempo de rodada | Torres | Cada torre atira a cada |
+|---|---|---|
+| 1º minuto | 4 | 2 s |
+| 2º minuto | 6 | 1,5 s |
+| 3º minuto | 8 | 1 s |
+
+**Vida do OVNI:**
+- Depois de 5 segundos sem levar tiro, recupera 10 de vida por segundo.
+- Sem vida, explode e volta para o céu em 5 segundos. Não perde pontos.
+- Nasce protegido por 3 segundos.
+- Reiniciar e trocar de OVNI não curam: a parte da vida que falta continua faltando.
+- Os tiros das torres não valem durante o placar.
 ## Progresso salvo
 - O que salvar *(a definir na M06)*: ex. pontuação máxima, classes desbloqueadas, moeda.
 

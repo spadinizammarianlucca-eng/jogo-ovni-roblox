@@ -10,6 +10,7 @@ local arquivos = {
 	"./Voo.spec",
 	"./Classes.spec",
 	"./Invasao.spec",
+	"./Defesa.spec",
 }
 
 local total, falhas = 0, 0

@@ -37,4 +37,4 @@ end
 Alvos.iniciar()
 Poderes.iniciar(cidade, Alvos.acertar)
 Tiros.iniciar(cidade, Alvos.acertar)
-Rodada.iniciar(Entrada.iniciar(pontos))
+Rodada.iniciar(cidade, Entrada.iniciar(pontos))

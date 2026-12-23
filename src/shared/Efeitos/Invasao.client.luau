@@ -143,7 +143,13 @@ efeitoInvasao.OnClientEvent:Connect(function(jogador: Player?, ponto: Vector3, a
 		local perto = predio:GetClosestPointOnSurface(ponto)
 		if dados.caiu then
 			apagar(predio)
-			desabar(predio)
+			if predio:GetAttribute("Tipo") == "Torre" then
+				local topo = predio.Position + Vector3.yAxis * predio.Size.Y / 2
+				Pecas.explosao(topo, 40, 0.7, Color3.fromRGB(255, 150, 40))
+				Pecas.explosao(predio.Position, 30, 0.9, Color3.fromRGB(150, 145, 135))
+			else
+				desabar(predio)
+			end
 			if jogador == Players.LocalPlayer then
 				mostrarPontos(perto, dados.pontos)
 			end

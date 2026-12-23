@@ -8,8 +8,10 @@ local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local StarterPlayer = game:GetService("StarterPlayer")
 
 local Classes = require(ReplicatedStorage.Shared.Config.Classes)
+local ConfigDefesa = require(ReplicatedStorage.Shared.Config.Defesa)
 local Modelo = require(script.Parent.Modelo)
 local Regras = require(ReplicatedStorage.Shared.Classes.Regras)
+local Vida = require(script.Parent.Vida)
 
 -- Espera mínima entre dois pedidos (reiniciar ou trocar de OVNI) do mesmo jogador, em segundos.
 local ESPERA_PEDIDO = 2
@@ -27,6 +29,13 @@ end
 function Entrada.iniciar(pontos: { Vector3 }): () -> ()
 	Modelo.criar().Parent = StarterPlayer
 
+	-- O Roblox põe em todo personagem um script chamado Health, que recupera vida sozinho.
+	-- Um script vazio com o mesmo nome fica no lugar dele: quem cuida da vida é o módulo Vida.
+	local semRecuperar = Instance.new("Script")
+	semRecuperar.Name = "Health"
+	semRecuperar.Parent = StarterPlayer:WaitForChild("StarterCharacterScripts")
+	Vida.iniciar()
+
 	-- O cliente só pede; quem faz é o servidor (ver Shared/Interface).
 	local pedirReinicio = novoPedido("PedirReinicio")
 	local escolherClasse = novoPedido("EscolherClasse")
@@ -36,7 +45,7 @@ function Entrada.iniciar(pontos: { Vector3 }): () -> ()
 	local classeDe: { [Player]: any } = {}
 	-- A recarga do poder continua no OVNI novo: reiniciar não pode servir para recarregar.
 	local prontoEm: { [Player]: number } = {}
-	local nascer: (Player) -> ()
+	local nascer: (jogador: Player, inteiro: boolean) -> ()
 
 	local function aoNascer(jogador: Player, personagem: Model)
 		local classe = classeDe[jogador]
@@ -44,8 +53,7 @@ function Entrada.iniciar(pontos: { Vector3 }): () -> ()
 		local humanoide = personagem:WaitForChild("Humanoid") :: Humanoid
 
 		Modelo.pintar(personagem, Color3.fromRGB(table.unpack(classe.cor)))
-		humanoide.MaxHealth = classe.vida
-		humanoide.Health = classe.vida
+		Vida.aoNascer(jogador, personagem, humanoide, classe.vida)
 		raiz:SetAttribute("PoderProntoEm", prontoEm[jogador] or 0)
 		raiz:SetAttribute("Classe", classe.id)
 
@@ -61,14 +69,16 @@ function Entrada.iniciar(pontos: { Vector3 }): () -> ()
 				return
 			end
 			destruido = true
-			task.wait(Players.RespawnTime)
+			Vida.explodir(personagem)
+			jogador:SetAttribute("VoltaEm", workspace:GetServerTimeNow() + ConfigDefesa.tempoRenascer)
+			task.wait(ConfigDefesa.tempoRenascer)
 			if jogador.Parent and jogador.Character == personagem then
-				nascer(jogador)
+				nascer(jogador, true)
 			end
 		end)
 	end
 
-	function nascer(jogador: Player)
+	function nascer(jogador: Player, inteiro: boolean)
 		if not classeDe[jogador] then
 			return
 		end
@@ -76,6 +86,7 @@ function Entrada.iniciar(pontos: { Vector3 }): () -> ()
 		if raiz then
 			prontoEm[jogador] = (raiz:GetAttribute("PoderProntoEm") or 0) :: number
 		end
+		Vida.guardar(jogador, inteiro)
 		local ok, erro = pcall(jogador.LoadCharacterAsync, jogador)
 		if not ok and jogador.Parent then
 			warn(`[OVNI] não consegui criar o OVNI de {jogador.Name}: {erro}`)
@@ -92,15 +103,18 @@ function Entrada.iniciar(pontos: { Vector3 }): () -> ()
 	end
 
 	pedirReinicio.OnServerEvent:Connect(function(jogador)
-		if classeDe[jogador] and podePedir(jogador) then
-			nascer(jogador)
+		if classeDe[jogador] and not Vida.destruido(jogador) and podePedir(jogador) then
+			nascer(jogador, false)
 		end
 	end)
 	escolherClasse.OnServerEvent:Connect(function(jogador, id)
 		local classe = Regras.porId(Classes, id)
 		if classe and podePedir(jogador) then
 			classeDe[jogador] = classe
-			nascer(jogador)
+			-- Destruído, ele já volta com a classe nova quando a espera acabar.
+			if not Vida.destruido(jogador) then
+				nascer(jogador, false)
+			end
 		end
 	end)
 
@@ -135,7 +149,7 @@ function Entrada.iniciar(pontos: { Vector3 }): () -> ()
 	return function()
 		for _, jogador in Players:GetPlayers() do
 			if jogador.Character then
-				task.spawn(nascer, jogador)
+				task.spawn(nascer, jogador, true)
 			end
 		end
 	end

@@ -1,18 +1,25 @@
 # Estado do projeto
 
 ## Agora
-- **Missão atual:** M04 — Invasão e pontos (#5)
-- **Branch:** `m04-invasao`
-- **Situação:** tiro, prédios que caem, pontos, rodada e placar prontos e testados no Studio pelo Claude; aguarda o PO jogar e aprovar
-- **Próxima missão:** M05 — Defesa da cidade (#6), após o merge da M04
+- **Missão atual:** M05 — Defesa da cidade (#6)
+- **Branch:** `m05-defesa`
+- **Situação:** torres, vida do OVNI e dificuldade que aumenta prontas e testadas no Studio pelo Claude; aguarda o PO jogar e aprovar
+- **Próxima missão:** M06 — HUD e progresso salvo (#7), após o merge da M05
 - **Bloqueios:** nenhum
-- **Decisões pendentes:** aprovação da M04 e do PR #13
+- **Decisões pendentes:** aprovação da M05 e do PR #13
 
 ## Checkpoints
 <!-- Mais recente no topo. Formato: data — missão — o que mudou — testado/não testado — próximo passo -->
 
-### 2026-12-23 — M04
-- Tiro normal, prédios que perdem vida e desabam, pontos, rodada de 3 minutos e placar, com os números aprovados pelo PO.
+### 2026-12-23 — M05
+- Torres que miram e atiram, vida do OVNI com recuperação e explosão, e mais torres a cada minuto, com os números aprovados pelo PO.
+- **Testado / não testado:** ver docs/missoes/M05-defesa-da-cidade.md.
+- **Próximo passo:** PO jogar uma rodada e dizer se aprova, principalmente a dificuldade.
+
+### 2026-12-23 — M04 concluída
+- PR #16 aprovado pelo PO e juntado na `main`; issue #5 fechada.
+
+### 2026-12-23 — M04- Tiro normal, prédios que perdem vida e desabam, pontos, rodada de 3 minutos e placar, com os números aprovados pelo PO.
 - A câmera subiu um pouco, para o OVNI não tampar a mira.
 - **Testado / não testado:** ver docs/missoes/M04-invasao-e-pontos.md.
 - **Próximo passo:** PO jogar uma rodada e dizer se aprova.
@@ -20,7 +27,8 @@
 ### 2026-12-23 — M03 concluída
 - PR #15 aprovado pelo PO e juntado na `main`; issue #4 fechada.
 
-### 2026-12-23 — M03- Três classes (Scout, Hunter, Destroyer) com os números aprovados pelo PO, tela de escolha, poder na tecla Q e recarga.
+### 2026-12-23 — M03
+- Três classes (Scout, Hunter, Destroyer) com os números aprovados pelo PO, tela de escolha, poder na tecla Q e recarga.
 - **Testado / não testado:** ver docs/missoes/M03-classes.md.
 - **Próximo passo:** PO jogar com as três classes e dizer se aprova.
 
@@ -37,7 +45,8 @@
 ### 2026-12-23 — M01 concluída
 - PR #11 aprovado pelo PO e juntado na `main`; issues #2 e #10 fechadas.
 
-### 2026-12-23 — D-002 aprovada- O PO aprovou a D-002 (cidade gerada por código). A issue #10 fecha com o merge do PR #11.
+### 2026-12-23 — D-002 aprovada
+- O PO aprovou a D-002 (cidade gerada por código). A issue #10 fecha com o merge do PR #11.
 - Só documentos mudaram; nada novo para testar.
 - **Próximo passo:** PO aprovar o layout e o merge do PR #11; decidir sobre o PR #13.
 

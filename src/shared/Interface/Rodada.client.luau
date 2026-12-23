@@ -111,9 +111,7 @@ local function preencherPlacar()
 		local dados = ordenada[n]
 		linha.Visible = dados ~= nil
 		if dados then
-			linha.Text = `{n}º  {dados.nome}: {dados.pontos} pontos ({dados.predios} {if dados.predios == 1
-				then "prédio"
-				else "prédios"})`
+			linha.Text = `{n}º  {dados.nome}: {dados.pontos} pontos (destruiu {dados.predios})`
 			linha.TextColor3 = if dados.eu then Color3.fromRGB(255, 220, 80) else Estilo.TEXTO
 		end
 	end
