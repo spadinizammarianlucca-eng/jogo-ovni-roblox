@@ -4,14 +4,8 @@ Jogo Roblox novo em que o jogador é um **OVNI que invade a cidade**: voa, ataca
 
 > Este repositório é um projeto **novo**. O projeto antigo **UFO INVASION** não faz parte dele e **não deve ser alterado**.
 
-## Classes (propostas)
-| Classe | Perfil | Habilidade |
-|---|---|---|
-| Scout | Rápido | Invisibilidade |
-| Hunter | Equilibrado | Laser que persegue o alvo |
-| Destroyer | Lento | Bomba de plasma |
-
-Mais classes virão depois do MVP. Detalhes em [docs/GDD.md](docs/GDD.md).
+## OVNIs
+São 11 para escolher, feitos no Blender, com três poderes: invisibilidade, laser que persegue o alvo e bomba de plasma. Mais 15 estão planejados. Detalhes em [docs/GDD.md](docs/GDD.md).
 
 ## Papéis
 | Quem | Papel | Responsabilidade |
