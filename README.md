@@ -4,6 +4,9 @@ Jogo Roblox novo em que o jogador é um **OVNI que invade a cidade**: voa, ataca
 
 > Este repositório é um projeto **novo**. O projeto antigo **UFO INVASION** não faz parte dele e **não deve ser alterado**.
 
+## Vai testar o jogo?
+Veja o passo a passo, sem terminal: [docs/COMO-TESTAR.md](docs/COMO-TESTAR.md)
+
 ## Classes (propostas)
 | Classe | Perfil | Habilidade |
 |---|---|---|
@@ -25,8 +28,9 @@ Mais classes virão depois do MVP. Detalhes em [docs/GDD.md](docs/GDD.md).
 2. **Uma missão = uma branch = um PR.** Branch `mNN-nome-curto` (ex.: `m02-voo`); o PR fecha a issue da missão.
 3. **A cada avanço:** commit + checkpoint em [docs/ESTADO.md](docs/ESTADO.md).
 4. **Merge só com aprovação do PO.** Ninguém faz merge sem o "aprovado" explícito do PO.
-5. **Nunca dizer que testou sem testar.** Todo relato separa o que foi testado (como e onde) do que não foi.
-6. **O projeto antigo UFO INVASION não é alterado.**
+5. **Instruções para o PO simples e concretas** (ele tem 12 anos): passos numerados, links clicáveis, onde clicar. Ver CLAUDE.md.
+6. **Nunca dizer que testou sem testar.** Todo relato separa o que foi testado (como e onde) do que não foi.
+7. **O projeto antigo UFO INVASION não é alterado.**
 
 ## Missões do MVP
 | Missão | Tema | Issue |

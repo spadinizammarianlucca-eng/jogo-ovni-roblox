@@ -2,6 +2,23 @@
 
 Responda e escreva sempre em **português**.
 
+## Quem é o PO: leia antes de responder
+O PO tem **12 anos**. Tudo o que for para ele tem que ser **simples, direto e concreto**.
+
+**Toda vez que você terminar um trabalho**, termine a resposta com a seção **"O que você precisa fazer agora"**:
+- Passos **numerados**, um por linha, frases curtas.
+- **Links clicáveis** para tudo (arquivo para baixar, PR, issue).
+- Diga **onde fica cada botão** (nome da aba e do botão, em português e em inglês) e a **tecla** de atalho.
+- Diga **o que ele deve ver** quando der certo e **o que fazer** se der errado.
+- Diga exatamente **o que responder** (ex.: "responda 'aprovado'").
+- Se não precisa fazer nada, diga isso: "Você não precisa fazer nada agora."
+
+Regras para as instruções:
+- **Nada de terminal ou comandos** para o PO (nada de `rojo serve`, `git`, etc.).
+- Teste no Studio: gere o arquivo do jogo (`rojo build`), publique numa **pre-release `teste-mNN`** no GitHub e mande o **link direto** do arquivo `.rbxl`. Siga o roteiro de [docs/COMO-TESTAR.md](docs/COMO-TESTAR.md) e mande o link desse guia.
+- Evite palavras técnicas; se precisar usar uma, explique em poucas palavras.
+- Coloque as mesmas instruções na seção "O que você precisa fazer" do PR.
+
 ## Papéis
 - **PO e arquiteto:** o dono do repositório. Define e **aprova** (decisões, escopo, merge).
 - **PM:** o Claude do chat. Organiza missões e backlog.
