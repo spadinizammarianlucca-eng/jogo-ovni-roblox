@@ -3,7 +3,7 @@
 - **Issue:** #19
 - **Branch:** `m07-cidade-bonita`
 - **PR:** #20
-- **Status:** Em revisão — aguarda o PO jogar e aprovar
+- **Status:** Concluída — PR #20 aprovado pelo PO e juntado em 2026-12-23
 
 ## Resultado
 - `src/shared/Config/Visual.luau`: cores, estilos e quantidades.

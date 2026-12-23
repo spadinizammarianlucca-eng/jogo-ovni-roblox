@@ -1,7 +1,67 @@
 --!strict
--- Monta o OVNI que substitui o personagem padrão (M02). A cor da luz muda com a classe (M03).
+-- Monta o OVNI que substitui o personagem padrão (M02) e veste nele o modelo 3D da classe (M08).
+-- O disco simples só aparece se o Roblox não conseguir carregar o modelo.
+
+local AssetService = game:GetService("AssetService")
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+
+local Modelos = require(ReplicatedStorage.Shared.Config.Modelos)
+
+local MATERIAIS: { [string]: { cor: Color3, material: Enum.Material } } = {
+	Escuro = { cor = Color3.fromRGB(62, 64, 74), material = Enum.Material.Metal },
+	Metal = { cor = Color3.fromRGB(140, 142, 152), material = Enum.Material.Metal },
+	Luz = { cor = Color3.new(1, 1, 1), material = Enum.Material.Neon }, -- a cor vem da classe
+}
+
+-- Fica no ReplicatedStorage porque a tela de escolha também mostra os modelos.
+local prontos = Instance.new("Folder")
+prontos.Name = "Ovnis"
 
 local Modelo = {}
+
+local function corDaLuz(classe: any): Color3
+	-- O neon clareia muito a cor (o verde virava azul), então começamos de um tom mais escuro.
+	return Color3.new():Lerp(Color3.fromRGB(table.unpack(classe.cor)), 0.5)
+end
+
+local function carregar(classe: any)
+	local modelo = Instance.new("Model")
+	modelo.Name = classe.id
+	for nome, dados in Modelos[classe.id] do
+		local malha = AssetService:CreateMeshPartAsync(
+			Content.fromAssetId(dados.malha),
+			{ CollisionFidelity = Enum.CollisionFidelity.Box }
+		)
+		malha.Name = nome
+		malha.Size = Vector3.new(table.unpack(dados.tamanho))
+		malha.CFrame = CFrame.new(table.unpack(dados.centro))
+		malha.Color = if nome == "Luz" then corDaLuz(classe) else MATERIAIS[nome].cor
+		malha.Material = MATERIAIS[nome].material
+		malha.Massless = true
+		malha.CanCollide = false
+		malha.CanTouch = false
+		malha.CanQuery = false
+		malha.Parent = modelo
+	end
+	modelo.Parent = prontos
+end
+
+-- Carrega todos ao mesmo tempo, sem segurar o começo do jogo.
+function Modelo.carregarTodos(classes: any)
+	prontos.Parent = ReplicatedStorage
+	for _, classe in classes do
+		task.spawn(function()
+			for tentativa = 1, 3 do
+				local ok, erro = pcall(carregar, classe)
+				if ok then
+					return
+				end
+				warn(`[OVNI] não consegui carregar o modelo {classe.id} (tentativa {tentativa}): {erro}`)
+				task.wait(2 * tentativa)
+			end
+		end)
+	end
+end
 
 local function novaParte(
 	nome: string,
@@ -116,10 +176,36 @@ function Modelo.criar(): Model
 	return modelo
 end
 
-function Modelo.pintar(modelo: Model, cor: Color3)
-	local luz = modelo:WaitForChild("Luz") :: BasePart
-	-- O neon clareia muito a cor (o verde virava azul), então começamos de um tom mais escuro.
-	luz.Color = Color3.new():Lerp(cor, 0.5)
+-- Tira da tela tudo menos a caixa invisível.
+function Modelo.despir(personagem: Model)
+	for _, parte in personagem:GetChildren() do
+		if parte:IsA("BasePart") and parte.Name ~= "HumanoidRootPart" then
+			parte:Destroy()
+		end
+	end
+end
+
+-- Troca o disco simples pelo modelo da classe.
+function Modelo.vestir(personagem: Model, classe: any)
+	local raiz = personagem:WaitForChild("HumanoidRootPart") :: BasePart
+	local pronto = prontos:FindFirstChild(classe.id)
+	if not pronto then
+		local luz = personagem:FindFirstChild("Luz") :: BasePart?
+		if luz then
+			luz.Color = corDaLuz(classe)
+		end
+		return
+	end
+	Modelo.despir(personagem)
+	for _, original in pronto:GetChildren() do
+		local parte = original:Clone() :: BasePart
+		parte.CFrame = raiz.CFrame * parte.CFrame
+		local solda = Instance.new("WeldConstraint")
+		solda.Part0 = raiz
+		solda.Part1 = parte
+		solda.Parent = parte
+		parte.Parent = personagem
+	end
 end
 
 return Modelo

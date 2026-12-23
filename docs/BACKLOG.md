@@ -16,7 +16,8 @@ Toda linha aqui tem (ou terá) uma issue. Prioridade definida pelo PO com o PM.
 ## Depois do MVP
 | Ordem | Missão | Issue | Status |
 |---|---|---|---|
-| 7 | M07 — Cidade mais bonita | #19 | Em revisão |
+| 7 | M07 — Cidade mais bonita | #19 | Concluída (PR #20) |
+| 8 | M08 — OVNIs novos: os 11 sem listra | #21 | Em andamento |
 
 ## Decisões abertas
 Nenhuma no momento.

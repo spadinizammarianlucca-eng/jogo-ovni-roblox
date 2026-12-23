@@ -40,12 +40,12 @@ return function(esperar)
 		esperar(vida == 0 and not caiu, "não pode cair de novo")
 	end
 
-	casos["dano: prédio médio cai com 10 tiros do Hunter ou um laser"] = function()
-		local hunter = RegrasClasses.porId(Classes, "Hunter")
+	casos["dano: prédio médio cai com 10 tiros do Recruta ou um laser"] = function()
+		local recruta = RegrasClasses.porId(Classes, "Recruta")
 		local medio = ConfigCidade.tipos[2]
 		esperar(medio.nome == "Medio", "o segundo tipo deveria ser o Medio")
-		esperar(tirosParaDerrubar(medio.vida, hunter.tiro.dano) == 10, "tiros")
-		esperar(tirosParaDerrubar(medio.vida, hunter.poder.dano) == 1, "laser")
+		esperar(tirosParaDerrubar(medio.vida, recruta.tiro.dano) == 10, "tiros")
+		esperar(tirosParaDerrubar(medio.vida, recruta.poder.dano) == 1, "laser")
 	end
 
 	casos["rodada: espera, joga, mostra o placar e recomeça"] = function()
