@@ -1,15 +1,23 @@
 # Estado do projeto
 
 ## Agora
-- **Missão atual:** M02 — Voo do OVNI (#3)
-- **Branch:** `m02-voo`
-- **Situação:** voo pronto e testado no Studio pelo Claude; PR #14 aberto; o PO aprovou o embalo; aguarda aprovação do merge
-- **Próxima missão:** M03 — Classes de OVNI (#4), após o merge da M02
+- **Missão atual:** M03 — Classes de OVNI (#4)
+- **Branch:** `m03-classes`
+- **Situação:** classes, escolha e poderes prontos e testados no Studio pelo Claude; aguarda o PO jogar e aprovar
+- **Próxima missão:** M04 — Invasão e pontos (#5), após o merge da M03
 - **Bloqueios:** nenhum
-- **Decisões pendentes:** aprovação da M02 e do PR #13
+- **Decisões pendentes:** aprovação da M03 e do PR #13
 
 ## Checkpoints
 <!-- Mais recente no topo. Formato: data — missão — o que mudou — testado/não testado — próximo passo -->
+
+### 2026-12-23 — M03
+- Três classes (Scout, Hunter, Destroyer) com os números aprovados pelo PO, tela de escolha, poder na tecla Q e recarga.
+- **Testado / não testado:** ver docs/missoes/M03-classes.md.
+- **Próximo passo:** PO jogar com as três classes e dizer se aprova.
+
+### 2026-12-23 — M02 concluída
+- PR #14 aprovado pelo PO e juntado na `main`; issue #3 fechada.
 
 ### 2026-12-23 — M02
 - OVNI no lugar do personagem, voo com embalo (escolha do PO), limites do mapa, câmera e renascimento.

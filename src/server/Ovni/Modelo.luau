@@ -1,5 +1,5 @@
 --!strict
--- Monta o OVNI que substitui o personagem padrão (M02). Visual simples; as classes vêm na M03.
+-- Monta o OVNI que substitui o personagem padrão (M02). A cor da luz muda com a classe (M03).
 
 local Modelo = {}
 
@@ -114,6 +114,12 @@ function Modelo.criar(): Model
 	humanoide.Parent = modelo
 
 	return modelo
+end
+
+function Modelo.pintar(modelo: Model, cor: Color3)
+	local luz = modelo:WaitForChild("Luz") :: BasePart
+	-- O neon clareia muito a cor (o verde virava azul), então começamos de um tom mais escuro.
+	luz.Color = Color3.new():Lerp(cor, 0.5)
 end
 
 return Modelo

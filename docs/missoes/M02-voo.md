@@ -3,7 +3,7 @@
 - **Issue:** #3
 - **Branch:** `m02-voo`
 - **PR:** #14
-- **Status:** Em revisão — o PO voou e aprovou o embalo; aguarda aprovação do merge
+- **Status:** Concluída — PR #14 aprovado pelo PO e juntado em 2026-12-23
 
 ## Resultado
 - O OVNI substitui o personagem (`src/server/Ovni/Modelo.luau`) e nasce num dos 4 pontos do céu, só depois de a cidade existir (`src/server/Ovni/Entrada.luau`).

@@ -12,6 +12,7 @@ local NOME_CONTROLES = "ControlesOVNI"
 -- Cada grupo pode ter: Acoes (controles) e simularJogador(jogador, raiz, controles, dt).
 local GRUPOS: { any } = {
 	require(script.Voo),
+	require(script.Poder),
 }
 
 local Simulacao = {}
