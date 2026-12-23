@@ -1,5 +1,4 @@
 -- Configuração da cidade base (M01).
--- Valores marcados como PROVISÓRIO aguardam definição do PO (GDD / M04).
 
 return {
 	-- Semente do gerador: a mesma semente gera sempre a mesma cidade.
@@ -22,7 +21,7 @@ return {
 	-- 0 = alturas totalmente aleatórias; 1 = só depende da distância ao centro.
 	pesoCentro = 0.6,
 
-	-- Tipos de alvo por altura. PROVISÓRIO: vida e pontos serão definidos na M04.
+	-- Tipos de alvo por altura. Vida e pontos aprovados pelo PO na M04.
 	tipos = {
 		{ nome = "Pequeno", alturaAte = 40, vida = 100, pontos = 10 },
 		{ nome = "Medio", alturaAte = 80, vida = 250, pontos = 25 },

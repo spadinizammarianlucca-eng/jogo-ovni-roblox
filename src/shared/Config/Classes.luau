@@ -8,6 +8,7 @@ return {
 		velocidade = 110, -- studs por segundo
 		vida = 70,
 		cor = { 70, 160, 255 },
+		tiro = { dano = 20 },
 		poder = {
 			tipo = "Invisivel",
 			nome = "Invisível",
@@ -21,10 +22,12 @@ return {
 		velocidade = 80,
 		vida = 100,
 		cor = { 90, 255, 140 },
+		tiro = { dano = 25 },
 		poder = {
 			tipo = "Laser",
 			nome = "Laser",
 			recarga = 6,
+			dano = 250,
 			velocidade = 220,
 			alcance = 350, -- distância máxima para escolher um alvo
 			cone = 45, -- quantos graus para cada lado da mira ele procura alvos
@@ -37,10 +40,12 @@ return {
 		velocidade = 55,
 		vida = 180,
 		cor = { 255, 80, 70 },
+		tiro = { dano = 35 },
 		poder = {
 			tipo = "Bomba",
 			nome = "Bomba de plasma",
 			recarga = 12,
+			dano = 250, -- em cada prédio dentro da explosão
 			gravidade = 100,
 			raio = 45, -- tamanho da explosão, em studs
 			tempoMax = 6,

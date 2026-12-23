@@ -1,0 +1,138 @@
+--!strict
+-- Relógio, pontos, mira e placar da rodada (M04). Só lê o que o servidor manda.
+
+local Players = game:GetService("Players")
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local RunService = game:GetService("RunService")
+
+local Estilo = require(script.Parent.Estilo)
+local Regras = require(script.Parent.Parent.Invasao.Regras)
+
+local MAX_LINHAS = 8
+
+local jogador = Players.LocalPlayer
+local interface = jogador:WaitForChild("PlayerGui")
+local rodada = ReplicatedStorage:WaitForChild("Rodada")
+
+local tela = Instance.new("ScreenGui")
+tela.Name = "Rodada"
+tela.ResetOnSpawn = false
+
+local caixa = Instance.new("Frame")
+caixa.Name = "Caixa"
+caixa.AnchorPoint = Vector2.new(0.5, 0)
+caixa.Position = UDim2.new(0.5, 0, 0, 8)
+caixa.Size = UDim2.fromOffset(260, 48)
+caixa.BackgroundColor3 = Estilo.FUNDO
+caixa.BackgroundTransparency = 0.25
+Estilo.arredondar(caixa, 10)
+caixa.Parent = tela
+
+local relogio = Estilo.texto("Relogio", "", 26)
+relogio.Size = UDim2.fromScale(0.4, 1)
+relogio.Parent = caixa
+
+local pontos = Estilo.texto("Pontos", "", 20)
+pontos.Position = UDim2.fromScale(0.4, 0)
+pontos.Size = UDim2.fromScale(0.6, 1)
+pontos.TextColor3 = Color3.fromRGB(255, 220, 80)
+pontos.Parent = caixa
+
+tela.Parent = interface
+
+-- A mira fica no meio exato da tela, que é para onde o tiro vai.
+local telaMira = Instance.new("ScreenGui")
+telaMira.Name = "Mira"
+telaMira.ResetOnSpawn = false
+telaMira.IgnoreGuiInset = true
+local mira = Instance.new("Frame")
+mira.Name = "Circulo"
+mira.AnchorPoint = Vector2.new(0.5, 0.5)
+mira.Position = UDim2.fromScale(0.5, 0.5)
+mira.Size = UDim2.fromOffset(18, 18)
+mira.BackgroundTransparency = 1
+Estilo.arredondar(mira, 9)
+local anel = Instance.new("UIStroke")
+anel.Color = Estilo.TEXTO
+anel.Thickness = 2
+anel.Parent = mira
+mira.Parent = telaMira
+telaMira.Parent = interface
+
+local telaPlacar = Instance.new("ScreenGui")
+telaPlacar.Name = "Placar"
+telaPlacar.ResetOnSpawn = false
+telaPlacar.DisplayOrder = 5
+telaPlacar.Enabled = false
+
+local quadro = Instance.new("Frame")
+quadro.Name = "Quadro"
+quadro.AnchorPoint = Vector2.new(0.5, 0.5)
+quadro.Position = UDim2.fromScale(0.5, 0.5)
+quadro.Size = UDim2.fromOffset(440, 130 + MAX_LINHAS * 30)
+quadro.BackgroundColor3 = Estilo.FUNDO
+quadro.BackgroundTransparency = 0.1
+Estilo.arredondar(quadro, 14)
+quadro.Parent = telaPlacar
+
+local titulo = Estilo.texto("Titulo", "Fim da rodada!", 30)
+titulo.Position = UDim2.fromOffset(0, 14)
+titulo.Size = UDim2.new(1, 0, 0, 40)
+titulo.Parent = quadro
+
+local proxima = Estilo.texto("Proxima", "", 16)
+proxima.AnchorPoint = Vector2.new(0, 1)
+proxima.Position = UDim2.new(0, 0, 1, -12)
+proxima.Size = UDim2.new(1, 0, 0, 24)
+proxima.Parent = quadro
+
+local linhas: { TextLabel } = {}
+for n = 1, MAX_LINHAS do
+	local linha = Estilo.texto(`Linha{n}`, "", 18)
+	linha.Position = UDim2.fromOffset(16, 56 + n * 30 - 24)
+	linha.Size = UDim2.new(1, -32, 0, 28)
+	linha.Parent = quadro
+	linhas[n] = linha
+end
+telaPlacar.Parent = interface
+
+local function preencherPlacar()
+	local lista = {}
+	for _, outro in Players:GetPlayers() do
+		table.insert(lista, {
+			nome = outro.DisplayName,
+			pontos = (outro:GetAttribute("Pontos") or 0) :: number,
+			predios = (outro:GetAttribute("Predios") or 0) :: number,
+			eu = outro == jogador,
+		})
+	end
+	local ordenada = Regras.ordenarPlacar(lista) :: { any }
+	for n, linha in linhas do
+		local dados = ordenada[n]
+		linha.Visible = dados ~= nil
+		if dados then
+			linha.Text = `{n}º  {dados.nome}: {dados.pontos} pontos ({dados.predios} {if dados.predios == 1
+				then "prédio"
+				else "prédios"})`
+			linha.TextColor3 = if dados.eu then Color3.fromRGB(255, 220, 80) else Estilo.TEXTO
+		end
+	end
+end
+
+RunService.RenderStepped:Connect(function()
+	local fase = rodada:GetAttribute("Fase")
+	local falta = ((rodada:GetAttribute("TerminaEm") or 0) :: number) - workspace:GetServerTimeNow()
+	local jogando = jogador.Character ~= nil
+
+	tela.Enabled = jogando and fase == "Jogando"
+	telaMira.Enabled = tela.Enabled
+	telaPlacar.Enabled = jogando and fase == "Placar"
+	if tela.Enabled then
+		relogio.Text = Regras.relogio(falta)
+		relogio.TextColor3 = if falta <= 10 then Color3.fromRGB(255, 80, 70) else Estilo.TEXTO
+		pontos.Text = `{jogador:GetAttribute("Pontos") or 0} pontos`
+	elseif telaPlacar.Enabled then
+		preencherPlacar()
+		proxima.Text = `Próxima rodada em {math.max(0, math.ceil(falta))}s`
+	end
+end)

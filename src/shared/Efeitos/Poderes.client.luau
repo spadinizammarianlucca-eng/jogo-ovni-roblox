@@ -9,14 +9,11 @@ local TweenService = game:GetService("TweenService")
 
 local Shared = script.Parent.Parent
 local Classes = require(Shared.Config.Classes)
+local Pecas = require(script.Parent.Pecas)
 local Regras = require(Shared.Classes.Regras)
 local Trajetoria = require(Shared.Poderes.Trajetoria)
 
 local efeito = ReplicatedStorage:WaitForChild("EfeitoPoder") :: RemoteEvent
-
-local pasta = Instance.new("Folder")
-pasta.Name = "EfeitosLocais"
-pasta.Parent = workspace
 
 local desenhos: { [number]: any } = {}
 
@@ -28,21 +25,6 @@ local function vetor(v: Trajetoria.Vetor): Vector3
 	return Vector3.new(v.x, v.y, v.z)
 end
 
-local function brilho(forma: Enum.PartType, tamanho: Vector3, cor: Color3): Part
-	local parte = Instance.new("Part")
-	parte.Shape = forma
-	parte.Size = tamanho
-	parte.Color = cor
-	parte.Material = Enum.Material.Neon
-	parte.Anchored = true
-	parte.CanCollide = false
-	parte.CanTouch = false
-	parte.CanQuery = false
-	parte.CastShadow = false
-	parte.Parent = pasta
-	return parte
-end
-
 local function aoDisparar(dados: any)
 	local classe = Regras.porId(Classes, dados.classe)
 	if not classe then
@@ -51,8 +33,8 @@ local function aoDisparar(dados: any)
 	local poder = classe.poder
 	local cor = Color3.fromRGB(table.unpack(classe.cor))
 	local parte = if poder.tipo == "Laser"
-		then brilho(Enum.PartType.Block, Vector3.new(1.2, 1.2, 16), cor)
-		else brilho(Enum.PartType.Ball, Vector3.new(6, 6, 6), cor)
+		then Pecas.brilho(Enum.PartType.Block, Vector3.new(1.2, 1.2, 16), cor)
+		else Pecas.brilho(Enum.PartType.Ball, Vector3.new(6, 6, 6), cor)
 	parte.Position = dados.pos
 	desenhos[dados.id] = {
 		parte = parte,
@@ -75,7 +57,7 @@ local function aoAcertar(dados: any)
 
 	local duracao = if dados.tipo == "Bomba" then 0.7 else 0.35
 	local diametro = if dados.tipo == "Bomba" then dados.raio * 2 else 14
-	local bola = brilho(Enum.PartType.Ball, Vector3.one, cor)
+	local bola = Pecas.brilho(Enum.PartType.Ball, Vector3.one, cor)
 	bola.Position = dados.ponto
 	TweenService:Create(bola, TweenInfo.new(duracao), { Size = Vector3.one * diametro, Transparency = 1 }):Play()
 	Debris:AddItem(bola, duracao)
@@ -89,7 +71,7 @@ local function aoAcertar(dados: any)
 			pisca.FillTransparency = 0.3
 			pisca.DepthMode = Enum.HighlightDepthMode.Occluded
 			pisca.Adornee = alvo
-			pisca.Parent = pasta
+			pisca.Parent = Pecas.pasta
 			TweenService:Create(pisca, TweenInfo.new(0.8), { FillTransparency = 1, OutlineTransparency = 1 }):Play()
 			Debris:AddItem(pisca, 0.8)
 		end

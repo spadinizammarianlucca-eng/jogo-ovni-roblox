@@ -52,6 +52,12 @@ return function(esperar)
 			["sem recarga"] = function(c)
 				c[1].poder.recarga = nil
 			end,
+			["sem tiro"] = function(c)
+				c[1].tiro = nil
+			end,
+			["laser sem dano"] = function(c)
+				Regras.porId(c, "Hunter").poder.dano = nil
+			end,
 			["laser sem alcance"] = function(c)
 				Regras.porId(c, "Hunter").poder.alcance = nil
 			end,

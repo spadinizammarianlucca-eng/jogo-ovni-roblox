@@ -1,7 +1,6 @@
 --!strict
 -- Faz o laser e a bomba acontecerem (M03). Só o servidor decide o que foi acertado.
 -- O cliente recebe avisos pelo RemoteEvent EfeitoPoder e só desenha (ver Shared/Efeitos).
--- A M04 vai usar aoAcertar para tirar vida dos prédios e dar pontos.
 
 local CollectionService = game:GetService("CollectionService")
 local Players = game:GetService("Players")
@@ -9,7 +8,9 @@ local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local RunService = game:GetService("RunService")
 
 local Classes = require(ReplicatedStorage.Shared.Config.Classes)
+local Mira = require(script.Parent.Mira)
 local Regras = require(ReplicatedStorage.Shared.Classes.Regras)
+local Tiros = require(script.Parent.Tiros)
 local Trajetoria = require(ReplicatedStorage.Shared.Poderes.Trajetoria)
 
 local TAG_ALVO = "AlvoCidade"
@@ -22,6 +23,7 @@ type Projetil = {
 	-- Laser: direção (tamanho 1). Bomba: velocidade.
 	movimento: Trajetoria.Vetor,
 	alvo: Trajetoria.Vetor?,
+	predioAlvo: BasePart?,
 	idade: number,
 }
 
@@ -35,7 +37,7 @@ local function vetor(v: Trajetoria.Vetor): Vector3
 	return Vector3.new(v.x, v.y, v.z)
 end
 
-function Poderes.iniciar(cidade: Instance)
+function Poderes.iniciar(cidade: Instance, acertar: Tiros.Acertar)
 	local efeito = Instance.new("RemoteEvent")
 	efeito.Name = "EfeitoPoder"
 	efeito.Parent = ReplicatedStorage
@@ -61,30 +63,32 @@ function Poderes.iniciar(cidade: Instance)
 			raio = projetil.poder.raio,
 			alvos = alvos,
 		})
+		if #alvos > 0 then
+			acertar(projetil.jogador, alvos, projetil.poder.dano, ponto)
+		end
 	end
 
 	local function disparar(jogador: Player, raiz: BasePart, poder: any)
 		local pos = raiz.Position - Vector3.yAxis * 3
 		local movimento: Vector3
 		local alvo: Vector3? = nil
+		local predioAlvo: BasePart? = nil
 
 		if poder.tipo == "Laser" then
-			movimento = jogador:GetCameraState().CFrame.LookVector
-			if movimento.Magnitude ~= movimento.Magnitude or movimento.Magnitude < 0.5 then
-				movimento = raiz.CFrame.LookVector
-			end
-			movimento = movimento.Unit
-			local pontos = {}
+			movimento = Mira.direcao(jogador, raiz, soCidade)
+			local pontos, partes = {}, {}
 			for _, parte in CollectionService:GetTagged(TAG_ALVO) do
 				if parte:IsA("BasePart") then
 					-- Mira na altura do OVNI, sem passar do topo nem da base do prédio.
 					local meio = parte.Size.Y / 2 - 2
 					local y = math.clamp(pos.Y, parte.Position.Y - meio, parte.Position.Y + meio)
 					table.insert(pontos, { x = parte.Position.X, y = y, z = parte.Position.Z })
+					table.insert(partes, parte)
 				end
 			end
 			local n = Trajetoria.escolherAlvo(tabela(pos), tabela(movimento), pontos, poder.alcance, poder.cone)
 			alvo = n and vetor(pontos[n])
+			predioAlvo = n and partes[n]
 		else
 			movimento = raiz.AssemblyLinearVelocity
 		end
@@ -97,6 +101,7 @@ function Poderes.iniciar(cidade: Instance)
 			pos = tabela(pos),
 			movimento = tabela(movimento),
 			alvo = alvo and tabela(alvo),
+			predioAlvo = predioAlvo,
 			idade = 0,
 		}
 		efeito:FireAllClients("Disparo", {
@@ -112,6 +117,10 @@ function Poderes.iniciar(cidade: Instance)
 		local poder = projetil.poder
 		local antes = vetor(projetil.pos)
 		if poder.tipo == "Laser" then
+			-- Se outro tiro derrubou o alvo antes, o laser segue reto.
+			if projetil.predioAlvo and not CollectionService:HasTag(projetil.predioAlvo, TAG_ALVO) then
+				projetil.alvo = nil
+			end
 			projetil.pos, projetil.movimento = Trajetoria.passoLaser(
 				projetil.pos,
 				projetil.movimento,

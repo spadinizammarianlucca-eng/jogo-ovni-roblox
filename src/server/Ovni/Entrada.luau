@@ -23,7 +23,8 @@ local function novoPedido(nome: string): RemoteEvent
 	return pedido
 end
 
-function Entrada.iniciar(pontos: { Vector3 })
+-- Devolve uma função que faz todo mundo que está jogando nascer de novo (usada entre as rodadas).
+function Entrada.iniciar(pontos: { Vector3 }): () -> ()
 	Modelo.criar().Parent = StarterPlayer
 
 	-- O cliente só pede; quem faz é o servidor (ver Shared/Interface).
@@ -130,6 +131,14 @@ function Entrada.iniciar(pontos: { Vector3 })
 		classeDe[jogador] = nil
 		prontoEm[jogador] = nil
 	end)
+
+	return function()
+		for _, jogador in Players:GetPlayers() do
+			if jogador.Character then
+				task.spawn(nascer, jogador)
+			end
+		end
+	end
 end
 
 return Entrada

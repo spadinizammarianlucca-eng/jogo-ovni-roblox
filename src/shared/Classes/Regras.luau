@@ -5,8 +5,8 @@ local Regras = {}
 
 local NUMEROS_DO_PODER: { [string]: { string } } = {
 	Invisivel = { "duracao" },
-	Laser = { "velocidade", "alcance", "cone", "tempoMax" },
-	Bomba = { "gravidade", "raio", "tempoMax" },
+	Laser = { "dano", "velocidade", "alcance", "cone", "tempoMax" },
+	Bomba = { "dano", "gravidade", "raio", "tempoMax" },
 }
 
 local function positivo(valor: any): boolean
@@ -29,6 +29,9 @@ function Regras.validar(classes: any): (boolean, string?)
 		vistos[id] = true
 		if not positivo(classe.velocidade) or not positivo(classe.vida) then
 			return false, `classe {id}: velocidade e vida devem ser números positivos`
+		end
+		if type(classe.tiro) ~= "table" or not positivo(classe.tiro.dano) then
+			return false, `classe {id}: tiro.dano deve ser um número positivo`
 		end
 		local poder = classe.poder
 		local campos = type(poder) == "table" and NUMEROS_DO_PODER[poder.tipo]

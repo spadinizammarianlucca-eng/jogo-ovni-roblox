@@ -13,6 +13,7 @@ local NOME_CONTROLES = "ControlesOVNI"
 local GRUPOS: { any } = {
 	require(script.Voo),
 	require(script.Poder),
+	require(script.Tiro),
 }
 
 local Simulacao = {}
