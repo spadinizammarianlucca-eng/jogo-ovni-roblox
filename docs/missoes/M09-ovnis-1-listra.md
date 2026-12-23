@@ -3,7 +3,7 @@
 - **Issue:** #23 (e o defeito #24)
 - **Branch:** `m09-ovnis-1-listra`
 - **PR:** #26
-- **Status:** Em revisão — aguarda o PO jogar e aprovar
+- **Status:** Concluída — PR #26 aprovado pelo PO e juntado em 2026-12-24
 
 ## Resultado
 - 6 OVNIs novos: Falcão, Caçador, Garra, Bombardeiro, Vulcão e Aríete. Desenho e nomes nossos, com rosto de robô, inspirados no estilo escolhido pelo PO.

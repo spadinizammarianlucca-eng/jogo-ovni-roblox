@@ -5,7 +5,7 @@ Jogo Roblox novo em que o jogador é um **OVNI que invade a cidade**: voa, ataca
 > Este repositório é um projeto **novo**. O projeto antigo **UFO INVASION** não faz parte dele e **não deve ser alterado**.
 
 ## OVNIs
-São 17 para escolher, feitos no Blender, com três poderes: invisibilidade, laser que persegue o alvo e bomba de plasma. Mais 9 estão planejados. Detalhes em [docs/GDD.md](docs/GDD.md).
+São 23 para escolher, feitos no Blender, com três poderes: invisibilidade, laser que persegue o alvo e bomba de plasma. Mais 3 estão planejados. Detalhes em [docs/GDD.md](docs/GDD.md).
 
 ## Papéis
 | Quem | Papel | Responsabilidade |

@@ -1,15 +1,23 @@
 # Estado do projeto
 
 ## Agora
-- **Missão atual:** M09 — OVNIs de 1 listra (#23)
-- **Branch:** `m09-ovnis-1-listra`
-- **Situação:** 6 OVNIs de 1 listra no jogo e testados no Studio; aguarda o PO jogar e aprovar
-- **Próxima missão:** M10 — OVNIs de 3 listras (6), depois 5 listras (3). Antes, sugerido: câmera presa (#25)
+- **Missão atual:** M10 — OVNIs de 3 listras (#27)
+- **Branch:** `m10-ovnis-3-listras`
+- **Situação:** 6 OVNIs de 3 listras no jogo e testados no Studio; aguarda o PO jogar e aprovar
+- **Próxima missão:** M11 — OVNIs de 5 listras (3). Antes, sugerido: câmera presa (#25)
 - **Bloqueios:** nenhum
-- **Decisões pendentes:** aprovação da M09 e do PR #13
+- **Decisões pendentes:** aprovação da M10 e do PR #13
 
 ## Checkpoints
 <!-- Mais recente no topo. Formato: data — missão — o que mudou — testado/não testado — próximo passo -->
+
+### 2026-12-24 — M10
+- 6 OVNIs de 3 listras feitos no Blender, num grupo próprio da tela de escolha. São os mais fortes até agora.
+- **Testado / não testado:** ver docs/missoes/M10-ovnis-3-listras.md.
+- **Próximo passo:** PO jogar e dizer se aprova.
+
+### 2026-12-24 — M09 concluída
+- PR #26 aprovado pelo PO e juntado na `main`; issues #23 e #24 fechadas.
 
 ### 2026-12-24 — M09
 - 6 OVNIs de 1 listra feitos no Blender, com a listra acesa no capacete, num grupo próprio da tela de escolha.
