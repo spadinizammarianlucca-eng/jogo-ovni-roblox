@@ -85,7 +85,7 @@ local function vitrine(nome: string): (ViewportFrame, (id: string) -> (), (angul
 	local janela = Instance.new("ViewportFrame")
 	janela.Name = nome
 	janela.BackgroundTransparency = 1
-	janela.Ambient = Color3.fromRGB(190, 180, 205)
+	janela.Ambient = Color3.fromRGB(235, 230, 245)
 	janela.LightColor = Color3.fromRGB(255, 240, 225)
 	janela.LightDirection = Vector3.new(0.5, -1, 0.8)
 	local camera = Instance.new("Camera")
@@ -94,7 +94,7 @@ local function vitrine(nome: string): (ViewportFrame, (id: string) -> (), (angul
 	janela.CurrentCamera = camera
 
 	local function girar(angulo: number)
-		local lugar = CFrame.Angles(0, angulo, 0) * Vector3.new(0, 9, -37)
+		local lugar = CFrame.Angles(0, angulo, 0) * Vector3.new(0, 6.5, -27)
 		camera.CFrame = CFrame.lookAt(lugar, Vector3.new(0, 0.6, 0))
 	end
 	girar(math.rad(-22))

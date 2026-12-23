@@ -17,13 +17,16 @@ Toda linha aqui tem (ou terá) uma issue. Prioridade definida pelo PO com o PM.
 | Ordem | Missão | Issue | Status |
 |---|---|---|---|
 | 7 | M07 — Cidade mais bonita | #19 | Concluída (PR #20) |
-| 8 | M08 — OVNIs novos: os 11 sem listra | #21 | Em andamento |
+| 8 | M08 — OVNIs novos: os 11 sem listra | #21 | Em revisão |
+| 9 | M09 — OVNIs de 1 listra (6) | a criar | Planejada |
+| 10 | M10 — OVNIs de 3 listras (6) | a criar | Planejada |
+| 11 | M11 — OVNIs de 5 listras (3) | a criar | Planejada |
 
 ## Decisões abertas
 Nenhuma no momento.
 
 ## Ideias (sem issue ainda)
-- Novas classes de OVNI
+- Poderes novos para os OVNIs
 - Suporte a mobile e gamepad
 - Modo multijogador cooperativo/competitivo
 - Loja e personalização do OVNI

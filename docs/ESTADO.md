@@ -3,18 +3,19 @@
 ## Agora
 - **Missão atual:** M08 — OVNIs novos: os 11 sem listra (#21)
 - **Branch:** `m08-ovnis-sem-listra`
-- **Situação:** modelos prontos no Blender e tela de escolha refeita; falta o PO liberar a pasta para enviar os modelos ao Roblox
+- **Situação:** 11 OVNIs novos no jogo e testados no Studio; aguarda o PO jogar e aprovar
 - **Próxima missão:** OVNIs de 1 listra (6), depois 3 listras (6) e 5 listras (3)
-- **Bloqueios:** envio dos modelos depende da permissão do PO no Studio
+- **Bloqueios:** nenhum
 - **Decisões pendentes:** aprovação da M08 e do PR #13
 
 ## Checkpoints
 <!-- Mais recente no topo. Formato: data — missão — o que mudou — testado/não testado — próximo passo -->
 
-### 2026-12-23 — M08 (em andamento)
-- 11 OVNIs modelados no Blender (`arte/`), classes novas e tela de escolha com os modelos em 3D.
-- **Testado:** Lune 117/117 com números de malha falsos; no Studio, a tela nova e o disco simples quando o modelo não carrega.
-- **Não testado:** os modelos dentro do Roblox. Falta gerar `Config/Modelos.luau`, então esta versão ainda não roda sozinha.
+### 2026-12-24 — M08
+- 11 OVNIs feitos no Blender (`arte/`) dentro do jogo, no lugar dos três antigos; tela de escolha com os modelos em 3D; o OVNI agora vira para onde a câmera olha.
+- O PO autorizou o envio dos modelos para a conta dele e a liberação da pasta `Ovnis-Blender` no Studio.
+- **Testado / não testado:** ver docs/missoes/M08-ovnis-sem-listra.md.
+- **Próximo passo:** PO jogar e dizer se aprova.
 
 ### 2026-12-23 — M07 concluída
 - PR #20 aprovado pelo PO e juntado na `main`; issue #19 fechada.

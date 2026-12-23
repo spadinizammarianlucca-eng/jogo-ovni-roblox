@@ -16,18 +16,28 @@ O jogador é um **OVNI** que invade uma cidade. Voa sobre ruas e prédios, ataca
 5. Fim da rodada → placar → progresso salvo.
 
 ## Classes
-| Classe | Velocidade | Vida | Habilidade | Recarga |
-|---|---|---|---|---|
-| Scout | 110 | 70 | Invisibilidade por 5 s | 15 s |
-| Hunter | 80 | 100 | Laser que persegue o alvo | 6 s |
-| Destroyer | 55 | 180 | Bomba de plasma em área | 12 s |
+| OVNI | Velocidade | Vida | Dano do tiro | Poder | Recarga |
+|---|---|---|---|---|---|
+| Recruta | 80 | 100 | 25 | Laser (250) | 6 s |
+| Vigia | 110 | 70 | 20 | Invisível por 5 s | 15 s |
+| Estrela | 105 | 75 | 20 | Invisível por 5 s | 14 s |
+| Fúria | 100 | 80 | 24 | Invisível por 4 s | 12 s |
+| Lâmina | 90 | 90 | 26 | Laser (250) | 5 s |
+| Foguete | 85 | 95 | 22 | Bomba, raio 35 | 9 s |
+| Caranguejo | 70 | 140 | 27 | Bomba, raio 40 | 11 s |
+| Artilheiro | 65 | 130 | 32 | Laser (250) | 7 s |
+| Aranha | 60 | 160 | 30 | Bomba, raio 45 | 12 s |
+| Canhão | 55 | 170 | 35 | Laser (350) | 8 s |
+| Cargueiro | 55 | 180 | 35 | Bomba, raio 45 | 12 s |
 
-Números aprovados pelo PO para começar; ficam em `src/shared/Config/Classes.luau`. Para criar uma classe, basta copiar um bloco desse arquivo.
+Da M08; os números aguardam a aprovação do PO e ficam em `src/shared/Config/Classes.luau`. Substituem o Scout, o Hunter e o Destroyer. São o grupo "sem listra"; faltam os de 1, 3 e 5 listras.
 
+- **Modelos:** feitos no Blender pelos programas da pasta `arte/`, com rosto de robô e nomes nossos. Cada um tem três malhas (Escuro, Metal e Luz) enviadas à conta do PO no Roblox; os números delas ficam em `arte/malhas.json`. Se um modelo não carregar, aparece um disco simples.
+- **Caixa de colisão:** igual para todos, 11 × 4 × 11 studs. As pontas dos modelos maiores passam dela.
 - A escolha aparece ao entrar e no botão **Trocar OVNI**. Subir, descer e acelerar mudam na mesma proporção da velocidade.
 - **Invisível:** os outros não veem o OVNI; o dono vê um fantasma.
 - **Laser:** 220 studs/s; procura o prédio mais perto da mira, até 350 studs de distância e 45 graus para cada lado.
-- **Bomba:** cai com o embalo do OVNI e explode num raio de 45 studs.
+- **Bomba:** cai com o embalo do OVNI e explode num raio de 35 a 45 studs, conforme o OVNI.
 - A recarga continua valendo depois de reiniciar ou trocar de OVNI.
 
 ## Cidade (M01)
@@ -75,7 +85,7 @@ O jogador nasce como OVNI num dos 4 pontos do céu. O voo tem **embalo** (escolh
 | Usar o poder | Q | X |
 | Reiniciar | Botão na tela ou menu (Esc) | Menu |
 
-"Frente" é para onde a câmera olha. Os números ficam em `src/shared/Config/Voo.luau`:
+"Frente" é para onde a câmera olha, e o OVNI vira para esse lado (M08). Os números ficam em `src/shared/Config/Voo.luau`:
 
 | Item | Valor |
 |---|---|
@@ -90,11 +100,7 @@ Celular: planejado (botões na tela para voar, subir e descer), ainda não feito
 ## Invasão e pontos (M04)
 O tiro vai para onde está o círculo no meio da tela. São 4 tiros por segundo, com alcance de 500 studs.
 
-| Classe | Dano de cada tiro | Dano do poder |
-|---|---|---|
-| Scout | 20 | — |
-| Hunter | 25 | Laser: 250 |
-| Destroyer | 35 | Bomba: 250 em cada prédio dentro da explosão |
+O dano de cada OVNI está na tabela de classes. A bomba tira 250 de cada prédio dentro da explosão.
 
 - Um prédio acertado mostra a vida; quando ela acaba, ele desaba. Os pontos vão para **quem derruba**.
 - **Rodada:** 3 minutos. Começa quando alguém escolhe um OVNI e acaba antes se a cidade inteira cair.
@@ -140,7 +146,7 @@ Regras:
 - O placar mostra "Novo recorde!" quando o jogador passa o seu melhor.
 - Se o Roblox falhar, tenta 4 vezes. Se não der, avisa na tela, guarda os pontos e tenta de novo no próximo salvamento.
 - Nunca grava por cima: sempre soma ao que já está salvo. Dados que o jogo não entende ficam como estão.
-- As três classes continuam liberadas para todos.
+- Todas as classes continuam liberadas para todos.
 - No Studio, o progresso fica separado do jogo de verdade.
 ## Fora do MVP (ideias)
 Ver [BACKLOG.md](BACKLOG.md).

@@ -8,8 +8,9 @@ local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local Modelos = require(ReplicatedStorage.Shared.Config.Modelos)
 
 local MATERIAIS: { [string]: { cor: Color3, material: Enum.Material } } = {
-	Escuro = { cor = Color3.fromRGB(62, 64, 74), material = Enum.Material.Metal },
-	Metal = { cor = Color3.fromRGB(140, 142, 152), material = Enum.Material.Metal },
+	-- O material Metal ficava quase preto contra o céu do começo da noite.
+	Escuro = { cor = Color3.fromRGB(88, 92, 108), material = Enum.Material.SmoothPlastic },
+	Metal = { cor = Color3.fromRGB(180, 183, 195), material = Enum.Material.SmoothPlastic },
 	Luz = { cor = Color3.new(1, 1, 1), material = Enum.Material.Neon }, -- a cor vem da classe
 }
 
