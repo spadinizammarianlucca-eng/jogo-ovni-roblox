@@ -1,15 +1,25 @@
 # Estado do projeto
 
 ## Agora
-- **Missão atual:** M08 — OVNIs novos: os 11 sem listra (#21)
-- **Branch:** `m08-ovnis-sem-listra`
-- **Situação:** 11 OVNIs novos no jogo e testados no Studio; aguarda o PO jogar e aprovar
-- **Próxima missão:** OVNIs de 1 listra (6), depois 3 listras (6) e 5 listras (3)
+- **Missão atual:** M09 — OVNIs de 1 listra (#23)
+- **Branch:** `m09-ovnis-1-listra`
+- **Situação:** 6 OVNIs de 1 listra no jogo e testados no Studio; aguarda o PO jogar e aprovar
+- **Próxima missão:** M10 — OVNIs de 3 listras (6), depois 5 listras (3). Antes, sugerido: câmera presa (#25)
 - **Bloqueios:** nenhum
-- **Decisões pendentes:** aprovação da M08 e do PR #13
+- **Decisões pendentes:** aprovação da M09 e do PR #13
 
 ## Checkpoints
 <!-- Mais recente no topo. Formato: data — missão — o que mudou — testado/não testado — próximo passo -->
+
+### 2026-12-24 — M09
+- 6 OVNIs de 1 listra feitos no Blender, com a listra acesa no capacete, num grupo próprio da tela de escolha.
+- Corrigido o lado das peças de todos os OVNIs, inclusive os da M08 (#24).
+- Achado um defeito antigo da câmera depois da primeira explosão (#25); fica para outro PR.
+- **Testado / não testado:** ver docs/missoes/M09-ovnis-1-listra.md.
+- **Próximo passo:** PO jogar e dizer se aprova.
+
+### 2026-12-24 — M08 concluída
+- PR #22 aprovado pelo PO e juntado na `main`; issue #21 fechada.
 
 ### 2026-12-24 — M08
 - 11 OVNIs feitos no Blender (`arte/`) dentro do jogo, no lugar dos três antigos; tela de escolha com os modelos em 3D; o OVNI agora vira para onde a câmera olha.

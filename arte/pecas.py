@@ -144,7 +144,7 @@ class Ovni:
                 self.cilindro("Metal", r * f2 * 1.35, r * 2.1 * f2, b, eixo, lados=12)
                 self.haste("Metal", a.lerp(b, 0.2) + Vector((0, 0, r)), a.lerp(b, 0.8) + Vector((0, 0, r * 0.8)), r * 0.25, lados=6)
 
-    def cabeca(self, pos, s=1.0, rosto="olhos", mochila=False):
+    def cabeca(self, pos, s=1.0, rosto="olhos", mochila=False, listras=0):
         """Capacete com rosto de robô (desenho nosso)."""
         x, y, z = pos
 
@@ -177,6 +177,15 @@ class Ovni:
         elif rosto == "ciclope":
             self.cilindro("Escuro", 0.58 * s, 0.3 * s, p(0, 1.05, -0.2), (0, 1, 0), lados=18)
             self.cilindro("Luz", 0.42 * s, 0.1 * s, p(0, 1.23, -0.2), (0, 1, 0), lados=18, chanfro=0)
+        # Listras acesas no capacete, da testa até a nuca: mostram o grupo do OVNI.
+        for n in range(listras):
+            dx = (n - (listras - 1) / 2) * 0.36
+            k = math.sqrt(1 - (dx / 1.28) ** 2)
+            for i in range(9):
+                a = math.radians(28 + i * 15)
+                giro = math.degrees(math.atan2(1.35 * math.cos(a), -1.4 * math.sin(a)))
+                lugar = p(dx, -0.1 + 1.42 * k * math.cos(a), 0.25 + 1.37 * k * math.sin(a))
+                self.caixa("Luz", (0.2 * s, 0.4 * s, 0.1 * s), lugar, giro=(giro, 0, 0), chanfro=0.02)
         if mochila:
             self.caixa("Escuro", (2.9 * s, 1.0 * s, 3.4 * s), p(0, -1.9, 0.5), chanfro=0.3 * s, afinar=(0.8, 0.9))
             for i in range(4):
