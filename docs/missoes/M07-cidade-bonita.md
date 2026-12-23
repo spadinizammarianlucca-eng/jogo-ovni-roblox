@@ -2,7 +2,7 @@
 
 - **Issue:** #19
 - **Branch:** `m07-cidade-bonita`
-- **PR:** a criar
+- **PR:** #20
 - **Status:** Em revisão — aguarda o PO jogar e aprovar
 
 ## Resultado
