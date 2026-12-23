@@ -29,6 +29,7 @@ end
 -- Devolve uma função que faz todo mundo que está jogando nascer de novo (usada entre as rodadas).
 function Entrada.iniciar(pontos: { Vector3 }): () -> ()
 	Modelo.criar().Parent = StarterPlayer
+	Modelo.carregarTodos(Classes)
 
 	-- O Roblox põe em todo personagem um script chamado Health, que recupera vida sozinho.
 	-- Um script vazio com o mesmo nome fica no lugar dele: quem cuida da vida é o módulo Vida.
@@ -53,7 +54,7 @@ function Entrada.iniciar(pontos: { Vector3 }): () -> ()
 		local raiz = personagem:WaitForChild("HumanoidRootPart") :: BasePart
 		local humanoide = personagem:WaitForChild("Humanoid") :: Humanoid
 
-		Modelo.pintar(personagem, Color3.fromRGB(table.unpack(classe.cor)))
+		Modelo.vestir(personagem, classe)
 		Vida.aoNascer(jogador, personagem, humanoide, classe.vida)
 		raiz:SetAttribute("PoderProntoEm", prontoEm[jogador] or 0)
 		raiz:SetAttribute("Classe", classe.id)

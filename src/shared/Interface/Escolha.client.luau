@@ -1,11 +1,18 @@
 --!strict
--- Tela de escolha do OVNI (M03). Aparece ao entrar e pelo botão "Trocar OVNI".
+-- Tela de escolha do OVNI (M03, refeita na M08). À esquerda, os OVNIs em grupos; à direita, o escolhido.
+-- Aparece ao entrar e pelo botão "Trocar OVNI".
 
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local RunService = game:GetService("RunService")
 
 local Classes = require(script.Parent.Parent.Config.Classes)
 local Estilo = require(script.Parent.Estilo)
+local Regras = require(script.Parent.Parent.Classes.Regras)
+
+-- Tamanho do painel antes de encolher para caber na tela.
+local LARGURA, ALTURA = 900, 440
+local GRUPOS = { [0] = "Sem listra", [1] = "1 listra", [3] = "3 listras", [5] = "5 listras" }
 
 local jogador = Players.LocalPlayer
 local escolher = ReplicatedStorage:WaitForChild("EscolherClasse") :: RemoteEvent
@@ -30,19 +37,18 @@ fundo.Parent = tela
 
 local titulo = Estilo.texto("Titulo", "Escolha o seu OVNI", 34)
 titulo.AnchorPoint = Vector2.new(0.5, 0.5)
-titulo.Position = UDim2.new(0.5, 0, 0.5, -205)
 titulo.Size = UDim2.new(1, -20, 0, 44)
 titulo.Parent = fundo
 
-local cartoes = Instance.new("Frame")
-cartoes.Name = "Cartoes"
-cartoes.AnchorPoint = Vector2.new(0.5, 0.5)
-cartoes.Position = UDim2.fromScale(0.5, 0.5)
-cartoes.Size = UDim2.fromOffset(#Classes * 240 - 20, 330)
-cartoes.BackgroundTransparency = 1
-cartoes.Parent = fundo
+local painel = Instance.new("Frame")
+painel.Name = "Painel"
+painel.AnchorPoint = Vector2.new(0.5, 0.5)
+painel.Position = UDim2.fromScale(0.5, 0.5)
+painel.Size = UDim2.fromOffset(LARGURA, ALTURA)
+painel.BackgroundTransparency = 1
+painel.Parent = fundo
 
--- Recorde e totais do jogador, embaixo dos cartões (M06).
+-- Recorde e totais do jogador, embaixo do painel (M06).
 local recorde = Estilo.texto("Recorde", "", 22)
 recorde.AnchorPoint = Vector2.new(0.5, 0)
 recorde.Size = UDim2.new(1, -20, 0, 28)
@@ -54,22 +60,16 @@ totais.AnchorPoint = Vector2.new(0.5, 0)
 totais.Size = UDim2.new(1, -20, 0, 22)
 totais.Parent = fundo
 
-local lista = Instance.new("UIListLayout")
-lista.FillDirection = Enum.FillDirection.Horizontal
-lista.Padding = UDim.new(0, 20)
-lista.SortOrder = Enum.SortOrder.LayoutOrder
-lista.Parent = cartoes
-
--- Em telas pequenas, encolhe os cartões para caberem.
 local escala = Instance.new("UIScale")
-escala.Parent = cartoes
+escala.Parent = painel
 local function ajustar()
 	local espaco = tela.AbsoluteSize
 	if espaco.X > 0 and espaco.Y > 0 then
-		escala.Scale = math.min(1, (espaco.X - 40) / (#Classes * 240 - 20), (espaco.Y - 230) / 330)
-		titulo.Position = UDim2.new(0.5, 0, 0.5, -165 * escala.Scale - 40)
-		recorde.Position = UDim2.new(0.5, 0, 0.5, 165 * escala.Scale + 12)
-		totais.Position = UDim2.new(0.5, 0, 0.5, 165 * escala.Scale + 42)
+		escala.Scale = math.min(1, (espaco.X - 40) / LARGURA, (espaco.Y - 230) / ALTURA)
+		local metade = ALTURA / 2 * escala.Scale
+		titulo.Position = UDim2.new(0.5, 0, 0.5, -metade - 34)
+		recorde.Position = UDim2.new(0.5, 0, 0.5, metade + 10)
+		totais.Position = UDim2.new(0.5, 0, 0.5, metade + 40)
 	end
 end
 tela:GetPropertyChangedSignal("AbsoluteSize"):Connect(ajustar)
@@ -80,61 +80,211 @@ voltar.Position = UDim2.new(0.5, 0, 1, -16)
 voltar.Size = UDim2.fromOffset(120, 40)
 voltar.Parent = fundo
 
-local esperando = false
-local ultimos: { [string]: TextLabel } = {}
+-- Janelinha que mostra um modelo em 3D.
+local function vitrine(nome: string): (ViewportFrame, (id: string) -> (), (angulo: number) -> ())
+	local janela = Instance.new("ViewportFrame")
+	janela.Name = nome
+	janela.BackgroundTransparency = 1
+	janela.Ambient = Color3.fromRGB(235, 230, 245)
+	janela.LightColor = Color3.fromRGB(255, 240, 225)
+	janela.LightDirection = Vector3.new(0.5, -1, 0.8)
+	local camera = Instance.new("Camera")
+	camera.FieldOfView = 30
+	camera.Parent = janela
+	janela.CurrentCamera = camera
 
+	local function girar(angulo: number)
+		local lugar = CFrame.Angles(0, angulo, 0) * Vector3.new(0, 6.5, -27)
+		camera.CFrame = CFrame.lookAt(lugar, Vector3.new(0, 0.6, 0))
+	end
+	girar(math.rad(-22))
+
+	local pedido = 0
+	local function mostrar(id: string)
+		pedido += 1
+		local meu = pedido
+		local antigo = janela:FindFirstChildOfClass("Model")
+		if antigo then
+			antigo:Destroy()
+		end
+		task.spawn(function()
+			-- O servidor põe os modelos aqui conforme carregam.
+			local prontos = ReplicatedStorage:WaitForChild("Ovnis")
+			local pronto = prontos:WaitForChild(id, 60)
+			if pronto and meu == pedido then
+				pronto:Clone().Parent = janela
+			end
+		end)
+	end
+	return janela, mostrar, girar
+end
+
+local lista = Instance.new("ScrollingFrame")
+lista.Name = "Lista"
+lista.Size = UDim2.fromOffset(570, ALTURA)
+lista.BackgroundTransparency = 1
+lista.BorderSizePixel = 0
+lista.ScrollBarThickness = 8
+lista.ScrollingDirection = Enum.ScrollingDirection.Y
+lista.CanvasSize = UDim2.new()
+lista.AutomaticCanvasSize = Enum.AutomaticSize.Y
+lista.Parent = painel
+local colunaGrupos = Instance.new("UIListLayout")
+colunaGrupos.Padding = UDim.new(0, 8)
+colunaGrupos.SortOrder = Enum.SortOrder.LayoutOrder
+colunaGrupos.Parent = lista
+-- Sem esta folga, a borda dos cartões da ponta seria cortada.
+local folga = Instance.new("UIPadding")
+folga.PaddingLeft = UDim.new(0, 4)
+folga.PaddingTop = UDim.new(0, 4)
+folga.PaddingBottom = UDim.new(0, 4)
+folga.Parent = lista
+
+local detalhes = Instance.new("Frame")
+detalhes.Name = "Detalhes"
+detalhes.Position = UDim2.fromOffset(585, 0)
+detalhes.Size = UDim2.fromOffset(LARGURA - 585, ALTURA)
+detalhes.BackgroundColor3 = Estilo.FUNDO
+detalhes.BackgroundTransparency = 0.05
+Estilo.arredondar(detalhes, 10)
+detalhes.Parent = painel
+
+local grande, mostrarGrande, girarGrande = vitrine("Modelo")
+grande.Size = UDim2.new(1, 0, 0, 180)
+grande.Parent = detalhes
+
+local function linha(nome: string, tamanho: number, y: number, altura: number): TextLabel
+	local rotulo = Estilo.texto(nome, "", tamanho)
+	rotulo.Position = UDim2.fromOffset(12, y)
+	rotulo.Size = UDim2.new(1, -24, 0, altura)
+	rotulo.Parent = detalhes
+	return rotulo
+end
+local nomeGrande = linha("Nome", 28, 178, 32)
+local descricao = linha("Descricao", 16, 212, 38)
+local numeros = linha("Numeros", 17, 254, 24)
+local tiro = linha("Tiro", 17, 280, 24)
+local poder = linha("Poder", 17, 308, 24)
+local recarga = linha("Recarga", 14, 332, 20)
+
+local jogar = Estilo.botao("Jogar", "Jogar")
+jogar.TextSize = 24
+jogar.TextColor3 = Estilo.FUNDO
+jogar.BackgroundTransparency = 0
+jogar.Position = UDim2.new(0, 20, 1, -66)
+jogar.Size = UDim2.new(1, -40, 0, 50)
+jogar.Parent = detalhes
+
+local bordas: { [string]: UIStroke } = {}
+local ultimos: { [string]: TextLabel } = {}
+local selecionado = ""
+
+local function selecionar(id: string)
+	local classe = Regras.porId(Classes, id)
+	if not classe or id == selecionado then
+		return
+	end
+	selecionado = id
+	for outro, borda in bordas do
+		borda.Transparency = if outro == id then 0 else 1
+	end
+	local cor = Color3.fromRGB(table.unpack(classe.cor))
+	nomeGrande.Text = classe.nome
+	nomeGrande.TextColor3 = cor
+	jogar.BackgroundColor3 = cor
+	descricao.Text = classe.descricao
+	numeros.Text = `Velocidade: {classe.velocidade}   Vida: {classe.vida}`
+	tiro.Text = `Dano do tiro: {classe.tiro.dano}`
+	poder.Text = `Poder (Q): {classe.poder.nome}`
+	recarga.Text = `Usa a cada {classe.poder.recarga} segundos`
+	mostrarGrande(id)
+end
+
+local function novoGrupo(listras: number): Frame
+	local cabecalho = Estilo.texto(`Titulo{listras}`, GRUPOS[listras] or `{listras} listras`, 18)
+	cabecalho.LayoutOrder = listras * 2
+	cabecalho.Size = UDim2.new(1, -16, 0, 24)
+	cabecalho.TextXAlignment = Enum.TextXAlignment.Left
+	cabecalho.Parent = lista
+	local grade = Instance.new("Frame")
+	grade.Name = `Grupo{listras}`
+	grade.LayoutOrder = listras * 2 + 1
+	grade.Size = UDim2.new(1, -16, 0, 0)
+	grade.AutomaticSize = Enum.AutomaticSize.Y
+	grade.BackgroundTransparency = 1
+	grade.Parent = lista
+	local organizar = Instance.new("UIGridLayout")
+	organizar.CellSize = UDim2.fromOffset(128, 118)
+	organizar.CellPadding = UDim2.fromOffset(8, 8)
+	organizar.SortOrder = Enum.SortOrder.LayoutOrder
+	organizar.Parent = grade
+	return grade
+end
+
+local grupos: { [number]: Frame } = {}
 for ordem, classe in Classes do
 	local cor = Color3.fromRGB(table.unpack(classe.cor))
+	local grupo = grupos[classe.listras] or novoGrupo(classe.listras)
+	grupos[classe.listras] = grupo
+
 	local cartao = Estilo.botao(classe.id, "")
 	cartao.LayoutOrder = ordem
-	cartao.Size = UDim2.fromOffset(220, 330)
 	cartao.BackgroundTransparency = 0.05
-	cartao.Parent = cartoes
-
+	cartao.Parent = grupo
 	local borda = Instance.new("UIStroke")
 	borda.Color = cor
 	borda.Thickness = 3
+	borda.Transparency = 1
 	borda.ApplyStrokeMode = Enum.ApplyStrokeMode.Border
 	borda.Parent = cartao
+	bordas[classe.id] = borda
 
-	local function linha(nome: string, texto: string, tamanho: number, y: number, altura: number): TextLabel
-		local rotulo = Estilo.texto(nome, texto, tamanho)
-		rotulo.Position = UDim2.fromOffset(12, y)
-		rotulo.Size = UDim2.new(1, -24, 0, altura)
-		rotulo.Parent = cartao
-		return rotulo
-	end
-	linha("Nome", classe.id, 28, 14, 34).TextColor3 = cor
-	linha("Descricao", classe.descricao, 16, 54, 44)
-	linha("Velocidade", `Velocidade: {classe.velocidade}`, 18, 112, 24)
-	linha("Vida", `Vida: {classe.vida}`, 18, 142, 24)
-	linha("Poder", `Poder (tecla Q):\n{classe.poder.nome}`, 18, 180, 66)
-	linha("Recarga", `Usa a cada {classe.poder.recarga} segundos`, 14, 250, 20)
-	linha("Jogar", "Clique para jogar", 16, 288, 26).TextColor3 = cor
+	local miniatura, mostrarMiniatura = vitrine("Modelo")
+	miniatura.Size = UDim2.new(1, 0, 1, -26)
+	miniatura.Parent = cartao
+	mostrarMiniatura(classe.id)
 
-	local ultimo = Estilo.texto("Ultimo", "Último usado", 14)
-	ultimo.AnchorPoint = Vector2.new(0.5, 0.5)
-	ultimo.Position = UDim2.fromScale(0.5, 0)
-	ultimo.Size = UDim2.fromOffset(120, 22)
+	local nome = Estilo.texto("Nome", classe.nome, 16)
+	nome.Position = UDim2.new(0, 0, 1, -28)
+	nome.Size = UDim2.new(1, 0, 0, 24)
+	nome.TextColor3 = cor
+	nome.Parent = cartao
+
+	local ultimo = Estilo.texto("Ultimo", "Último usado", 11)
+	ultimo.Position = UDim2.fromOffset(4, 4)
+	ultimo.Size = UDim2.fromOffset(84, 18)
 	ultimo.BackgroundTransparency = 0
 	ultimo.BackgroundColor3 = cor
 	ultimo.TextColor3 = Estilo.FUNDO
 	ultimo.Visible = false
-	Estilo.arredondar(ultimo, 8)
+	Estilo.arredondar(ultimo, 6)
 	ultimo.Parent = cartao
 	ultimos[classe.id] = ultimo
+
 	cartao.Activated:Connect(function()
-		if esperando then
-			return
-		end
-		esperando = true
-		escolher:FireServer(classe.id)
-		-- Se o servidor recusar (pedidos rápidos demais), deixa tentar de novo.
-		task.delay(1.5, function()
-			esperando = false
-		end)
+		selecionar(classe.id)
 	end)
 end
+selecionar(Classes[1].id)
+
+RunService.RenderStepped:Connect(function()
+	if tela.Enabled then
+		girarGrande(os.clock() * 0.6)
+	end
+end)
+
+local esperando = false
+jogar.Activated:Connect(function()
+	if esperando then
+		return
+	end
+	esperando = true
+	escolher:FireServer(selecionado)
+	-- Se o servidor recusar (pedidos rápidos demais), deixa tentar de novo.
+	task.delay(1.5, function()
+		esperando = false
+	end)
+end)
 
 local barra = Instance.new("ScreenGui")
 barra.Name = "Trocar"
@@ -173,8 +323,12 @@ jogador.AttributeChanged:Connect(function(atributo)
 	if atributo ~= "Pontos" and atributo ~= "Predios" then
 		mostrarProgresso()
 	end
+	if atributo == "UltimoOvni" then
+		selecionar((jogador:GetAttribute("UltimoOvni") or "") :: string)
+	end
 end)
 mostrarProgresso()
+selecionar((jogador:GetAttribute("UltimoOvni") or "") :: string)
 
 local function mostrar()
 	voltar.Visible = jogador.Character ~= nil

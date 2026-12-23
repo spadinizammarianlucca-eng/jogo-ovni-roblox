@@ -6,6 +6,7 @@ local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local RunService = game:GetService("RunService")
 
 local ConfigDefesa = require(ReplicatedStorage.Shared.Config.Defesa)
+local Modelo = require(script.Parent.Modelo)
 local Regras = require(ReplicatedStorage.Shared.Defesa.Regras)
 
 local Vida = {}
@@ -66,12 +67,7 @@ function Vida.explodir(personagem: Model)
 		raiz.Anchored = true
 		raiz.CanCollide = false
 	end
-	for _, nome in { "Disco", "Luz", "Cupula" } do
-		local enfeite = personagem:FindFirstChild(nome)
-		if enfeite then
-			enfeite:Destroy()
-		end
-	end
+	Modelo.despir(personagem)
 end
 
 function Vida.iniciar()

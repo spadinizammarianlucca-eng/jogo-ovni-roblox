@@ -37,6 +37,18 @@ return function(esperar)
 		end
 	end
 
+	casos["voo: vira pelo lado mais curto, sem passar do alvo"] = function()
+		esperar(perto(Fisica.virar(0, 0.05, 7, DT), 0.05), "perto do alvo, chega nele")
+		esperar(perto(Fisica.virar(0, 2, 7, DT), 7 * DT), "longe, gira no limite")
+		esperar(Fisica.virar(3, -3, 7, DT) > 3, "de 3 para -3 o caminho curto é aumentando")
+		esperar(perto(Fisica.virar(1, 0 / 0, 7, DT), 1), "câmera estragada não gira")
+		local angulo = 0
+		for _ = 1, 60 do
+			angulo = Fisica.virar(angulo, math.pi - 0.01, Config.giro, DT)
+		end
+		esperar(perto(angulo, math.pi - 0.01), "meia volta em menos de um segundo")
+	end
+
 	casos["voo: chega na velocidade máxima e não passa dela"] = function()
 		local vel = voar(PARADO, PARADO, v(1, 0, 0), longe, 3)
 		esperar(perto(vel.x, Config.velocidadeMax), `velocidade {vel.x}`)

@@ -3,6 +3,7 @@ local ConfigCidade = require("../src/shared/Config/Cidade")
 local ConfigVoo = require("../src/shared/Config/Voo")
 local Fisica = require("../src/shared/Voo/Fisica")
 local Layout = require("../src/shared/Cidade/Layout")
+local Modelos = require("../src/shared/Config/Modelos")
 local Regras = require("../src/shared/Classes/Regras")
 local Trajetoria = require("../src/shared/Poderes/Trajetoria")
 
@@ -56,10 +57,10 @@ return function(esperar)
 				c[1].tiro = nil
 			end,
 			["laser sem dano"] = function(c)
-				Regras.porId(c, "Hunter").poder.dano = nil
+				Regras.porId(c, "Recruta").poder.dano = nil
 			end,
 			["laser sem alcance"] = function(c)
-				Regras.porId(c, "Hunter").poder.alcance = nil
+				Regras.porId(c, "Recruta").poder.alcance = nil
 			end,
 		}
 		for nome, estragar in estragos do
@@ -71,18 +72,34 @@ return function(esperar)
 	end
 
 	casos["classes: procurar por id"] = function()
-		esperar(Regras.porId(Classes, "Hunter").id == "Hunter", "Hunter não encontrado")
-		for _, ruim in { "hunter", "", 1, {}, false } :: { any } do
+		esperar(Regras.porId(Classes, "Recruta").id == "Recruta", "Recruta não encontrado")
+		for _, ruim in { "recruta", "", 1, {}, false } :: { any } do
 			esperar(Regras.porId(Classes, ruim) == nil, `{ruim} não deveria existir`)
 		end
 		esperar(Regras.porId(Classes, nil) == nil, "nil não deveria existir")
 	end
 
-	casos["classes: Scout é o mais rápido e Destroyer o mais resistente"] = function()
-		local s, h, d =
-			Regras.porId(Classes, "Scout"), Regras.porId(Classes, "Hunter"), Regras.porId(Classes, "Destroyer")
-		esperar(s.velocidade > h.velocidade and h.velocidade > d.velocidade, "ordem de velocidade")
-		esperar(s.vida < h.vida and h.vida < d.vida, "ordem de vida")
+	casos["classes: todas têm nome, grupo e modelo completo"] = function()
+		for _, classe in Classes do
+			esperar(type(classe.nome) == "string" and #classe.nome <= 12, `{classe.id}: nome`)
+			esperar(type(classe.listras) == "number", `{classe.id}: listras`)
+			for _, parte in { "Escuro", "Metal", "Luz" } do
+				local dados = Modelos[classe.id] and Modelos[classe.id][parte]
+				esperar(dados, `{classe.id} sem a parte {parte}`)
+				esperar(type(dados.malha) == "number" and dados.malha > 0, `{classe.id} {parte}: malha`)
+				for eixo = 1, 3 do
+					local tamanho, centro = dados.tamanho[eixo], dados.centro[eixo]
+					esperar(tamanho > 0 and math.abs(centro) + tamanho / 2 <= 10, `{classe.id} {parte}: grande demais`)
+				end
+			end
+		end
+	end
+
+	casos["classes: Vigia é o mais rápido e Cargueiro o mais resistente"] = function()
+		for _, classe in Classes do
+			esperar(classe.velocidade <= Regras.porId(Classes, "Vigia").velocidade, `{classe.id} rápido demais`)
+			esperar(classe.vida <= Regras.porId(Classes, "Cargueiro").vida, `{classe.id} resistente demais`)
+		end
 	end
 
 	casos["classes: cada uma voa na sua velocidade e não sai do mapa"] = function()
@@ -119,7 +136,7 @@ return function(esperar)
 	end
 
 	casos["laser: persegue e alcança o alvo"] = function()
-		local poder = Regras.porId(Classes, "Hunter").poder
+		local poder = Regras.porId(Classes, "Recruta").poder
 		for graus = -poder.cone, poder.cone, 5 do
 			for _, longe in { 25, 60, 150, poder.alcance } do
 				local rad = math.rad(graus)
@@ -143,7 +160,7 @@ return function(esperar)
 	end
 
 	casos["bomba: cai com o embalo do OVNI e chega ao chão a tempo"] = function()
-		local poder = Regras.porId(Classes, "Destroyer").poder
+		local poder = Regras.porId(Classes, "Cargueiro").poder
 		local pos, vel, idade = v(0, ConfigCidade.alturaLimiteVoo, 0), v(50, 0, 0), 0
 		while pos.y > 0 do
 			pos, vel = Trajetoria.passoBomba(pos, vel, poder.gravidade, DT)

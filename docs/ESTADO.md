@@ -1,15 +1,24 @@
 # Estado do projeto
 
 ## Agora
-- **Missão atual:** M07 — Cidade mais bonita (#19)
-- **Branch:** `m07-cidade-bonita`
-- **Situação:** cidade enfeitada e testada no Studio; aguarda o PO jogar e aprovar
-- **Próxima missão:** o PO escolhe
+- **Missão atual:** M08 — OVNIs novos: os 11 sem listra (#21)
+- **Branch:** `m08-ovnis-sem-listra`
+- **Situação:** 11 OVNIs novos no jogo e testados no Studio; aguarda o PO jogar e aprovar
+- **Próxima missão:** OVNIs de 1 listra (6), depois 3 listras (6) e 5 listras (3)
 - **Bloqueios:** nenhum
-- **Decisões pendentes:** aprovação da M07 e do PR #13
+- **Decisões pendentes:** aprovação da M08 e do PR #13
 
 ## Checkpoints
 <!-- Mais recente no topo. Formato: data — missão — o que mudou — testado/não testado — próximo passo -->
+
+### 2026-12-24 — M08
+- 11 OVNIs feitos no Blender (`arte/`) dentro do jogo, no lugar dos três antigos; tela de escolha com os modelos em 3D; o OVNI agora vira para onde a câmera olha.
+- O PO autorizou o envio dos modelos para a conta dele e a liberação da pasta `Ovnis-Blender` no Studio.
+- **Testado / não testado:** ver docs/missoes/M08-ovnis-sem-listra.md.
+- **Próximo passo:** PO jogar e dizer se aprova.
+
+### 2026-12-23 — M07 concluída
+- PR #20 aprovado pelo PO e juntado na `main`; issue #19 fechada.
 
 ### 2026-12-23 — M07
 - Janelas, telhados, ruas enfeitadas e céu de começo da noite (horário escolhido pelo PO). Lugar, tamanho, vida e pontos dos prédios não mudaram.

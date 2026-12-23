@@ -15,6 +15,7 @@ function Fisica.validarConfig(config: any): (boolean, string?)
 		"freio",
 		"velocidadeParado",
 		"margem",
+		"giro",
 		"alturaMin",
 	}
 	for _, campo in campos do
@@ -109,6 +110,15 @@ function Fisica.passo(config: any, vel: Vetor, pos: Vetor, direcao: Vetor, limit
 		y = limitarEixo(vy, pos.y, min.y, max.y, config.velocidadeVerticalMax, dt),
 		z = limitarEixo(vz, pos.z, min.z, max.z, config.velocidadeMax, dt),
 	}
+end
+
+-- Gira de um ângulo até outro pelo lado mais curto, sem passar de `giro` radianos por segundo (M08).
+function Fisica.virar(atual: number, alvo: number, giro: number, dt: number): number
+	if atual ~= atual or alvo ~= alvo then
+		return if atual == atual then atual else 0
+	end
+	local falta = (alvo - atual + math.pi) % (2 * math.pi) - math.pi
+	return atual + math.clamp(falta, -giro * dt, giro * dt)
 end
 
 return Fisica

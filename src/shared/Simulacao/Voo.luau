@@ -71,6 +71,14 @@ function Voo.simularJogador(jogador: Player, raiz: BasePart, controles: Instance
 		dt
 	)
 	raiz.AssemblyLinearVelocity = Vector3.new(nova.x, nova.y, nova.z)
+
+	-- Vira a frente do OVNI para onde a câmera olha. Olhando reto para cima ou para baixo, fica como está.
+	local reto = raiz:FindFirstChild("Reto") :: AlignOrientation?
+	if reto and olhar.X * olhar.X + olhar.Z * olhar.Z > 1e-4 then
+		local frente = raiz.CFrame.LookVector
+		local angulo = Fisica.virar(math.atan2(-frente.X, -frente.Z), math.atan2(-olhar.X, -olhar.Z), config.giro, dt)
+		reto.CFrame = CFrame.Angles(0, angulo, 0)
+	end
 end
 
 return Voo

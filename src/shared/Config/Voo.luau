@@ -15,6 +15,9 @@ return {
 	-- Abaixo desta velocidade, sem tecla apertada, ele para de vez.
 	velocidadeParado = 0.5,
 
+	-- Quanto ele gira por segundo para olhar para a mira, em radianos (6,28 = uma volta inteira).
+	giro = 7,
+
 	-- Distância mínima entre o centro do OVNI e a borda do mapa ou o teto.
 	margem = 8,
 	-- Altura mínima do centro do OVNI.

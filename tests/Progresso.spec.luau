@@ -83,10 +83,10 @@ return function(esperar)
 		local loja = lojaFalsa(nil)
 		local cofre = abrir(loja)
 		local g = Regras.semGanho()
-		g.ovni = "Hunter"
+		g.ovni = "Recruta"
 		cofre:somar(g)
 		cofre:somar(Regras.daRodada(10, 1, true))
-		esperar(cofre:salvar() and loja.valor.ovni == "Hunter" and loja.valor.pontos == 10, "ovni perdido")
+		esperar(cofre:salvar() and loja.valor.ovni == "Recruta" and loja.valor.pontos == 10, "ovni perdido")
 	end
 
 	casos["progresso: tenta de novo e espera cada vez mais"] = function()
