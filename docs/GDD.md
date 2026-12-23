@@ -56,6 +56,13 @@ Tipos de alvo por altura (vida e pontos aprovados pelo PO na M04):
 
 Cada prédio tem a tag `AlvoCidade` e os atributos `Tipo`, `Vida`, `VidaMax` e `Pontos`. Os spawns têm a tag `SpawnOVNI`. A pasta `Workspace.Cidade` tem os atributos `LimiteMin` e `LimiteMax` (área do mapa, para a M02).
 
+### Visual (M07)
+- **Horário:** começo da noite, escolhido pelo PO. Céu roxo e laranja com um pouco de neblina.
+- **Prédios:** tijolo, concreto ou vidro, com janelas acesas e apagadas, caixas d'água e antenas com luz vermelha.
+- **Ruas:** faixas, árvores, postes e carros parados.
+- **Só enfeite:** não param tiros nem o OVNI. Quando um prédio cai, os enfeites dele somem; voltam na rodada seguinte.
+- São cerca de 6.700 peças simples, calculadas por `src/shared/Cidade/Decoracao.luau` e desenhadas no computador de cada jogador. Cores e quantidades em `src/shared/Config/Visual.luau`; luz e céu em `default.project.json`.
+
 ## Voo (M02)
 O jogador nasce como OVNI num dos 4 pontos do céu. O voo tem **embalo** (escolha do PO): ao soltar as teclas, ele desliza um pouco antes de parar.
 
