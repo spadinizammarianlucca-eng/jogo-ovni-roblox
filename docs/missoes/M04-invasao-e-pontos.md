@@ -2,7 +2,8 @@
 
 - **Issue:** #5
 - **Branch:** `m04-invasao`
-- **Status:** Em revisão — aguarda o PO jogar e aprovar
+- **PR:** #16
+- **Status:** Concluída — PR #16 aprovado pelo PO e juntado em 2026-12-23
 
 ## Resultado
 - Tiro normal segurando o botão esquerdo do mouse (`src/shared/Simulacao/Tiro.luau`, `src/server/Ovni/Tiros.luau`). A mira é o círculo no meio da tela (`src/server/Ovni/Mira.luau`).

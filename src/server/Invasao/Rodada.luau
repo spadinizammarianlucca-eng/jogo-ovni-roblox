@@ -9,6 +9,7 @@ local RunService = game:GetService("RunService")
 local Alvos = require(script.Parent.Alvos)
 local ConfigInvasao = require(ReplicatedStorage.Shared.Config.Invasao)
 local Regras = require(ReplicatedStorage.Shared.Invasao.Regras)
+local Torres = require(script.Parent.Parent.Defesa.Torres)
 
 local Rodada = {}
 
@@ -21,12 +22,14 @@ local function temJogador(): boolean
 	return false
 end
 
-function Rodada.iniciar(renascerTodos: () -> ())
+function Rodada.iniciar(cidade: Instance, renascerTodos: () -> ())
 	local estado = Instance.new("Folder")
 	estado.Name = "Rodada"
 	estado:SetAttribute("Fase", "Esperando")
 	estado:SetAttribute("TerminaEm", 0)
+	estado:SetAttribute("Nivel", 1)
 	estado.Parent = ReplicatedStorage
+	Torres.iniciar(cidade, estado)
 
 	local fase, terminaEm = "Esperando", 0
 	RunService.Heartbeat:Connect(function()
@@ -39,10 +42,14 @@ function Rodada.iniciar(renascerTodos: () -> ())
 		fase, terminaEm = nova, fim
 		if nova == "Jogando" then
 			Alvos.recomecar()
+			Torres.comecar(agora)
 			if anterior == "Placar" then
 				-- Volta todo mundo para o céu: um prédio podia reaparecer em cima de um OVNI.
 				renascerTodos()
 			end
+		end
+		if nova ~= "Jogando" then
+			Torres.parar()
 		end
 		Alvos.abrir(nova == "Jogando")
 		estado:SetAttribute("TerminaEm", fim)

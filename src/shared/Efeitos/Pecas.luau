@@ -1,6 +1,9 @@
 --!strict
 -- Peças que só existem na tela do jogador, usadas por todos os efeitos.
 
+local Debris = game:GetService("Debris")
+local TweenService = game:GetService("TweenService")
+
 local Pecas = {}
 
 local pasta = Instance.new("Folder")
@@ -26,6 +29,14 @@ function Pecas.brilho(forma: Enum.PartType, tamanho: Vector3, cor: Color3): Part
 	parte.Material = Enum.Material.Neon
 	Pecas.soVisual(parte)
 	return parte
+end
+
+-- Uma bola de luz que cresce e some.
+function Pecas.explosao(ponto: Vector3, diametro: number, segundos: number, cor: Color3)
+	local bola = Pecas.brilho(Enum.PartType.Ball, Vector3.one, cor)
+	bola.Position = ponto
+	TweenService:Create(bola, TweenInfo.new(segundos), { Size = Vector3.one * diametro, Transparency = 1 }):Play()
+	Debris:AddItem(bola, segundos)
 end
 
 return Pecas
