@@ -11,6 +11,12 @@
 ## Checkpoints
 <!-- Mais recente no topo. Formato: data — missão — o que mudou — testado/não testado — próximo passo -->
 
+### 2026-12-23 — Tarefa #12 (instruções simples) + teste da M01
+- Pedido do responsável: o PO tem 12 anos; instruções sempre simples, com links e onde clicar. Regra no CLAUDE.md, guia `docs/COMO-TESTAR.md` e modelo de PR (PR #13).
+- Esta sessão não pode criar releases no GitHub. Os arquivos de teste ficam na branch `testes`.
+- Arquivo da M01: https://github.com/spadinizammarianlucca-eng/jogo-ovni-roblox/raw/testes/jogo-m01.rbxl. **Testado:** o link baixa (200) e o arquivo é idêntico ao gerado. **Não testado:** abrir no Studio.
+- **Próximo passo:** PO testar a M01 seguindo o guia; aprovar PR #13, layout, D-002 e PR #11.
+
 ### 2026-12-23 — M01
 - `default.project.json` (Rojo): `src/shared` → ReplicatedStorage.Shared, `src/server` → ServerScriptService.Server.
 - Cidade gerada por código: configuração, gerador de layout puro, construtor no servidor, script `Main`.

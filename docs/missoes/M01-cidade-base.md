@@ -25,6 +25,9 @@ No ambiente do Claude Code (Linux), com StyLua 2.0.2, Lune 0.10.4 e Rojo 7.5.1:
 - CI no GitHub Actions (PR #11): StyLua, Testes (Lune) e Build (Rojo) passaram.
 - `rojo build`: gerou o place; conferi com Lune que a árvore é `ReplicatedStorage.Shared` (Config/Cidade, Cidade/Layout, Versao) e `ServerScriptService.Server` (Main como Script, Cidade/Construtor como ModuleScript).
 
+## Arquivo para testar
+https://github.com/spadinizammarianlucca-eng/jogo-ovni-roblox/raw/testes/jogo-m01.rbxl
+
 ## Não testado / pendências
 - **Nada foi executado dentro do Roblox.** `Construtor.luau` e `Main.server.luau` só foram compilados; não foram executados nem checados por tipos (`--!strict` não foi verificado por um analisador). O PO precisa dar Play no Studio e confirmar:
   - o Output mostra `[Cidade] construída: 144 prédios, 185 partes, 648x648 studs`;
