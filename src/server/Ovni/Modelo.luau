@@ -35,7 +35,8 @@ local function carregar(classe: any)
 		)
 		malha.Name = nome
 		malha.Size = Vector3.new(table.unpack(dados.tamanho))
-		malha.CFrame = CFrame.new(table.unpack(dados.centro))
+		-- O importador do Studio vira cada malha de costas; o giro desfaz isso.
+		malha.CFrame = CFrame.new(table.unpack(dados.centro)) * CFrame.Angles(0, math.pi, 0)
 		malha.Color = if nome == "Luz" then corDaLuz(classe) else MATERIAIS[nome].cor
 		malha.Material = MATERIAIS[nome].material
 		malha.Massless = true
