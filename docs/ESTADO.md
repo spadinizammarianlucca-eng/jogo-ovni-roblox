@@ -14,7 +14,7 @@
 ### 2026-12-23 — M01
 - `default.project.json` (Rojo): `src/shared` → ReplicatedStorage.Shared, `src/server` → ServerScriptService.Server.
 - Cidade gerada por código: configuração, gerador de layout puro, construtor no servidor, script `Main`.
-- Testes com Lune em `tests/` e CI com três jobs: StyLua, testes (Lune) e build (Rojo).
+- Testes com Lune em `tests/` e CI com três jobs: StyLua, testes (Lune) e build (Rojo). Os três passaram no PR #11.
 - D-001 aprovada; D-002 proposta (#10).
 - **Testado / não testado:** ver docs/missoes/M01-cidade-base.md.
 - **Próximo passo:** PO testar no Studio, aprovar o layout e a D-002, e aprovar o merge.

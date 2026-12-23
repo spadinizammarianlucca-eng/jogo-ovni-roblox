@@ -2,7 +2,7 @@
 
 - **Issue:** #2
 - **Branch:** `m01-cidade-base`
-- **PR:** ver issue #2
+- **PR:** #11
 - **Status:** Em revisão — aguarda teste no Studio e aprovação do PO
 
 ## Resultado
@@ -22,6 +22,7 @@ No ambiente do Claude Code (Linux), com StyLua 2.0.2, Lune 0.10.4 e Rojo 7.5.1:
 - `lune run tests/rodar.luau`: **20/20 passaram**. Cobrem o layout (determinismo, quantidades, alturas, sem sobreposição, prédios dentro dos quarteirões e dos limites, centro mais alto, tipos/valores, spawns, orçamento de 500 partes, rejeição de config inválida, gerador aleatório) e a compilação de todo `src/`.
 - Controles negativos: com prédios maiores que o lote, 2 testes falharam como esperado; com um arquivo de sintaxe quebrada em `src/`, o teste de compilação falhou como esperado.
 - `stylua --check src/ tests/`: passou.
+- CI no GitHub Actions (PR #11): StyLua, Testes (Lune) e Build (Rojo) passaram.
 - `rojo build`: gerou o place; conferi com Lune que a árvore é `ReplicatedStorage.Shared` (Config/Cidade, Cidade/Layout, Versao) e `ServerScriptService.Server` (Main como Script, Cidade/Construtor como ModuleScript).
 
 ## Não testado / pendências
