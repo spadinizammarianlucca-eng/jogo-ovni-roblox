@@ -17,7 +17,7 @@ Só o PO muda uma decisão para Aprovada/Rejeitada.
 ---
 
 ## D-002 — Cidade base gerada por código a partir de configuração
-- **Status:** Proposta
+- **Status:** Aprovada (PO, 2026-12-23)
 - **Data:** 2026-12-23
 - **Issue:** #10
 - **Contexto:** a M01 precisa de uma cidade. Construí-la à mão no Studio deixaria o mapa fora do Git e sem revisão em PR (contra o espírito da D-001), e o desenvolvedor não tem o Studio.

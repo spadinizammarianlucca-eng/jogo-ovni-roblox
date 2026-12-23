@@ -7,7 +7,7 @@
 
 ## Resultado
 - `default.project.json` do Rojo (D-001 aprovada).
-- Cidade gerada por código (proposta D-002, #10):
+- Cidade gerada por código (D-002 aprovada, #10):
   - `src/shared/Config/Cidade.luau`: todos os parâmetros (grade, tamanhos, alturas, tipos, spawns, teto).
   - `src/shared/Cidade/Layout.luau`: gerador puro e determinístico (sem APIs do Roblox) + validação da configuração.
   - `src/server/Cidade/Construtor.luau`: cria `Workspace.Cidade` (chão, calçadas, prédios, spawns), tags e atributos.
@@ -40,5 +40,5 @@ https://github.com/spadinizammarianlucca-eng/jogo-ovni-roblox/raw/testes/jogo-m0
 - Celular e vários jogadores: não testados.
 - Tipos (`--!strict`) não verificados por um analisador.
 - A borda da cidade não tem parede: o personagem pode cair se andar até o fim (visto no mapa, queda não testada).
-- Aprovação do layout e da D-002 pelo PO.
+- Aprovação do layout pelo PO.
 - O personagem padrão ainda nasce no chão (o OVNI vem na M02).

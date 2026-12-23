@@ -24,8 +24,8 @@ O jogador é um **OVNI** que invade uma cidade. Voa sobre ruas e prédios, ataca
 
 Novas classes serão adicionadas depois do MVP; a configuração de classes deve ser um módulo de dados (ver M03).
 
-## Cidade (M01 — proposta, aguarda aprovação do PO)
-Gerada por código (D-002) a partir de `src/shared/Config/Cidade.luau`. Valores atuais:
+## Cidade (M01 — layout e números aguardam aprovação do PO)
+Gerada por código (D-002, aprovada) a partir de `src/shared/Config/Cidade.luau`. Valores atuais:
 
 | Item | Valor |
 |---|---|

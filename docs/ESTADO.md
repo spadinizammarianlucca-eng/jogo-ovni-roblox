@@ -6,10 +6,15 @@
 - **Situação:** PR aberto; o Claude rodou a M01 no Studio e funcionou. Aguarda o PO confirmar e aprovar
 - **Próxima missão:** M02 — Voo do OVNI (#3), após o merge da M01
 - **Bloqueios:** nenhum
-- **Decisões pendentes:** D-002 (cidade gerada por código) — aguarda aprovação (#10)
+- **Decisões pendentes:** layout da cidade e merge do PR #11
 
 ## Checkpoints
 <!-- Mais recente no topo. Formato: data — missão — o que mudou — testado/não testado — próximo passo -->
+
+### 2026-12-23 — D-002 aprovada
+- O PO aprovou a D-002 (cidade gerada por código). A issue #10 fecha com o merge do PR #11.
+- Só documentos mudaram; nada novo para testar.
+- **Próximo passo:** PO aprovar o layout e o merge do PR #11; decidir sobre o PR #13.
 
 ### 2026-12-23 — M01 rodada no Roblox Studio
 - MCP oficial do Studio ligado ao Claude no computador do PO; Git instalado e projeto clonado.
