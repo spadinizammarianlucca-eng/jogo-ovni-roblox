@@ -27,7 +27,7 @@ No Roblox Studio (Windows), pelo Claude via MCP, com Play e 1 jogador:
 - Nenhum erro do projeto no console.
 
 ## Não testado / pendências
-- `stylua --check` na versão final: o programa sumiu deste computador durante a missão. Quem confere é o CI.
+- O StyLua sumiu deste computador durante a missão; na versão final, quem confere é o CI.
 - Jogo publicado, celular, computadores mais fracos e vários jogadores.
 - Equilíbrio entre os 11 OVNIs: os números são uma proposta para o PO sentir jogando.
 - A caixa de colisão é a mesma para todos; as pontas dos modelos maiores entram um pouco nas paredes.
