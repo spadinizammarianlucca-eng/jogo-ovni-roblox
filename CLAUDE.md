@@ -15,7 +15,7 @@ O PO tem **12 anos**. Tudo o que for para ele tem que ser **simples, direto e co
 
 Regras para as instruções:
 - **Nada de terminal ou comandos** para o PO (nada de `rojo serve`, `git`, etc.).
-- Teste no Studio: gere o arquivo do jogo (`rojo build`), publique numa **pre-release `teste-mNN`** no GitHub e mande o **link direto** do arquivo `.rbxl`. Siga o roteiro de [docs/COMO-TESTAR.md](docs/COMO-TESTAR.md) e mande o link desse guia.
+- Teste no Studio: gere o arquivo do jogo (`rojo build ... -o jogo-mNN.rbxl`), faça commit dele na branch **`testes`** (só arquivos de teste, sem código; atualize o `LEIA-ME.md` dela) e mande o **link direto**: `https://github.com/spadinizammarianlucca-eng/jogo-ovni-roblox/raw/testes/jogo-mNN.rbxl`. (Esta sessão não pode criar releases no GitHub.) Siga o roteiro de [docs/COMO-TESTAR.md](docs/COMO-TESTAR.md) e mande o link desse guia.
 - Evite palavras técnicas; se precisar usar uma, explique em poucas palavras.
 - Coloque as mesmas instruções na seção "O que você precisa fazer" do PR.
 
