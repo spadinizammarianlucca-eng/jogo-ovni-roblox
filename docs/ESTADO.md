@@ -11,6 +11,11 @@
 ## Checkpoints
 <!-- Mais recente no topo. Formato: data — missão — o que mudou — testado/não testado — próximo passo -->
 
+### 2026-12-23 — Mudança para sessão local
+- O trabalho continua numa sessão do Claude Code **no computador do PO** (modo Local), para ligar o Roblox Studio ao Claude pelo servidor MCP oficial do Studio.
+- Pendente: ligar o MCP do Studio; testar a M01 (PR #11) no Studio; aprovação do PR #13, da D-002 (#10) e do PR #11.
+- Cuidado: o MCP mexe no jogo aberto no Studio. O UFO INVASION tem que estar fechado.
+
 ### 2026-12-23 — Tarefa #12 (instruções simples) + teste da M01
 - Pedido do responsável: o PO tem 12 anos; instruções sempre simples, com links e onde clicar. Regra no CLAUDE.md, guia `docs/COMO-TESTAR.md` e modelo de PR (PR #13).
 - Esta sessão não pode criar releases no GitHub. Os arquivos de teste ficam na branch `testes`.
