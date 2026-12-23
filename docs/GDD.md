@@ -122,7 +122,18 @@ A torre mira onde o OVNI vai estar se continuar reto: mudar de direção faz ela
 - Reiniciar e trocar de OVNI não curam: a parte da vida que falta continua faltando.
 - Os tiros das torres não valem durante o placar.
 ## Progresso salvo
-- O que salvar *(a definir na M06)*: ex. pontuação máxima, classes desbloqueadas, moeda.
+Feito na M06; o que salvar foi aprovado pelo PO:
+- Recorde de pontos numa rodada.
+- Total de pontos, de alvos destruídos (prédios e torres) e de rodadas jogadas até o fim.
+- Último OVNI usado, marcado na tela de escolha.
 
+Regras:
+- Salva no fim de cada rodada, quando o jogador sai e quando o servidor fecha.
+- Quem sai no meio leva os pontos, mas a rodada não conta como jogada.
+- O placar mostra "Novo recorde!" quando o jogador passa o seu melhor.
+- Se o Roblox falhar, tenta 4 vezes. Se não der, avisa na tela, guarda os pontos e tenta de novo no próximo salvamento.
+- Nunca grava por cima: sempre soma ao que já está salvo. Dados que o jogo não entende ficam como estão.
+- As três classes continuam liberadas para todos.
+- No Studio, o progresso fica separado do jogo de verdade.
 ## Fora do MVP (ideias)
 Ver [BACKLOG.md](BACKLOG.md).

@@ -8,6 +8,7 @@ local RunService = game:GetService("RunService")
 
 local Alvos = require(script.Parent.Alvos)
 local ConfigInvasao = require(ReplicatedStorage.Shared.Config.Invasao)
+local Progresso = require(script.Parent.Parent.Progresso)
 local Regras = require(ReplicatedStorage.Shared.Invasao.Regras)
 local Torres = require(script.Parent.Parent.Defesa.Torres)
 
@@ -42,6 +43,7 @@ function Rodada.iniciar(cidade: Instance, renascerTodos: () -> ())
 		fase, terminaEm = nova, fim
 		if nova == "Jogando" then
 			Alvos.recomecar()
+			Progresso.comecoDaRodada()
 			Torres.comecar(agora)
 			if anterior == "Placar" then
 				-- Volta todo mundo para o céu: um prédio podia reaparecer em cima de um OVNI.
@@ -50,6 +52,9 @@ function Rodada.iniciar(cidade: Instance, renascerTodos: () -> ())
 		end
 		if nova ~= "Jogando" then
 			Torres.parar()
+		end
+		if nova == "Placar" then
+			Progresso.fimDaRodada()
 		end
 		Alvos.abrir(nova == "Jogando")
 		estado:SetAttribute("TerminaEm", fim)

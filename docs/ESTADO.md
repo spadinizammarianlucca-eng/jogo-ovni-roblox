@@ -1,18 +1,25 @@
 # Estado do projeto
 
 ## Agora
-- **Missão atual:** M05 — Defesa da cidade (#6)
-- **Branch:** `m05-defesa`
-- **Situação:** torres, vida do OVNI e dificuldade que aumenta prontas e testadas no Studio pelo Claude; aguarda o PO jogar e aprovar
-- **Próxima missão:** M06 — HUD e progresso salvo (#7), após o merge da M05
-- **Bloqueios:** nenhum
-- **Decisões pendentes:** aprovação da M05 e do PR #13
+- **Missão atual:** M06 — HUD e progresso salvo (#7)
+- **Branch:** `m06-progresso`
+- **Situação:** progresso salvo pronto e testado com um cofre de mentira; falta testar com o DataStore de verdade
+- **Próxima missão:** nenhuma; a M06 é a última do MVP. O PO escolhe o que vem depois
+- **Bloqueios:** o PO precisa publicar o jogo como experiência nova e privada, para o DataStore funcionar
+- **Decisões pendentes:** aprovação da M06 e do PR #13
 
 ## Checkpoints
 <!-- Mais recente no topo. Formato: data — missão — o que mudou — testado/não testado — próximo passo -->
 
-### 2026-12-23 — M05
-- Torres que miram e atiram, vida do OVNI com recuperação e explosão, e mais torres a cada minuto, com os números aprovados pelo PO.
+### 2026-12-23 — M06
+- Recorde, totais e último OVNI salvos com DataStore; "Novo recorde!" no placar; avisos quando não dá para abrir ou salvar.
+- **Testado / não testado:** ver docs/missoes/M06-hud-e-progresso.md.
+- **Próximo passo:** PO publicar o jogo como experiência nova e privada; depois, testar o salvamento de verdade.
+
+### 2026-12-23 — M05 concluída
+- PR #17 aprovado pelo PO e juntado na `main`; issue #6 fechada.
+
+### 2026-12-23 — M05- Torres que miram e atiram, vida do OVNI com recuperação e explosão, e mais torres a cada minuto, com os números aprovados pelo PO.
 - **Testado / não testado:** ver docs/missoes/M05-defesa-da-cidade.md.
 - **Próximo passo:** PO jogar uma rodada e dizer se aprova, principalmente a dificuldade.
 

@@ -35,7 +35,7 @@ relogio.Parent = caixa
 local pontos = Estilo.texto("Pontos", "", 20)
 pontos.Position = UDim2.fromScale(0.4, 0)
 pontos.Size = UDim2.fromScale(0.6, 1)
-pontos.TextColor3 = Color3.fromRGB(255, 220, 80)
+pontos.TextColor3 = Estilo.DESTAQUE
 pontos.Parent = caixa
 
 tela.Parent = interface
@@ -69,7 +69,7 @@ local quadro = Instance.new("Frame")
 quadro.Name = "Quadro"
 quadro.AnchorPoint = Vector2.new(0.5, 0.5)
 quadro.Position = UDim2.fromScale(0.5, 0.5)
-quadro.Size = UDim2.fromOffset(440, 130 + MAX_LINHAS * 30)
+quadro.Size = UDim2.fromOffset(440, 150 + MAX_LINHAS * 30)
 quadro.BackgroundColor3 = Estilo.FUNDO
 quadro.BackgroundTransparency = 0.1
 Estilo.arredondar(quadro, 14)
@@ -85,6 +85,13 @@ proxima.AnchorPoint = Vector2.new(0, 1)
 proxima.Position = UDim2.new(0, 0, 1, -12)
 proxima.Size = UDim2.new(1, 0, 0, 24)
 proxima.Parent = quadro
+
+local meuRecorde = Estilo.texto("Recorde", "", 16)
+meuRecorde.AnchorPoint = Vector2.new(0, 1)
+meuRecorde.Position = UDim2.new(0, 0, 1, -36)
+meuRecorde.Size = UDim2.new(1, 0, 0, 24)
+meuRecorde.TextColor3 = Estilo.DESTAQUE
+meuRecorde.Parent = quadro
 
 local linhas: { TextLabel } = {}
 for n = 1, MAX_LINHAS do
@@ -112,7 +119,7 @@ local function preencherPlacar()
 		linha.Visible = dados ~= nil
 		if dados then
 			linha.Text = `{n}º  {dados.nome}: {dados.pontos} pontos (destruiu {dados.predios})`
-			linha.TextColor3 = if dados.eu then Color3.fromRGB(255, 220, 80) else Estilo.TEXTO
+			linha.TextColor3 = if dados.eu then Estilo.DESTAQUE else Estilo.TEXTO
 		end
 	end
 end
@@ -131,6 +138,14 @@ RunService.RenderStepped:Connect(function()
 		pontos.Text = `{jogador:GetAttribute("Pontos") or 0} pontos`
 	elseif telaPlacar.Enabled then
 		preencherPlacar()
+		local novo = jogador:GetAttribute("NovoRecorde") == true
+		titulo.Text = if novo then "Novo recorde!" else "Fim da rodada!"
+		titulo.TextColor3 = if novo then Estilo.DESTAQUE else Estilo.TEXTO
+		if jogador:GetAttribute("Progresso") == "Falhou" then
+			meuRecorde.Text = "Não consegui salvar seu progresso"
+		else
+			meuRecorde.Text = `Seu recorde: {jogador:GetAttribute("Recorde") or 0} pontos`
+		end
 		proxima.Text = `Próxima rodada em {math.max(0, math.ceil(falta))}s`
 	end
 end)

@@ -10,6 +10,7 @@ local StarterPlayer = game:GetService("StarterPlayer")
 local Classes = require(ReplicatedStorage.Shared.Config.Classes)
 local ConfigDefesa = require(ReplicatedStorage.Shared.Config.Defesa)
 local Modelo = require(script.Parent.Modelo)
+local Progresso = require(script.Parent.Parent.Progresso)
 local Regras = require(ReplicatedStorage.Shared.Classes.Regras)
 local Vida = require(script.Parent.Vida)
 
@@ -111,6 +112,7 @@ function Entrada.iniciar(pontos: { Vector3 }): () -> ()
 		local classe = Regras.porId(Classes, id)
 		if classe and podePedir(jogador) then
 			classeDe[jogador] = classe
+			Progresso.escolheu(jogador, classe.id)
 			-- Destruído, ele já volta com a classe nova quando a espera acabar.
 			if not Vida.destruido(jogador) then
 				nascer(jogador, false)

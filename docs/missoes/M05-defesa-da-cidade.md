@@ -2,7 +2,8 @@
 
 - **Issue:** #6
 - **Branch:** `m05-defesa`
-- **Status:** Em revisão — aguarda o PO jogar e aprovar
+- **PR:** #17
+- **Status:** Concluída — PR #17 aprovado pelo PO e juntado em 2026-12-23
 
 ## Resultado
 - Torres antiaéreas que aparecem com o tempo, miram e atiram (`src/server/Defesa/Torres.luau`).
