@@ -3,7 +3,7 @@
 - **Issue:** #2
 - **Branch:** `m01-cidade-base`
 - **PR:** #11
-- **Status:** Em revisão — rodou no Studio (teste do Claude); aguarda confirmação e aprovação do PO
+- **Status:** Concluída — PR #11 aprovado pelo PO e juntado em 2026-12-23
 
 ## Resultado
 - `default.project.json` do Rojo (D-001 aprovada).
@@ -36,9 +36,7 @@ No Roblox Studio (Windows), pelo Claude via MCP, em 2026-12-23, com o `jogo-m01.
 https://github.com/spadinizammarianlucca-eng/jogo-ovni-roblox/raw/testes/jogo-m01.rbxl
 
 ## Não testado / pendências
-- Confirmação do PO no Studio.
 - Celular e vários jogadores: não testados.
 - Tipos (`--!strict`) não verificados por um analisador.
 - A borda da cidade não tem parede: o personagem pode cair se andar até o fim (visto no mapa, queda não testada).
-- Aprovação do layout pelo PO.
 - O personagem padrão ainda nasce no chão (o OVNI vem na M02).

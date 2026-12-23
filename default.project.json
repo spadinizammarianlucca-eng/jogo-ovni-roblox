@@ -1,7 +1,28 @@
 {
   "name": "jogo-ovni-roblox",
+  "emitLegacyScripts": false,
   "tree": {
     "$className": "DataModel",
+    "Workspace": {
+      "$properties": {
+        "AuthorityMode": { "Enum": 0 },
+        "StreamingEnabled": true
+      }
+    },
+    "Players": {
+      "$properties": {
+        "CharacterAutoLoads": false
+      }
+    },
+    "StarterPlayer": {
+      "$properties": {
+        "LoadCharacterAppearance": false,
+        "EnableMouseLockOption": false,
+        "CameraMinZoomDistance": 25,
+        "CameraMaxZoomDistance": 90,
+        "DevComputerCameraMovementMode": "Follow"
+      }
+    },
     "ReplicatedStorage": {
       "Shared": {
         "$path": "src/shared"

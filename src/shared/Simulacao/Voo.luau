@@ -1,0 +1,67 @@
+--!strict
+-- Voo do OVNI (M02): lê os controles e muda a velocidade. As contas ficam em Shared.Voo.Fisica.
+
+local Shared = script.Parent.Parent
+
+local ConfigCidade = require(Shared.Config.Cidade)
+local ConfigVoo = require(Shared.Config.Voo)
+local Fisica = require(Shared.Voo.Fisica)
+local Layout = require(Shared.Cidade.Layout)
+
+assert(Fisica.validarConfig(ConfigVoo))
+
+-- Calculado da configuração: dá o mesmo resultado no servidor e no cliente.
+local LIMITES = Fisica.limitesDoVoo(ConfigVoo, Layout.gerar(ConfigCidade).limites)
+
+local Voo = {}
+
+Voo.Acoes = {
+	{
+		nome = "VooDirecao",
+		tipo = Enum.InputActionType.Direction2D,
+		teclas = {
+			Teclado = {
+				Up = Enum.KeyCode.W,
+				Down = Enum.KeyCode.S,
+				Left = Enum.KeyCode.A,
+				Right = Enum.KeyCode.D,
+			},
+			Controle = { KeyCode = Enum.KeyCode.Thumbstick1 },
+		},
+	},
+	{
+		nome = "VooAltura",
+		tipo = Enum.InputActionType.Direction1D,
+		teclas = {
+			Teclado = { Up = Enum.KeyCode.Space, Down = Enum.KeyCode.LeftShift },
+			Controle = { Up = Enum.KeyCode.ButtonR2, Down = Enum.KeyCode.ButtonL2 },
+		},
+	},
+}
+
+function Voo.simularJogador(jogador: Player, raiz: BasePart, controles: Instance, dt: number)
+	local acaoDirecao = controles:FindFirstChild("VooDirecao") :: InputAction?
+	local acaoAltura = controles:FindFirstChild("VooAltura") :: InputAction?
+	if not acaoDirecao or not acaoAltura then
+		return
+	end
+
+	local direcao = acaoDirecao:GetState() :: Vector2
+	local olhar = jogador:GetCameraState().CFrame.LookVector
+	local x, z = Fisica.direcaoNoMapa(olhar.X, olhar.Z, direcao.X, direcao.Y)
+	local y = Fisica.sanear(acaoAltura:GetState())
+
+	local vel = raiz.AssemblyLinearVelocity
+	local pos = raiz.Position
+	local nova = Fisica.passo(
+		ConfigVoo,
+		{ x = vel.X, y = vel.Y, z = vel.Z },
+		{ x = pos.X, y = pos.Y, z = pos.Z },
+		{ x = x, y = y, z = z },
+		LIMITES,
+		dt
+	)
+	raiz.AssemblyLinearVelocity = Vector3.new(nova.x, nova.y, nova.z)
+end
+
+return Voo
