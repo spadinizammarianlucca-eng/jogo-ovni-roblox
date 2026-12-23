@@ -3,9 +3,9 @@
 ## Agora
 - **Missão atual:** M06 — HUD e progresso salvo (#7)
 - **Branch:** `m06-progresso`
-- **Situação:** progresso salvo pronto e testado com um cofre de mentira; falta testar com o DataStore de verdade
+- **Situação:** progresso salvo pronto e testado no Studio com o DataStore de verdade; aguarda o PO jogar e aprovar
 - **Próxima missão:** nenhuma; a M06 é a última do MVP. O PO escolhe o que vem depois
-- **Bloqueios:** o PO precisa publicar o jogo como experiência nova e privada, para o DataStore funcionar
+- **Bloqueios:** nenhum
 - **Decisões pendentes:** aprovação da M06 e do PR #13
 
 ## Checkpoints
@@ -14,19 +14,22 @@
 ### 2026-12-23 — M06
 - Recorde, totais e último OVNI salvos com DataStore; "Novo recorde!" no placar; avisos quando não dá para abrir ou salvar.
 - **Testado / não testado:** ver docs/missoes/M06-hud-e-progresso.md.
-- **Próximo passo:** PO publicar o jogo como experiência nova e privada; depois, testar o salvamento de verdade.
+- O PO publicou um jogo novo para os testes, e o recorde voltou ao sair e entrar.
+- **Próximo passo:** PO jogar uma rodada, sair, entrar de novo e dizer se aprova.
 
 ### 2026-12-23 — M05 concluída
 - PR #17 aprovado pelo PO e juntado na `main`; issue #6 fechada.
 
-### 2026-12-23 — M05- Torres que miram e atiram, vida do OVNI com recuperação e explosão, e mais torres a cada minuto, com os números aprovados pelo PO.
+### 2026-12-23 — M05
+- Torres que miram e atiram, vida do OVNI com recuperação e explosão, e mais torres a cada minuto, com os números aprovados pelo PO.
 - **Testado / não testado:** ver docs/missoes/M05-defesa-da-cidade.md.
 - **Próximo passo:** PO jogar uma rodada e dizer se aprova, principalmente a dificuldade.
 
 ### 2026-12-23 — M04 concluída
 - PR #16 aprovado pelo PO e juntado na `main`; issue #5 fechada.
 
-### 2026-12-23 — M04- Tiro normal, prédios que perdem vida e desabam, pontos, rodada de 3 minutos e placar, com os números aprovados pelo PO.
+### 2026-12-23 — M04
+- Tiro normal, prédios que perdem vida e desabam, pontos, rodada de 3 minutos e placar, com os números aprovados pelo PO.
 - A câmera subiu um pouco, para o OVNI não tampar a mira.
 - **Testado / não testado:** ver docs/missoes/M04-invasao-e-pontos.md.
 - **Próximo passo:** PO jogar uma rodada e dizer se aprova.

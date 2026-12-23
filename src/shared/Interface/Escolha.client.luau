@@ -155,9 +155,9 @@ local function mostrarProgresso()
 	if temDados then
 		recorde.Text = `Seu recorde: {numero("Recorde")} pontos`
 		totais.Text =
-			`No total: {numero("TotalPontos")} pontos, {numero("TotalDestruidos")} alvos destruídos e {numero(
+			`Pontos no total: {numero("TotalPontos")}  |  Alvos destruídos: {numero("TotalDestruidos")}  |  Rodadas: {numero(
 				"TotalRodadas"
-			)} rodadas`
+			)}`
 	else
 		recorde.Text = if situacao == "Falhou" then "Não consegui abrir seu progresso" else "Abrindo seu progresso..."
 		totais.Text = ""

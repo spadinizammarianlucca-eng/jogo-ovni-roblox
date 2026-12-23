@@ -2,7 +2,8 @@
 
 - **Issue:** #7
 - **Branch:** `m06-progresso`
-- **Status:** Em revisão — falta testar com o DataStore de verdade e o PO aprovar
+- **PR:** #18
+- **Status:** Em revisão — aguarda o PO jogar e aprovar
 
 ## Resultado
 - HUD: vida (M05), pontos e tempo (M04) e recarga do poder (M03) já estavam na tela. Entraram o recorde, os totais, o último OVNI e "Novo recorde!".
@@ -29,8 +30,12 @@ No Roblox Studio (Windows), pelo Claude via MCP, com Play e 1 jogador, numa cóp
 
 No place final, sem publicar: aparece o aviso de que não abriu o progresso, e o jogo funciona.
 
+Com o **DataStore de verdade**, no Studio, em um jogo novo publicado pelo PO (place 123435856571767, cofre `ProgressoTeste`), com pontos postos pelo teste:
+- Uma rodada completa de 3 minutos com 120 pontos salvou; ao entrar de novo, recorde, totais e último OVNI voltaram.
+- Parar o Play no meio da rodada seguinte, com 50 pontos, também salvou: total 170, recorde 120 e a rodada não contou.
+
 ## Não testado / pendências
-- **DataStore de verdade:** o place precisa estar publicado. Falta ver o recorde voltar depois de sair e entrar.
-- Salvamento quando o servidor fecha: ao parar o Play, o registro não mostrou se gravou.
+- Jogo publicado aberto pelo aplicativo do Roblox (cofre `Progresso`), fora do Studio.
+- Texto dos totais trocado depois dos testes, para não aparecer "1 rodadas": falta ver no Studio. O jogo publicado ainda tem o texto antigo.
 - Vários jogadores, gamepad, celular e internet lenta.
-- Depois de publicar: cadastrar o modelo `User_{UserId}` no Creator Hub, para o Roblox apagar os dados de quem pedir.
+- Cadastrar o modelo `User_{UserId}` no Creator Hub, para o Roblox apagar os dados de quem pedir.
