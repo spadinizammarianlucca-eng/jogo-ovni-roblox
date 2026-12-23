@@ -24,7 +24,7 @@ O jogador é um **OVNI** que invade uma cidade. Voa sobre ruas e prédios, ataca
 
 Novas classes serão adicionadas depois do MVP; a configuração de classes deve ser um módulo de dados (ver M03).
 
-## Cidade (M01 — layout e números aguardam aprovação do PO)
+## Cidade (M01)
 Gerada por código (D-002, aprovada) a partir de `src/shared/Config/Cidade.luau`. Valores atuais:
 
 | Item | Valor |
@@ -50,8 +50,29 @@ Tipos de alvo por altura (vida e pontos **provisórios**, definir na M04):
 
 Cada prédio tem a tag `AlvoCidade` e os atributos `Tipo`, `Vida`, `VidaMax` e `Pontos`. Os spawns têm a tag `SpawnOVNI`. A pasta `Workspace.Cidade` tem os atributos `LimiteMin` e `LimiteMax` (área do mapa, para a M02).
 
-## Pontuação
-- Pontos por alvo destruído *(valores a definir na M04)*.
+## Voo (M02)
+O jogador nasce como OVNI num dos 4 pontos do céu. O voo tem **embalo** (escolha do PO): ao soltar as teclas, ele desliza um pouco antes de parar.
+
+| Ação | Teclado | Controle |
+|---|---|---|
+| Frente, trás e lados | W A S D | Analógico esquerdo |
+| Subir / descer | Espaço / Shift esquerdo | R2 / L2 |
+| Girar a câmera | Botão direito do mouse ou setas | Analógico direito |
+| Reiniciar | Botão na tela ou menu (Esc) | Menu |
+
+"Frente" é para onde a câmera olha. Os números ficam em `src/shared/Config/Voo.luau`:
+
+| Item | Valor |
+|---|---|
+| Velocidade máxima | 80 studs/s (subir e descer: 45) |
+| Aceleração | 90 studs/s² |
+| Freio (embalo) | 1,4; menor = desliza mais longe |
+| Altura do centro do OVNI | 5 a 292 studs |
+| Distância até a borda do mapa | 8 studs |
+
+Celular: planejado (botões na tela para voar, subir e descer), ainda não feito.
+
+## Pontuação- Pontos por alvo destruído *(valores a definir na M04)*.
 - Calculada no servidor.
 
 ## Defesa da cidade

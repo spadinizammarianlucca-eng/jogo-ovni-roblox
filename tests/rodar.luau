@@ -7,6 +7,7 @@ local process = require("@lune/process")
 local arquivos = {
 	"./Compilacao.spec",
 	"./Layout.spec",
+	"./Voo.spec",
 }
 
 local total, falhas = 0, 0

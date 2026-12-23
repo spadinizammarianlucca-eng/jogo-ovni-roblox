@@ -1,18 +1,27 @@
 # Estado do projeto
 
 ## Agora
-- **Missão atual:** M01 — Cidade base (#2)
-- **Branch:** `m01-cidade-base`
-- **Situação:** PR aberto; o Claude rodou a M01 no Studio e funcionou. Aguarda o PO confirmar e aprovar
-- **Próxima missão:** M02 — Voo do OVNI (#3), após o merge da M01
+- **Missão atual:** M02 — Voo do OVNI (#3)
+- **Branch:** `m02-voo`
+- **Situação:** voo pronto e testado no Studio pelo Claude; PR #14 aberto; o PO aprovou o embalo; aguarda aprovação do merge
+- **Próxima missão:** M03 — Classes de OVNI (#4), após o merge da M02
 - **Bloqueios:** nenhum
-- **Decisões pendentes:** layout da cidade e merge do PR #11
+- **Decisões pendentes:** aprovação da M02 e do PR #13
 
 ## Checkpoints
 <!-- Mais recente no topo. Formato: data — missão — o que mudou — testado/não testado — próximo passo -->
 
-### 2026-12-23 — D-002 aprovada
-- O PO aprovou a D-002 (cidade gerada por código). A issue #10 fecha com o merge do PR #11.
+### 2026-12-23 — M02
+- OVNI no lugar do personagem, voo com embalo (escolha do PO), limites do mapa, câmera e renascimento.
+- D-003 (o servidor manda no movimento) aprovada pelo PO.
+- **Testado / não testado:** ver docs/missoes/M02-voo.md.
+- O PO voou e aprovou o embalo. Achou um defeito no reiniciar pelo Esc: corrigido e testado.
+- **Próximo passo:** PO aprovar o merge do PR #14.
+
+### 2026-12-23 — M01 concluída
+- PR #11 aprovado pelo PO e juntado na `main`; issues #2 e #10 fechadas.
+
+### 2026-12-23 — D-002 aprovada- O PO aprovou a D-002 (cidade gerada por código). A issue #10 fecha com o merge do PR #11.
 - Só documentos mudaram; nada novo para testar.
 - **Próximo passo:** PO aprovar o layout e o merge do PR #11; decidir sobre o PR #13.
 

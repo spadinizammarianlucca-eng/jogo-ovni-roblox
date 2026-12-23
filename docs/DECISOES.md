@@ -24,3 +24,14 @@ Só o PO muda uma decisão para Aprovada/Rejeitada.
 - **Proposta:** o servidor gera a cidade ao iniciar, a partir de `src/shared/Config/Cidade.luau`. O cálculo do layout fica em `src/shared/Cidade/Layout.luau`, um módulo puro e determinístico (semente fixa) testado com Lune; `src/server/Cidade/Construtor.luau` transforma o layout em partes no Workspace.
 - **Consequências:** visual inicial simples (blocos); a cidade só aparece ao dar Play. Arte detalhada pode vir depois por cima do mesmo layout (híbrido).
 - **Alternativas:** cidade feita à mão no Studio; híbrido desde já.
+
+---
+
+## D-003 — O servidor manda no movimento (Server Authority)
+- **Status:** Aprovada (PO, 2026-12-23)
+- **Data:** 2026-12-23
+- **Issue:** #3 (decidida junto com a M02; sem issue própria)
+- **Contexto:** a M02 pede movimento validado no servidor, sem confiar no cliente.
+- **Proposta:** usar o modo Server Authority do Roblox (`Workspace.AuthorityMode = Server`, no `default.project.json`). O jogador só manda quais teclas apertou; servidor e cliente rodam a mesma simulação (`src/shared/Simulacao`), e o cliente prevê o resultado para responder na hora.
+- **Consequências:** o modo liga outras configurações (StreamingEnabled, sinais adiados, Input Action System). Todo código de jogo que mexe no OVNI tem que ficar em `src/shared/Simulacao` e seguir as regras do topo do arquivo. O modo é novo no Roblox e pode mudar.
+- **Alternativas:** o cliente move o OVNI e o servidor só confere (mais simples, mais fácil de trapacear).
