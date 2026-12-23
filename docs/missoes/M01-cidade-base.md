@@ -3,7 +3,7 @@
 - **Issue:** #2
 - **Branch:** `m01-cidade-base`
 - **PR:** #11
-- **Status:** Em revisão — aguarda teste no Studio e aprovação do PO
+- **Status:** Em revisão — rodou no Studio (teste do Claude); aguarda confirmação e aprovação do PO
 
 ## Resultado
 - `default.project.json` do Rojo (D-001 aprovada).
@@ -25,13 +25,20 @@ No ambiente do Claude Code (Linux), com StyLua 2.0.2, Lune 0.10.4 e Rojo 7.5.1:
 - CI no GitHub Actions (PR #11): StyLua, Testes (Lune) e Build (Rojo) passaram.
 - `rojo build`: gerou o place; conferi com Lune que a árvore é `ReplicatedStorage.Shared` (Config/Cidade, Cidade/Layout, Versao) e `ServerScriptService.Server` (Main como Script, Cidade/Construtor como ModuleScript).
 
+No Roblox Studio (Windows), pelo Claude via MCP, em 2026-12-23, com o `jogo-m01.rbxl` (scripts idênticos aos do commit `8aad737`) e Play com 1 jogador:
+- Saída: `[Cidade] construída: 144 prédios, 185 partes, 648x648 studs`; nenhum erro dos scripts do projeto.
+- 185 partes ancoradas; 144 prédios com tag e atributos; 4 spawns com tag; 36 calçadas; limites corretos.
+- Alturas de 25 a 113 studs; tipos: 8 Pequeno, 105 Medio, 31 Grande.
+- O personagem nasce no chão, anda na rua, sobe na calçada e é barrado pela parede do prédio.
+- Cerca de 60 quadros por segundo numa medição de 5 s, só no PC do PO.
+
 ## Arquivo para testar
 https://github.com/spadinizammarianlucca-eng/jogo-ovni-roblox/raw/testes/jogo-m01.rbxl
 
 ## Não testado / pendências
-- **Nada foi executado dentro do Roblox.** `Construtor.luau` e `Main.server.luau` só foram compilados; não foram executados nem checados por tipos (`--!strict` não foi verificado por um analisador). O PO precisa dar Play no Studio e confirmar:
-  - o Output mostra `[Cidade] construída: 144 prédios, 185 partes, 648x648 studs`;
-  - a cidade aparece e o personagem não cai no vazio;
-  - desempenho aceitável.
+- Confirmação do PO no Studio.
+- Celular e vários jogadores: não testados.
+- Tipos (`--!strict`) não verificados por um analisador.
+- A borda da cidade não tem parede: o personagem pode cair se andar até o fim (visto no mapa, queda não testada).
 - Aprovação do layout e da D-002 pelo PO.
 - O personagem padrão ainda nasce no chão (o OVNI vem na M02).

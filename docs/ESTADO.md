@@ -3,13 +3,20 @@
 ## Agora
 - **Missão atual:** M01 — Cidade base (#2)
 - **Branch:** `m01-cidade-base`
-- **Situação:** PR aberto, aguardando revisão e teste no Studio pelo PO
+- **Situação:** PR aberto; o Claude rodou a M01 no Studio e funcionou. Aguarda o PO confirmar e aprovar
 - **Próxima missão:** M02 — Voo do OVNI (#3), após o merge da M01
 - **Bloqueios:** nenhum
 - **Decisões pendentes:** D-002 (cidade gerada por código) — aguarda aprovação (#10)
 
 ## Checkpoints
 <!-- Mais recente no topo. Formato: data — missão — o que mudou — testado/não testado — próximo passo -->
+
+### 2026-12-23 — M01 rodada no Roblox Studio
+- MCP oficial do Studio ligado ao Claude no computador do PO; Git instalado e projeto clonado.
+- **Testado (pelo Claude, via MCP, com Play no Studio):** a cidade é construída e o personagem anda nela. Detalhes em docs/missoes/M01-cidade-base.md.
+- **Não testado:** celular, vários jogadores e confirmação do PO.
+- UFO INVASION não foi aberto nem alterado.
+- **Próximo passo:** PO olhar a cidade e decidir sobre o layout, a D-002 (#10), o PR #13 e o PR #11.
 
 ### 2026-12-23 — Mudança para sessão local
 - O trabalho continua numa sessão do Claude Code **no computador do PO** (modo Local), para ligar o Roblox Studio ao Claude pelo servidor MCP oficial do Studio.
