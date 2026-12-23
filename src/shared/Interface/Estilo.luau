@@ -5,6 +5,7 @@ local Estilo = {}
 
 Estilo.FUNDO = Color3.fromRGB(30, 35, 45)
 Estilo.TEXTO = Color3.new(1, 1, 1)
+Estilo.DESTAQUE = Color3.fromRGB(255, 220, 80)
 
 function Estilo.arredondar(objeto: GuiObject, raio: number)
 	local cantos = Instance.new("UICorner")

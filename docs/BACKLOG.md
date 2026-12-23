@@ -10,8 +10,8 @@ Toda linha aqui tem (ou terá) uma issue. Prioridade definida pelo PO com o PM.
 | 2 | M02 — Voo do OVNI | #3 | Concluída (PR #14) |
 | 3 | M03 — Classes de OVNI | #4 | Concluída (PR #15) |
 | 4 | M04 — Invasão e pontos | #5 | Concluída (PR #16) |
-| 5 | M05 — Defesa da cidade | #6 | Em revisão |
-| 6 | M06 — HUD e progresso salvo | #7 | A fazer |
+| 5 | M05 — Defesa da cidade | #6 | Concluída (PR #17) |
+| 6 | M06 — HUD e progresso salvo | #7 | Em revisão |
 
 ## Decisões abertas
 Nenhuma no momento.
