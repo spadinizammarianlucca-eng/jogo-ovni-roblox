@@ -18,11 +18,18 @@ O jogador é um **OVNI** que invade uma cidade. Voa sobre ruas e prédios, ataca
 ## Classes
 | Classe | Velocidade | Vida | Habilidade | Recarga |
 |---|---|---|---|---|
-| Scout | Alta | Baixa | Invisibilidade temporária | *(a definir)* |
-| Hunter | Média | Média | Laser que persegue o alvo | *(a definir)* |
-| Destroyer | Baixa | Alta | Bomba de plasma em área | *(a definir)* |
+| Scout | 110 | 70 | Invisibilidade por 5 s | 15 s |
+| Hunter | 80 | 100 | Laser que persegue o alvo | 6 s |
+| Destroyer | 55 | 180 | Bomba de plasma em área | 12 s |
 
-Novas classes serão adicionadas depois do MVP; a configuração de classes deve ser um módulo de dados (ver M03).
+Números aprovados pelo PO para começar; ficam em `src/shared/Config/Classes.luau`. Para criar uma classe, basta copiar um bloco desse arquivo.
+
+- A escolha aparece ao entrar e no botão **Trocar OVNI**. Subir, descer e acelerar mudam na mesma proporção da velocidade.
+- **Invisível:** os outros não veem o OVNI; o dono vê um fantasma.
+- **Laser:** 220 studs/s; procura o prédio mais perto da mira, até 350 studs de distância e 45 graus para cada lado.
+- **Bomba:** cai com o embalo do OVNI e explode num raio de 45 studs.
+- A recarga continua valendo depois de reiniciar ou trocar de OVNI.
+- Os poderes ainda não tiram vida dos prédios: isso é a M04.
 
 ## Cidade (M01)
 Gerada por código (D-002, aprovada) a partir de `src/shared/Config/Cidade.luau`. Valores atuais:
@@ -58,13 +65,14 @@ O jogador nasce como OVNI num dos 4 pontos do céu. O voo tem **embalo** (escolh
 | Frente, trás e lados | W A S D | Analógico esquerdo |
 | Subir / descer | Espaço / Shift esquerdo | R2 / L2 |
 | Girar a câmera | Botão direito do mouse ou setas | Analógico direito |
+| Usar o poder | Q | X |
 | Reiniciar | Botão na tela ou menu (Esc) | Menu |
 
 "Frente" é para onde a câmera olha. Os números ficam em `src/shared/Config/Voo.luau`:
 
 | Item | Valor |
 |---|---|
-| Velocidade máxima | 80 studs/s (subir e descer: 45) |
+| Velocidade máxima | 80 studs/s (subir e descer: 45); muda com a classe |
 | Aceleração | 90 studs/s² |
 | Freio (embalo) | 1,4; menor = desliza mais longe |
 | Altura do centro do OVNI | 5 a 292 studs |

@@ -3,15 +3,23 @@
 
 local Shared = script.Parent.Parent
 
+local Classes = require(Shared.Config.Classes)
 local ConfigCidade = require(Shared.Config.Cidade)
 local ConfigVoo = require(Shared.Config.Voo)
 local Fisica = require(Shared.Voo.Fisica)
 local Layout = require(Shared.Cidade.Layout)
+local Regras = require(Shared.Classes.Regras)
 
 assert(Fisica.validarConfig(ConfigVoo))
+assert(Regras.validar(Classes))
 
 -- Calculado da configuração: dá o mesmo resultado no servidor e no cliente.
 local LIMITES = Fisica.limitesDoVoo(ConfigVoo, Layout.gerar(ConfigCidade).limites)
+
+local VOO_DA_CLASSE: { [string]: any } = {}
+for _, classe in Classes do
+	VOO_DA_CLASSE[classe.id] = Regras.configDoVoo(ConfigVoo, classe)
+end
 
 local Voo = {}
 
@@ -42,7 +50,8 @@ Voo.Acoes = {
 function Voo.simularJogador(jogador: Player, raiz: BasePart, controles: Instance, dt: number)
 	local acaoDirecao = controles:FindFirstChild("VooDirecao") :: InputAction?
 	local acaoAltura = controles:FindFirstChild("VooAltura") :: InputAction?
-	if not acaoDirecao or not acaoAltura then
+	local config = VOO_DA_CLASSE[raiz:GetAttribute("Classe") :: any]
+	if not acaoDirecao or not acaoAltura or not config then
 		return
 	end
 
@@ -54,7 +63,7 @@ function Voo.simularJogador(jogador: Player, raiz: BasePart, controles: Instance
 	local vel = raiz.AssemblyLinearVelocity
 	local pos = raiz.Position
 	local nova = Fisica.passo(
-		ConfigVoo,
+		config,
 		{ x = vel.X, y = vel.Y, z = vel.Z },
 		{ x = pos.X, y = pos.Y, z = pos.Z },
 		{ x = x, y = y, z = z },

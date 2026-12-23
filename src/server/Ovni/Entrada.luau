@@ -1,36 +1,58 @@
 --!strict
--- Faz cada jogador nascer como OVNI num dos pontos do céu, e renascer se for destruído (M02).
--- O nascimento automático está desligado no projeto: assim ninguém aparece antes de a cidade existir.
+-- Faz cada jogador nascer com o OVNI que escolheu, num dos pontos do céu, e renascer se for destruído.
+-- O nascimento automático está desligado no projeto: ninguém aparece antes de a cidade existir
+-- e de escolher uma classe (M03).
 
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local StarterPlayer = game:GetService("StarterPlayer")
 
+local Classes = require(ReplicatedStorage.Shared.Config.Classes)
 local Modelo = require(script.Parent.Modelo)
+local Regras = require(ReplicatedStorage.Shared.Classes.Regras)
 
--- Espera mínima entre dois pedidos de reiniciar do mesmo jogador, em segundos.
-local ESPERA_REINICIO = 2
+-- Espera mínima entre dois pedidos (reiniciar ou trocar de OVNI) do mesmo jogador, em segundos.
+local ESPERA_PEDIDO = 2
 
 local Entrada = {}
+
+local function novoPedido(nome: string): RemoteEvent
+	local pedido = Instance.new("RemoteEvent")
+	pedido.Name = nome
+	pedido.Parent = ReplicatedStorage
+	return pedido
+end
 
 function Entrada.iniciar(pontos: { Vector3 })
 	Modelo.criar().Parent = StarterPlayer
 
-	-- O cliente só pede para reiniciar; quem faz é o servidor (ver Shared/Interface/Reiniciar).
-	local pedido = Instance.new("RemoteEvent")
-	pedido.Name = "PedirReinicio"
-	pedido.Parent = ReplicatedStorage
+	-- O cliente só pede; quem faz é o servidor (ver Shared/Interface).
+	local pedirReinicio = novoPedido("PedirReinicio")
+	local escolherClasse = novoPedido("EscolherClasse")
 
 	local proximo = 0
 	local ultimoPedido: { [Player]: number } = {}
+	local classeDe: { [Player]: any } = {}
+	-- A recarga do poder continua no OVNI novo: reiniciar não pode servir para recarregar.
+	local prontoEm: { [Player]: number } = {}
 	local nascer: (Player) -> ()
 
 	local function aoNascer(jogador: Player, personagem: Model)
+		local classe = classeDe[jogador]
+		local raiz = personagem:WaitForChild("HumanoidRootPart") :: BasePart
+		local humanoide = personagem:WaitForChild("Humanoid") :: Humanoid
+
+		Modelo.pintar(personagem, Color3.fromRGB(table.unpack(classe.cor)))
+		humanoide.MaxHealth = classe.vida
+		humanoide.Health = classe.vida
+		raiz:SetAttribute("PoderProntoEm", prontoEm[jogador] or 0)
+		raiz:SetAttribute("Classe", classe.id)
+
 		proximo = proximo % #pontos + 1
 		local ponto = pontos[proximo]
 		-- Nasce virado para o centro da cidade.
 		personagem:PivotTo(CFrame.lookAt(ponto, Vector3.new(0, ponto.Y, 0)))
-		local humanoide = personagem:WaitForChild("Humanoid") :: Humanoid
+
 		-- O evento Died não dispara com EvaluateStateMachine desligado, então olhamos a vida.
 		local destruido = false
 		humanoide.HealthChanged:Connect(function(vida)
@@ -46,34 +68,68 @@ function Entrada.iniciar(pontos: { Vector3 })
 	end
 
 	function nascer(jogador: Player)
+		if not classeDe[jogador] then
+			return
+		end
+		local raiz = jogador.Character and jogador.Character:FindFirstChild("HumanoidRootPart")
+		if raiz then
+			prontoEm[jogador] = (raiz:GetAttribute("PoderProntoEm") or 0) :: number
+		end
 		local ok, erro = pcall(jogador.LoadCharacterAsync, jogador)
 		if not ok and jogador.Parent then
 			warn(`[OVNI] não consegui criar o OVNI de {jogador.Name}: {erro}`)
 		end
 	end
 
-	local function aoEntrar(jogador: Player)
-		jogador.CharacterAdded:Connect(function(personagem)
-			aoNascer(jogador, personagem)
-		end)
-		nascer(jogador)
-	end
-
-	pedido.OnServerEvent:Connect(function(jogador)
+	local function podePedir(jogador: Player): boolean
 		local agora = os.clock()
-		if agora - (ultimoPedido[jogador] or -math.huge) < ESPERA_REINICIO then
-			return
+		if agora - (ultimoPedido[jogador] or -math.huge) < ESPERA_PEDIDO then
+			return false
 		end
 		ultimoPedido[jogador] = agora
-		nascer(jogador)
+		return true
+	end
+
+	pedirReinicio.OnServerEvent:Connect(function(jogador)
+		if classeDe[jogador] and podePedir(jogador) then
+			nascer(jogador)
+		end
 	end)
-	Players.PlayerRemoving:Connect(function(jogador)
-		ultimoPedido[jogador] = nil
+	escolherClasse.OnServerEvent:Connect(function(jogador, id)
+		local classe = Regras.porId(Classes, id)
+		if classe and podePedir(jogador) then
+			classeDe[jogador] = classe
+			nascer(jogador)
+		end
 	end)
+
+	-- Sem personagem, o Roblox não envia a cidade. Este ponto no centro faz ela aparecer na tela de escolha.
+	local mirante = Instance.new("Part")
+	mirante.Name = "Mirante"
+	mirante.Anchored = true
+	mirante.Transparency = 1
+	mirante.CanCollide = false
+	mirante.CanTouch = false
+	mirante.CanQuery = false
+	mirante.Position = Vector3.new(0, 60, 0)
+	mirante.Parent = workspace
+
+	local function aoEntrar(jogador: Player)
+		jogador.ReplicationFocus = mirante
+		jogador.CharacterAdded:Connect(function(personagem)
+			jogador.ReplicationFocus = nil
+			aoNascer(jogador, personagem)
+		end)
+	end
 	Players.PlayerAdded:Connect(aoEntrar)
 	for _, jogador in Players:GetPlayers() do
-		task.spawn(aoEntrar, jogador)
+		aoEntrar(jogador)
 	end
+	Players.PlayerRemoving:Connect(function(jogador)
+		ultimoPedido[jogador] = nil
+		classeDe[jogador] = nil
+		prontoEm[jogador] = nil
+	end)
 end
 
 return Entrada

@@ -7,8 +7,8 @@ Toda linha aqui tem (ou terá) uma issue. Prioridade definida pelo PO com o PM.
 |---|---|---|---|
 | 0 | M00 — Organização do projeto | #1 | Concluída (PR #9) |
 | 1 | M01 — Cidade base | #2 | Concluída (PR #11) |
-| 2 | M02 — Voo do OVNI | #3 | Em revisão |
-| 3 | M03 — Classes de OVNI | #4 | A fazer |
+| 2 | M02 — Voo do OVNI | #3 | Concluída (PR #14) |
+| 3 | M03 — Classes de OVNI | #4 | Em revisão |
 | 4 | M04 — Invasão e pontos | #5 | A fazer |
 | 5 | M05 — Defesa da cidade | #6 | A fazer |
 | 6 | M06 — HUD e progresso salvo | #7 | A fazer |
