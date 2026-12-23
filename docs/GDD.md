@@ -37,8 +37,15 @@ O jogador é um **OVNI** que invade uma cidade. Voa sobre ruas e prédios, ataca
 | Bombardeiro | 80 | 125 | 26 | Bomba, raio 45 | 8 s |
 | Vulcão | 70 | 150 | 36 | Laser (400) | 8 s |
 | Aríete | 60 | 175 | 38 | Bomba, raio 50 | 11 s |
+| **3 listras** | | | | | |
+| Centurião | 100 | 125 | 34 | Laser (300) | 5 s |
+| Polvo | 90 | 150 | 36 | Invisível por 7 s | 12 s |
+| Trovão | 85 | 145 | 34 | Bomba, raio 45 | 7 s |
+| Escorpião | 70 | 185 | 42 | Laser (450) | 7 s |
+| Fortaleza | 55 | 220 | 40 | Bomba, raio 60 | 10 s |
+| Colosso | 55 | 230 | 45 | Laser (500) | 9 s |
 
-Os números ficam em `src/shared/Config/Classes.luau`. Os sem listra são da M08, aprovada; os de 1 listra são da M09 e aguardam a aprovação do PO. As listras acesas no capacete mostram o grupo. Faltam os de 3 e 5 listras.
+Os números ficam em `src/shared/Config/Classes.luau`. Os sem listra (M08) e os de 1 listra (M09) estão aprovados; os de 3 listras são da M10 e aguardam a aprovação do PO. As listras acesas no capacete mostram o grupo. Faltam os de 5 listras.
 
 - **Modelos:** feitos no Blender pelos programas da pasta `arte/`, com rosto de robô e nomes nossos. Cada um tem três malhas (Escuro, Metal e Luz) enviadas à conta do PO no Roblox; os números delas ficam em `arte/malhas.json`. Se um modelo não carregar, aparece um disco simples.
 - **Caixa de colisão:** igual para todos, 11 × 4 × 11 studs. As pontas dos modelos maiores passam dela.

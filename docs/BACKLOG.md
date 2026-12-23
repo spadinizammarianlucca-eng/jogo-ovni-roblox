@@ -18,8 +18,8 @@ Toda linha aqui tem (ou terá) uma issue. Prioridade definida pelo PO com o PM.
 |---|---|---|---|
 | 7 | M07 — Cidade mais bonita | #19 | Concluída (PR #20) |
 | 8 | M08 — OVNIs novos: os 11 sem listra | #21 | Concluída (PR #22) |
-| 9 | M09 — OVNIs de 1 listra (6) | #23 | Em revisão |
-| 10 | M10 — OVNIs de 3 listras (6) | a criar | Planejada |
+| 9 | M09 — OVNIs de 1 listra (6) | #23 | Concluída (PR #26) |
+| 10 | M10 — OVNIs de 3 listras (6) | #27 | Em revisão |
 | 11 | M11 — OVNIs de 5 listras (3) | a criar | Planejada |
 
 ## Defeitos abertos
