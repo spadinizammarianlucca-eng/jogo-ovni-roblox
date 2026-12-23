@@ -2,8 +2,8 @@
 
 - **Issue:** #1
 - **Branch:** `m00-organizacao`
-- **PR:** ver issue #1
-- **Status:** Em revisão — aguarda aprovação do PO
+- **PR:** #9
+- **Status:** Concluída — aprovada pelo PO e mergeada em 2026-12-23
 
 ## Resultado
 - README.md e CLAUDE.md com papéis e regras.
@@ -17,8 +17,8 @@
 - `stylua --check src/` com StyLua 2.0.2 (Linux, no ambiente do Claude Code): **passou**.
 - Controle negativo: arquivo mal formatado fora de `src/` → StyLua retornou erro (exit 1), confirmando que o check detecta problemas.
 - Labels, milestone e issues: criados via API do GitHub e conferidos na resposta da API.
-- O workflow do CI no GitHub Actions: resultado aparece no PR (não verificado antes da abertura).
+- Workflow no GitHub Actions: job `stylua` passou no PR #9.
 
 ## Não testado / pendências
 - Nada depende do Roblox Studio nesta missão.
-- D-001 (Rojo) aguarda aprovação do PO.
+- D-001 (Rojo) aprovada pelo PO depois do merge.

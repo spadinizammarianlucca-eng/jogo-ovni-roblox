@@ -24,9 +24,31 @@ O jogador é um **OVNI** que invade uma cidade. Voa sobre ruas e prédios, ataca
 
 Novas classes serão adicionadas depois do MVP; a configuração de classes deve ser um módulo de dados (ver M03).
 
-## Cidade
-- Quarteirões, ruas, prédios de alturas variadas *(layout a definir na M01)*.
-- Prédios e objetos com vida e valor em pontos *(a definir)*.
+## Cidade (M01 — proposta, aguarda aprovação do PO)
+Gerada por código (D-002) a partir de `src/shared/Config/Cidade.luau`. Valores atuais:
+
+| Item | Valor |
+|---|---|
+| Grade | 6 × 6 quarteirões |
+| Quarteirão | 80 × 80 studs, calçada de 1 stud |
+| Rua | 24 studs |
+| Tamanho total | 648 × 648 studs |
+| Prédios | 4 por quarteirão (144 no total), base 32 × 32 studs |
+| Altura | 16 a 120 studs; mais altos perto do centro (`pesoCentro = 0.6`) |
+| Semente | 2026 (mesma semente = mesma cidade) |
+| Spawns do OVNI | 4, em círculo, a 180 studs de altura |
+| Teto do voo | 300 studs |
+| Partes | 185 |
+
+Tipos de alvo por altura (vida e pontos **provisórios**, definir na M04):
+
+| Tipo | Altura até | Vida | Pontos | Quantos na semente 2026 |
+|---|---|---|---|---|
+| Pequeno | 40 | 100 | 10 | 8 |
+| Medio | 80 | 250 | 25 | 105 |
+| Grande | — | 500 | 50 | 31 |
+
+Cada prédio tem a tag `AlvoCidade` e os atributos `Tipo`, `Vida`, `VidaMax` e `Pontos`. Os spawns têm a tag `SpawnOVNI`. A pasta `Workspace.Cidade` tem os atributos `LimiteMin` e `LimiteMax` (área do mapa, para a M02).
 
 ## Pontuação
 - Pontos por alvo destruído *(valores a definir na M04)*.

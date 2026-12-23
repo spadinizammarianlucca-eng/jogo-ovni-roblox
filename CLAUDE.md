@@ -23,8 +23,9 @@ Responda e escreva sempre em **português**.
 8. **Ao fechar uma missão:** preencha `docs/missoes/MNN-*.md` (resultado, testes, pendências).
 
 ## Código
-- Luau em `src/` (proposta D-001: sincronizado com o Studio via Rojo).
-- Formatação: StyLua com `stylua.toml`. Rode `stylua --check src/` antes de commitar código; o CI bloqueia o PR se falhar.
+- Luau em `src/`, sincronizado com o Studio via Rojo (D-001, aprovada). Mapeamento em `default.project.json`.
+- Antes de commitar código, rode e relate de verdade: `stylua --check src/ tests/`, `lune run tests/rodar.luau` e `rojo build default.project.json -o jogo.rbxl`. O CI roda os três.
+- Mantenha a lógica testável em módulos puros (sem APIs do Roblox) e teste com Lune em `tests/`. O que usa APIs do Roblox só é testado no Studio, pelo PO.
 - Lógica crítica (pontos, dano, dados salvos) roda no servidor; nunca confie no cliente.
 
 ## Documentos

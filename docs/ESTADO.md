@@ -1,18 +1,29 @@
 # Estado do projeto
 
 ## Agora
-- **Missão atual:** M00 — Organização do projeto (#1)
-- **Branch:** `m00-organizacao`
-- **Situação:** PR aberto, aguardando aprovação do PO
-- **Próxima missão:** M01 — Cidade base (#2), após o merge da M00
+- **Missão atual:** M01 — Cidade base (#2)
+- **Branch:** `m01-cidade-base`
+- **Situação:** PR aberto, aguardando revisão e teste no Studio pelo PO
+- **Próxima missão:** M02 — Voo do OVNI (#3), após o merge da M01
 - **Bloqueios:** nenhum
-- **Decisões pendentes:** D-001 (Rojo) — aguarda aprovação (#8)
+- **Decisões pendentes:** D-002 (cidade gerada por código) — aguarda aprovação (#10)
 
 ## Checkpoints
 <!-- Mais recente no topo. Formato: data — missão — o que mudou — testado/não testado — próximo passo -->
+
+### 2026-12-23 — M01
+- `default.project.json` (Rojo): `src/shared` → ReplicatedStorage.Shared, `src/server` → ServerScriptService.Server.
+- Cidade gerada por código: configuração, gerador de layout puro, construtor no servidor, script `Main`.
+- Testes com Lune em `tests/` e CI com três jobs: StyLua, testes (Lune) e build (Rojo).
+- D-001 aprovada; D-002 proposta (#10).
+- **Testado / não testado:** ver docs/missoes/M01-cidade-base.md.
+- **Próximo passo:** PO testar no Studio, aprovar o layout e a D-002, e aprovar o merge.
+
+### 2026-12-23 — M00 concluída
+- PR #9 aprovado pelo PO e mergeado na `main`; issue #1 fechada.
+- D-001 (Rojo) aprovada pelo PO; issue #8 fechada.
 
 ### 2026-12-23 — M00
 - Criados README.md, CLAUDE.md, docs (ESTADO, GDD, BACKLOG, DECISOES, missoes/), modelos de issue/PR, CI com StyLua, `stylua.toml`.
 - No GitHub: labels, milestone **MVP**, issues #1–#7 (missões) e #8 (decisão D-001).
 - **Testado:** ver docs/missoes/M00-organizacao.md.
-- **Próximo passo:** PO revisar e aprovar o PR da M00 e a decisão D-001.
