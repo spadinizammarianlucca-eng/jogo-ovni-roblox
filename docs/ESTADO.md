@@ -1,15 +1,30 @@
 # Estado do projeto
 
 ## Agora
-- **Missão atual:** M17 — OVNIs exclusivos (issue #42)
-- **Branch:** `m17-ovnis-exclusivos`
-- **Situação:** pronta; PR #43 aguardando o PO testar e aprovar
-- **Próxima missão:** duas equipes (D-004)
-- **Bloqueios:** nenhum
+- **Missão atual:** M18 — OVNIs sem listra mais detalhados (#44)
+- **Branch:** `m18-ovnis-mais-detalhados`
+- **Situação:** os 11 modelos novos estão no jogo e foram testados no Studio; PR #45
+- **Próxima missão:** os 15 OVNIs com listras ou duas equipes (o PO escolhe)
+- **Bloqueios:** PO jogar e dizer se aprova
 - **Decisões pendentes:** PR #13
 
 ## Checkpoints
 <!-- Mais recente no topo. Formato: data — missão — o que mudou — testado/não testado — próximo passo -->
+
+### 2026-12-24 — M18
+- As 33 malhas foram enviadas à conta do PO, com autorização dele, e os 11 OVNIs sem listra novos estão no jogo.
+- **Testado / não testado:** ver docs/missoes/M18-ovnis-sem-listra-detalhados.md.
+- **Próximo passo:** PO jogar e dizer se aprova.
+
+### 2026-12-24 — M18 (parcial)
+- O PO pediu os OVNIs mais parecidos com os da série, sem serem iguais. Desenho nosso (D-004), com muito mais detalhes: `arte/detalhados0.py`.
+- **Testado / não testado:** ver docs/missoes/M18-ovnis-sem-listra-detalhados.md.
+- **Próximo passo:** com a permissão do PO, enviar as 33 malhas e testar no jogo.
+
+### 2026-12-24 — M17 concluída
+- PR #43 aprovado pelo PO e juntado na `main`; issue #42 fechada.
+- **Testado:** StyLua, Lune (129) e Rojo na `main` depois da junção.
+- **Próximo passo:** M18, duas equipes, quando o PO disser para começar.
 
 ### 2026-12-24 — M17
 - As 12 malhas foram enviadas à conta do PO, com autorização dele, e os 4 exclusivos estão no jogo, num grupo próprio da tela de escolha.

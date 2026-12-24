@@ -3,7 +3,7 @@
 - **Issue:** #42
 - **Branch:** `m17-ovnis-exclusivos`
 - **PR:** #43
-- **Status:** Em revisão (aguardando o PO testar)
+- **Status:** Concluída (aprovada pelo PO em 2026-12-24)
 
 ## Resultado
 Quatro OVNIs novos, com desenho e nome nossos (`arte/exclusivos.py`). Cada um tem a sua cor de blindagem e de luz.
