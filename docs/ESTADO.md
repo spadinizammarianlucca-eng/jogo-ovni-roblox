@@ -3,13 +3,19 @@
 ## Agora
 - **Missão atual:** M14 — Abertura de Nova York (#36), junto com o piloto da M15 — OVNIs redesenhados (#37)
 - **Branch:** `m14-abertura-nova-york` e `m15-ovnis-redesenhados`
-- **Situação:** abertura escrita, falta testar no Studio; piloto do Recruta desenhado no Blender
+- **Situação:** abertura escrita, falta testar no Studio; os 26 OVNIs novos estão desenhados no Blender
 - **Próxima missão:** velocidade da cidade; depois duas equipes (D-004)
-- **Bloqueios:** o Studio estava em uso pelo PO; o visual do piloto espera a opinião dele
-- **Decisões pendentes:** visual da M15; envio dos modelos novos; PR #13
+- **Bloqueios:** o Studio estava em uso pelo PO; o envio das malhas novas espera a permissão dele
+- **Decisões pendentes:** envio dos modelos novos da M15; PR #13
 
 ## Checkpoints
 <!-- Mais recente no topo. Formato: data — missão — o que mudou — testado/não testado — próximo passo -->
+
+### 2026-12-24 — M15 (parcial)
+- O PO aprovou o estilo do piloto. Os 26 OVNIs foram redesenhados com placas, turbinas, canhões, cascos e asas novos (`arte/realista.py`).
+- **Testado:** exportação no Blender; as 78 peças têm até 20 mil triângulos e cabem no tamanho antigo.
+- **Não testado:** nada disso está no Roblox; falta medir a velocidade do jogo.
+- **Próximo passo:** com a permissão do PO, enviar as malhas, atualizar `Modelos.luau` e testar.
 
 ### 2026-12-24 — M14 (parcial)
 - Ao entrar, a câmera dá a volta em Nova York, com o nome, a missão e o botão Começar; depois vem a escolha do OVNI. O nome aparece de novo quando o OVNI nasce.
