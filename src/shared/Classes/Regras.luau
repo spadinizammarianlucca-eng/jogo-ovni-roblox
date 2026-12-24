@@ -59,6 +59,26 @@ function Regras.porId(classes: any, id: any): any
 	return nil
 end
 
+-- A equipe de uma classe (M20). Sem equipe marcada, é da primeira: os Invasores.
+function Regras.equipeDe(equipes: any, classe: any): any
+	return Regras.porId(equipes, classe.equipe) or equipes[1]
+end
+
+function Regras.validarEquipes(equipes: any, classes: any): (boolean, string?)
+	for _, classe in classes do
+		if classe.equipe ~= nil and not Regras.porId(equipes, classe.equipe) then
+			return false, `classe {classe.id}: equipe desconhecida`
+		end
+	end
+	for _, equipe in equipes do
+		local vitrine = Regras.porId(classes, equipe.vitrine)
+		if not vitrine or Regras.equipeDe(equipes, vitrine) ~= equipe then
+			return false, `equipe {equipe.id}: a vitrine deve ser uma nave dela`
+		end
+	end
+	return true, nil
+end
+
 -- O voo de cada classe é o voo padrão, com tudo mais rápido ou mais lento na mesma proporção.
 function Regras.configDoVoo(base: any, classe: any): any
 	local proporcao = classe.velocidade / base.velocidadeMax

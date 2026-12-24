@@ -6,6 +6,7 @@ local CollectionService = game:GetService("CollectionService")
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 
+local Equipes = require(script.Parent.Parent.Ovni.Equipes)
 local Regras = require(ReplicatedStorage.Shared.Invasao.Regras)
 
 local TAG_ALVO = "AlvoCidade"
@@ -92,9 +93,9 @@ function Alvos.iniciar()
 	end
 end
 
--- Tira vida dos alvos. Os pontos vão para quem derruba. Fora da rodada não faz nada.
+-- Tira vida dos alvos. Os pontos vão para quem derruba. Fora da rodada, ou com a União da Terra, não faz nada.
 function Alvos.acertar(jogador: Player, alvos: { BasePart }, dano: number, ponto: Vector3)
-	if not aberto then
+	if not aberto or not Equipes.atacaCidade(jogador) then
 		return
 	end
 	local acertados = {}

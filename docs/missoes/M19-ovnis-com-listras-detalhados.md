@@ -3,7 +3,7 @@
 - **Issue:** #46
 - **Branch:** `m19-ovnis-com-listras`
 - **PR:** #47
-- **Status:** Esperando o PO testar
+- **Status:** Concluída (aprovada pelo PO em 2026-12-24)
 
 ## Resultado
 Os 15 OVNIs de 1, 3 e 5 listras ganharam o mesmo nível de detalhe dos 11 da M18 (`arte/detalhados1.py`). Desenho nosso (D-004). Cada um parte do modelo da M15, e as listras do capacete continuam à vista. Vida, dano, velocidade e poderes não mudaram.

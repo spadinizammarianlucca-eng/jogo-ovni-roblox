@@ -8,6 +8,7 @@ local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local RunService = game:GetService("RunService")
 
 local Classes = require(ReplicatedStorage.Shared.Config.Classes)
+local Equipes = require(script.Parent.Equipes)
 local Mira = require(script.Parent.Mira)
 local Regras = require(ReplicatedStorage.Shared.Classes.Regras)
 local Tiros = require(script.Parent.Tiros)
@@ -55,7 +56,9 @@ function Poderes.iniciar(cidade: Instance, acertar: Tiros.Acertar)
 	-- Quantos usos de cada OVNI já viraram laser ou bomba.
 	local usosFeitos: { [Instance]: number } = setmetatable({}, { __mode = "k" }) :: any
 
-	local function aoAcertar(projetil: Projetil, ponto: Vector3, alvos: { BasePart })
+	local function aoAcertar(projetil: Projetil, ponto: Vector3, tocados: { BasePart })
+		-- A União da Terra não estraga a cidade: a explosão aparece, mas nada pisca nem perde vida.
+		local alvos = if Equipes.atacaCidade(projetil.jogador) then tocados else {}
 		efeito:FireAllClients("Impacto", {
 			id = projetil.id,
 			tipo = projetil.poder.tipo,
@@ -77,7 +80,7 @@ function Poderes.iniciar(cidade: Instance, acertar: Tiros.Acertar)
 		if poder.tipo == "Laser" then
 			movimento = Mira.direcao(jogador, raiz, soCidade)
 			local pontos, partes = {}, {}
-			for _, parte in CollectionService:GetTagged(TAG_ALVO) do
+			for _, parte in if Equipes.atacaCidade(jogador) then CollectionService:GetTagged(TAG_ALVO) else {} do
 				if parte:IsA("BasePart") then
 					-- Mira na altura do OVNI, sem passar do topo nem da base do prédio.
 					local meio = parte.Size.Y / 2 - 2

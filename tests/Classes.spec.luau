@@ -1,6 +1,7 @@
 local Classes = require("../src/shared/Config/Classes")
 local ConfigCidade = require("../src/shared/Config/Cidade")
 local ConfigVoo = require("../src/shared/Config/Voo")
+local Equipes = require("../src/shared/Config/Equipes")
 local Fisica = require("../src/shared/Voo/Fisica")
 local Layout = require("../src/shared/Cidade/Layout")
 local Modelos = require("../src/shared/Config/Modelos")
@@ -95,15 +96,13 @@ return function(esperar)
 		end
 	end
 
-	casos["classes: os quatro exclusivos têm cor de blindagem própria"] = function()
+	casos["classes: exclusivos e naves da Terra têm cor de blindagem própria"] = function()
 		local quantos = 0
 		for _, classe in Classes do
-			esperar(
-				(classe.exclusivo == true) == (classe.casco ~= nil),
-				`{classe.id}: exclusivo sem casco, ou o contrário`
-			)
-			if classe.exclusivo then
-				quantos += 1
+			local propria = classe.exclusivo == true or classe.equipe == "Terra"
+			esperar(propria == (classe.casco ~= nil), `{classe.id}: falta ou sobra a cor do casco`)
+			quantos += if classe.exclusivo then 1 else 0
+			if classe.casco then
 				for canal = 1, 3 do
 					local valor = classe.casco[canal]
 					esperar(valor >= 0 and valor <= 255, `{classe.id}: cor do casco`)
@@ -111,6 +110,30 @@ return function(esperar)
 			end
 		end
 		esperar(quantos == 4, `são {quantos} exclusivos`)
+	end
+
+	casos["equipes: configuração válida, com 30 OVNIs e 6 naves da Terra"] = function()
+		local ok, erro = Regras.validarEquipes(Equipes, Classes)
+		esperar(ok, tostring(erro))
+		local quantas = { Invasores = 0, Terra = 0 }
+		for _, classe in Classes do
+			local id = Regras.equipeDe(Equipes, classe).id
+			quantas[id] += 1
+			esperar(id ~= "Terra" or (classe.listras == 0 and not classe.exclusivo), `{classe.id}: grupo errado`)
+		end
+		esperar(quantas.Invasores == 30, `são {quantas.Invasores} invasores`)
+		esperar(quantas.Terra == 6, `são {quantas.Terra} naves da Terra`)
+		esperar(Regras.porId(Equipes, "Invasores").atacaCidade, "os Invasores atacam a cidade")
+		esperar(not Regras.porId(Equipes, "Terra").atacaCidade, "a Terra defende a cidade")
+	end
+
+	casos["equipes: configuração ruim é recusada"] = function()
+		local classes = copiar(Classes)
+		classes[1].equipe = "Marte"
+		esperar(not Regras.validarEquipes(Equipes, classes), "equipe que não existe")
+		local equipes = copiar(Equipes)
+		equipes[2].vitrine = "Recruta"
+		esperar(not Regras.validarEquipes(equipes, Classes), "vitrine da outra equipe")
 	end
 
 	casos["classes: Vigia é o mais rápido, Nave-Mãe a mais resistente e Titã tem o laser mais forte"] = function()

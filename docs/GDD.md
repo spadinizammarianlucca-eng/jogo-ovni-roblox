@@ -10,7 +10,7 @@ O jogador é um **OVNI** que invade uma cidade. Voa sobre ruas e prédios, ataca
 
 ## Loop principal
 1. Ver a abertura do cenário (Nova York) e clicar em **Começar**.
-2. Escolher a classe de OVNI.
+2. Escolher a equipe e a nave.
 3. Entrar na cidade pelo céu.
 4. Destruir/atacar alvos → ganhar pontos.
 5. Desviar e reagir às defesas.
@@ -64,6 +64,29 @@ Os números ficam em `src/shared/Config/Classes.luau`. Os sem listra (M08), de 1
 - **Laser:** 220 studs/s; procura o prédio mais perto da mira, até 350 studs de distância e 45 graus para cada lado.
 - **Bomba:** cai com o embalo do OVNI e explode num raio de 35 a 50 studs, conforme o OVNI.
 - A recarga continua valendo depois de reiniciar ou trocar de OVNI.
+
+## Equipes (M20)
+Depois de **Começar**, o jogador escolhe um lado. Dá para trocar em **Trocar OVNI** (ou **Trocar nave**) → **Trocar equipe**. Textos e cores em `src/shared/Config/Equipes.luau`.
+
+| | Invasores | União da Terra |
+|---|---|---|
+| Naves | os 30 OVNIs | 6 naves humanas |
+| Tiros na cidade | tiram vida de prédios e torres | não estragam nada |
+| Torres | atiram neles | não atiram |
+| Pontos | por prédio e torre | ainda não ganha *(próxima missão)* |
+
+A equipe vem da nave escolhida e é decidida no servidor. A lista de jogadores do Roblox mostra os dois lados. A batalha entre as equipes é a próxima missão.
+
+Números da União da Terra *(aguardam a aprovação do PO)*:
+
+| Nave | Velocidade | Vida | Dano do tiro | Poder | Recarga |
+|---|---|---|---|---|---|
+| Guardião | 85 | 110 | 26 | Laser (250) | 6 s |
+| Relâmpago | 108 | 80 | 22 | Invisível por 5 s | 13 s |
+| Gavião | 78 | 140 | 30 | Bomba, raio 45 | 8 s |
+| Sentinela | 72 | 180 | 38 | Laser (400) | 7 s |
+| Muralha | 56 | 230 | 44 | Laser (500) | 9 s |
+| Comandante | 50 | 270 | 45 | Bomba, raio 65 | 11 s |
 
 ## Cidade: Nova York (M01, M12)
 Gerada por código (D-002, aprovada) a partir de `src/shared/Config/Cidade.luau`. Valores atuais:

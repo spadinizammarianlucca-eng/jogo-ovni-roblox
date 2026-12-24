@@ -6,7 +6,9 @@ local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local RunService = game:GetService("RunService")
 local StarterGui = game:GetService("StarterGui")
 
+local Equipes = require(script.Parent.Parent.Config.Equipes)
 local Estilo = require(script.Parent.Estilo)
+local Regras = require(script.Parent.Parent.Classes.Regras)
 
 local VERMELHO = Color3.fromRGB(255, 80, 70)
 local VERDE = Color3.fromRGB(90, 230, 120)
@@ -76,7 +78,9 @@ end)
 
 local avisoAte = 0
 rodada:GetAttributeChangedSignal("Nivel"):Connect(function()
-	if ((rodada:GetAttribute("Nivel") or 1) :: number) > 1 then
+	-- Só interessa a quem as torres atacam (M20).
+	local equipe = jogador.Team and Regras.porId(Equipes, jogador.Team:GetAttribute("Id"))
+	if ((rodada:GetAttribute("Nivel") or 1) :: number) > 1 and equipe and equipe.atacaCidade then
 		avisoAte = os.clock() + SEGUNDOS_DO_AVISO
 	end
 end)
@@ -105,7 +109,7 @@ RunService.RenderStepped:Connect(function(dt)
 
 	if vida <= 0 then
 		local falta = ((jogador:GetAttribute("VoltaEm") or 0) :: number) - workspace:GetServerTimeNow()
-		aviso.Text = `Seu OVNI explodiu! Voltando em {math.max(0, math.ceil(falta))}s`
+		aviso.Text = `Sua nave explodiu! Voltando em {math.max(0, math.ceil(falta))}s`
 	elseif os.clock() < avisoAte then
 		aviso.Text = "Cuidado: mais torres!"
 	elseif (personagem :: Model):FindFirstChildOfClass("ForceField") then

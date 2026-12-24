@@ -3,7 +3,7 @@
 return {
 	nome = "Nova York",
 	chamada = "A cidade está em guerra",
-	missao = "Destrua os prédios para ganhar pontos e fuja dos tiros das torres.",
+	missao = "Invadir a cidade ou defender? Escolha o seu lado.",
 
 	-- Câmera da abertura: dá a volta na cidade, em studs e graus por segundo.
 	raio = 470,
