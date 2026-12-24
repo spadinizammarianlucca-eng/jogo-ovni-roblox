@@ -21,9 +21,10 @@ Toda linha aqui tem (ou terá) uma issue. Prioridade definida pelo PO com o PM.
 | 9 | M09 — OVNIs de 1 listra (6) | #23 | Concluída (PR #26) |
 | 10 | M10 — OVNIs de 3 listras (6) | #27 | Concluída (PR #28) |
 | 11 | M11 — OVNIs de 5 listras (3) | #29 | Concluída (PR #30) |
-| 12 | M12 — Nova York em guerra | #31 | Em revisão |
+| 12 | M12 — Nova York em guerra | #31 | Concluída (PR #33) |
+| 13 | M13 — Naves mais realistas | #34 | Em andamento |
 
-Depois da M12, na ordem combinada com o PO (a issue é criada quando a missão começar): naves mais realistas; duas equipes; a batalha entre elas; outros cenários.
+Depois da M13, na ordem combinada com o PO (a issue é criada quando a missão começar): duas equipes; a batalha entre elas; outros cenários.
 
 ## Defeitos abertos
 | Defeito | Issue | Status |
@@ -31,7 +32,7 @@ Depois da M12, na ordem combinada com o PO (a issue é criada quando a missão c
 | Câmera presa depois da primeira explosão | #25 | Provável alarme falso (ver M11); falta o PO confirmar |
 
 ## Decisões abertas
-- D-004 — Guerra entre equipes em cenários reais (#32)
+Nenhuma. A D-004 (#32) foi aprovada em 2026-12-24.
 
 ## Ideias (sem issue ainda)
 - Poderes novos para os OVNIs

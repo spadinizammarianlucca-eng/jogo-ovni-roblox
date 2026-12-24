@@ -72,6 +72,13 @@ return {
 		{ texto = "JAZZ CLUB", cor = { 74, 44, 128 } },
 	},
 
+	-- Os OVNIs (M13)
+	ovni = {
+		luzAlcance = 26, -- studs que a luz do OVNI ilumina em volta
+		luzForca = 0.8,
+		danoAparece = 0.5, -- com menos vida que isto (0 a 1), começa a soltar fumaça e faíscas
+	},
+
 	-- Em volta da cidade
 	corAgua = { 44, 50, 54 },
 	prediosNoHorizonte = 130,
