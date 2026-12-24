@@ -15,7 +15,6 @@ export type Peca = {
 	luz: number?, -- alcance da luz, em studs
 	giro: Layout.Vetor?, -- em graus
 	reflexo: number?,
-	esticar: number?, -- quantas vezes maior aparece, na largura e no fundo
 	efeito: string?, -- "Fogo", "Fumaca" ou "Vapor": a peça some e solta partículas
 	texto: string?, -- escrito na frente da peça (lado -Z, antes do giro)
 }
@@ -29,6 +28,11 @@ local SAI_VIDRO = 0.3
 local SAI_ACESA = 0.6
 local SAI_COLUNA = 1
 local SAI_BURACO = 1.3
+
+-- Com a qualidade gráfica baixa, o Roblox só calcula a névoa nos cantos de cada peça e some com as que estão longe.
+-- Por isso, no chão, as peças são menores perto da cidade e do tamanho máximo do Roblox longe dela (em studs).
+local PECA_PERTO = 750
+local PECA_LONGE = 2048
 
 local QUEIMADO = { 26, 24, 24 }
 local ENTULHO = { { 104, 98, 90 }, { 82, 78, 74 }, { 122, 114, 104 }, { 96, 66, 54 } }
@@ -612,18 +616,47 @@ function Decoracao.paineis(layout: Layout.LayoutCidade, config: any, visual: any
 	return paineis
 end
 
+-- Uma moldura quadrada em volta do meio do mapa, de "dentro" até "fora".
+-- O miolo fica vazio: o que ninguém vê, embaixo da cidade, também custa para desenhar.
+local function moldura(
+	pecas: { Peca },
+	dentro: number,
+	fora: number,
+	y: number,
+	alto: number,
+	cor: Cor,
+	material: string,
+	maior: number?
+)
+	local limite = maior or PECA_PERTO
+	local comprido, fundo = fora + dentro, fora - dentro
+	local partes, filas = math.ceil(comprido / limite), math.ceil(fundo / limite)
+	local tl, tf = comprido / partes, fundo / filas
+	for parte = 1, partes do
+		for fila = 1, filas do
+			local a, b = -fora + (parte - 0.5) * tl, dentro + (fila - 0.5) * tf
+			-- Os quatro lados são o mesmo pedaço, virado.
+			table.insert(pecas, peca(a, y, b, tl, alto, tf, cor, material))
+			table.insert(pecas, peca(b, y, -a, tf, alto, tl, cor, material))
+			table.insert(pecas, peca(-a, y, -b, tl, alto, tf, cor, material))
+			table.insert(pecas, peca(-b, y, a, tf, alto, tl, cor, material))
+		end
+	end
+end
+
 -- Tudo o que fica fora do mapa: rio, margens, horizonte, ponte e a frota no céu.
 function Decoracao.arredores(layout: Layout.LayoutCidade, config: any, visual: any): { Peca }
 	local pecas: { Peca } = {}
 	local aleatorio = sorteador(config, 9000)
 	local meio = layout.tamanhoTotal.x / 2
 
-	-- Uma peça só pode ter 2048 studs; esticada, a água vai até o horizonte.
-	local agua = peca(0, -8, 0, 2000, 2, 2000, visual.corAgua, "SmoothPlastic")
-	agua.esticar = 60
-	table.insert(pecas, agua)
+	local margem = 500 -- onde começa o outro lado do rio
+	local fundoDaMargem = 500
+	-- O rio vai até sumir na névoa.
+	moldura(pecas, meio + 6, margem * 3, -8, 2, visual.corAgua, "SmoothPlastic")
+	moldura(pecas, margem * 3, visual.fimDaAgua, -8, 2, visual.corAgua, "SmoothPlastic", PECA_LONGE)
 	-- A cidade fica em cima de uma margem de pedra, com píeres.
-	table.insert(pecas, peca(0, -6, 0, meio * 2 + 24, 9, meio * 2 + 24, { 78, 76, 74 }, "Concrete"))
+	moldura(pecas, meio - 6, meio + 12, -6, 9, { 78, 76, 74 }, "Concrete")
 	for n = -3, 3 do
 		for _, lado in { -1, 1 } do
 			local z = n * 92 + 20
@@ -636,11 +669,7 @@ function Decoracao.arredores(layout: Layout.LayoutCidade, config: any, visual: a
 
 	-- Do outro lado do rio.
 	-- Perto o bastante para aparecer também com a qualidade gráfica baixa.
-	local margem = 500
-	for _, d in { { 1, 0 }, { -1, 0 }, { 0, 1 }, { 0, -1 } } do
-		local tx, tz = if d[1] ~= 0 then 500 else 2000, if d[1] ~= 0 then 2000 else 500
-		table.insert(pecas, peca(d[1] * (margem + 250), -5, d[2] * (margem + 250), tx, 8, tz, { 60, 60, 58 }, "Slate"))
-	end
+	moldura(pecas, margem, margem + fundoDaMargem, -5, 8, { 60, 60, 58 }, "Slate")
 	for n = 1, visual.prediosNoHorizonte do
 		local lado = n % 4
 		local aoLongo = (aleatorio() * 2 - 1) * 640

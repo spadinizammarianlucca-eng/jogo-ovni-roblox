@@ -1,15 +1,20 @@
 # Estado do projeto
 
 ## Agora
-- **Missão atual:** nenhuma em andamento; M14 e M15 concluídas
-- **Branch:** `m16-cidade-mais-leve` (só com este registro)
-- **Situação:** M14 e M15 juntadas na `main`; aguardando o PO dizer se a M16 começa
-- **Próxima missão:** M16 — cidade mais leve (a issue é criada ao começar); depois duas equipes (D-004)
+- **Missão atual:** M16 — Cidade mais leve (#40), PR #41
+- **Branch:** `m16-cidade-mais-leve`
+- **Situação:** testada no Studio; aguardando o PO jogar e aprovar
+- **Próxima missão:** duas equipes (D-004)
 - **Bloqueios:** nenhum
 - **Decisões pendentes:** PR #13
 
 ## Checkpoints
 <!-- Mais recente no topo. Formato: data — missão — o que mudou — testado/não testado — próximo passo -->
+
+### 2026-12-24 — M16
+- O rio não passa mais por baixo da cidade, as nuvens saíram e a linha do horizonte sumiu. Ganho de 6% a 10% em quadros por segundo.
+- **Testado / não testado:** ver docs/missoes/M16-cidade-mais-leve.md.
+- **Próximo passo:** PO jogar e dizer se aprova.
 
 ### 2026-12-24 — M14 e M15 concluídas
 - PRs #38 e #39 aprovados pelo PO e juntados na `main`; issues #36 e #37 fechadas.
