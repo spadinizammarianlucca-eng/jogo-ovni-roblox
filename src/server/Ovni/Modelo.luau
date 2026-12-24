@@ -26,6 +26,16 @@ local function corDaLuz(classe: any): Color3
 	return Color3.new():Lerp(Color3.fromRGB(table.unpack(classe.cor)), 0.5)
 end
 
+-- Os exclusivos têm a sua cor de blindagem (M17).
+local function corDaParte(nome: string, classe: any): Color3
+	if nome == "Luz" then
+		return corDaLuz(classe)
+	elseif nome == "Escuro" and classe.casco then
+		return Color3.fromRGB(table.unpack(classe.casco))
+	end
+	return MATERIAIS[nome].cor
+end
+
 local function carregar(classe: any)
 	local modelo = Instance.new("Model")
 	modelo.Name = classe.id
@@ -38,7 +48,7 @@ local function carregar(classe: any)
 		malha.Size = Vector3.new(table.unpack(dados.tamanho))
 		-- O importador do Studio vira cada malha de costas; o giro desfaz isso.
 		malha.CFrame = CFrame.new(table.unpack(dados.centro)) * CFrame.Angles(0, math.pi, 0)
-		malha.Color = if nome == "Luz" then corDaLuz(classe) else MATERIAIS[nome].cor
+		malha.Color = corDaParte(nome, classe)
 		malha.Material = MATERIAIS[nome].material
 		malha.MaterialVariant = MATERIAIS[nome].gasto or ""
 		malha.Massless = true

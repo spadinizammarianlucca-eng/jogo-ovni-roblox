@@ -1,15 +1,30 @@
 # Estado do projeto
 
 ## Agora
-- **Missão atual:** M16 — Cidade mais leve (#40), PR #41
-- **Branch:** `m16-cidade-mais-leve`
-- **Situação:** testada no Studio; aguardando o PO jogar e aprovar
+- **Missão atual:** M17 — OVNIs exclusivos (issue #42)
+- **Branch:** `m17-ovnis-exclusivos`
+- **Situação:** pronta; PR #43 aguardando o PO testar e aprovar
 - **Próxima missão:** duas equipes (D-004)
 - **Bloqueios:** nenhum
 - **Decisões pendentes:** PR #13
 
 ## Checkpoints
 <!-- Mais recente no topo. Formato: data — missão — o que mudou — testado/não testado — próximo passo -->
+
+### 2026-12-24 — M17
+- As 12 malhas foram enviadas à conta do PO, com autorização dele, e os 4 exclusivos estão no jogo, num grupo próprio da tela de escolha.
+- **Testado / não testado:** ver docs/missoes/M17-ovnis-exclusivos.md.
+- **Próximo passo:** PO jogar e dizer se aprova.
+
+### 2026-12-24 — M17 (parcial)
+- O PO escolheu fazer os OVNIs exclusivos antes das duas equipes. Desenhados Eclipse, Dragão, Samurai e Fantasma (`arte/exclusivos.py`).
+- **Testado / não testado:** ver docs/missoes/M17-ovnis-exclusivos.md.
+- **Próximo passo:** com a permissão do PO, enviar as malhas e colocar no jogo.
+
+### 2026-12-24 — M16 concluída
+- PR #41 aprovado pelo PO e juntado na `main`; issue #40 fechada.
+- **Testado:** StyLua, Lune (128) e Rojo na `main` depois da junção.
+- **Próximo passo:** M17, duas equipes, quando o PO disser para começar.
 
 ### 2026-12-24 — M16
 - O rio não passa mais por baixo da cidade, as nuvens saíram e a linha do horizonte sumiu. Ganho de 6% a 10% em quadros por segundo.

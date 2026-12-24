@@ -95,6 +95,24 @@ return function(esperar)
 		end
 	end
 
+	casos["classes: os quatro exclusivos têm cor de blindagem própria"] = function()
+		local quantos = 0
+		for _, classe in Classes do
+			esperar(
+				(classe.exclusivo == true) == (classe.casco ~= nil),
+				`{classe.id}: exclusivo sem casco, ou o contrário`
+			)
+			if classe.exclusivo then
+				quantos += 1
+				for canal = 1, 3 do
+					local valor = classe.casco[canal]
+					esperar(valor >= 0 and valor <= 255, `{classe.id}: cor do casco`)
+				end
+			end
+		end
+		esperar(quantos == 4, `são {quantos} exclusivos`)
+	end
+
 	casos["classes: Vigia é o mais rápido, Nave-Mãe a mais resistente e Titã tem o laser mais forte"] = function()
 		local naveMae = Regras.porId(Classes, "NaveMae")
 		local tita = Regras.porId(Classes, "Tita")

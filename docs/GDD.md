@@ -49,8 +49,13 @@ O jogador é um **OVNI** que invade uma cidade. Voa sobre ruas e prédios, ataca
 | General | 75 | 200 | 46 | Invisível por 8 s | 12 s |
 | Titã | 65 | 240 | 50 | Laser (600) | 9 s |
 | Nave-Mãe | 50 | 280 | 46 | Bomba, raio 70 | 11 s |
+| **Exclusivos (M17)** | | | | | |
+| Eclipse | 72 | 200 | 42 | Laser (450) | 8 s |
+| Dragão | 88 | 160 | 34 | Bomba, raio 55 | 9 s |
+| Samurai | 84 | 170 | 38 | Laser (350) | 6 s |
+| Fantasma | 106 | 100 | 25 | Invisível por 7 s | 12 s |
 
-Os números ficam em `src/shared/Config/Classes.luau`. Os sem listra (M08), de 1 listra (M09) e de 3 listras (M10) estão aprovados; os de 5 listras são da M11 e aguardam a aprovação do PO. As listras acesas no capacete mostram o grupo. Com eles, os 26 planejados estão feitos.
+Os números ficam em `src/shared/Config/Classes.luau`. Os sem listra (M08), de 1 listra (M09) e de 3 listras (M10) estão aprovados; os de 5 listras são da M11 e aguardam a aprovação do PO. As listras acesas no capacete mostram o grupo. Com eles, os 26 planejados estão feitos. Os quatro exclusivos são da M17: não têm listras, têm cor própria e ficam num grupo no alto da tela de escolha, com uma estrela. Por enquanto estão liberados para todos; como conseguir um ainda é decisão do PO.
 
 - **Modelos:** feitos no Blender pelos programas da pasta `arte/`, com rosto de robô e nomes nossos. Cada um tem três malhas (Escuro, Metal e Luz) enviadas à conta do PO no Roblox; os números delas ficam em `arte/malhas.json`. Se um modelo não carregar, aparece um disco simples.
 - **Caixa de colisão:** igual para todos, 11 × 4 × 11 studs. As pontas dos modelos maiores passam dela.
@@ -100,7 +105,7 @@ Ao entrar, a câmera dá a volta na cidade, com o nome, a missão e o botão **C
 
 ## Visual dos OVNIs (M13, M15)
 - **Formato (M15):** placas separadas, canos, turbinas, canhões e cascos ou asas; cabeça menor, presa ao corpo por uma gola. Desenho nosso, feito em `arte/realista.py`.
-- **Metal gasto:** blindagem com placas, rebites, tinta lascada, arranhões e ferrugem, igual nos 26 OVNIs.
+- **Metal gasto:** blindagem com placas, rebites, tinta lascada, arranhões e ferrugem, igual em todos os OVNIs. Os exclusivos têm a blindagem pintada na cor deles (`casco` em `Classes.luau`).
 - **Luz e jato** embaixo, na cor da classe.
 - **Com menos de metade da vida**, solta fumaça e faíscas. Invisível, nada disso aparece.
 - Só enfeite: não muda vida, dano nem velocidade. Ajustes em `src/shared/Config/Visual.luau`.

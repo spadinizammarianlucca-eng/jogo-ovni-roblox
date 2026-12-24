@@ -25,9 +25,10 @@ Toda linha aqui tem (ou terá) uma issue. Prioridade definida pelo PO com o PM.
 | 13 | M13 — Naves mais realistas | #34 | Concluída (PR #35) |
 | 14 | M14 — Abertura de Nova York | #36 | Concluída (PR #38) |
 | 15 | M15 — OVNIs redesenhados | #37 | Concluída (PR #39) |
-| 16 | M16 — Cidade mais leve | #40 | Aguardando o PO (PR #41) |
+| 16 | M16 — Cidade mais leve | #40 | Concluída (PR #41) |
+| 17 | M17 — OVNIs exclusivos | #42 | Em revisão |
 
-Depois da M16, na ordem combinada com o PO (a issue é criada quando a missão começar): duas equipes; a batalha entre elas; outros cenários.
+Depois da M17, na ordem combinada com o PO (a issue é criada quando a missão começar): duas equipes; a batalha entre elas; outros cenários.
 
 ## Defeitos abertos
 | Defeito | Issue | Status |
@@ -38,6 +39,9 @@ Depois da M16, na ordem combinada com o PO (a issue é criada quando a missão c
 Nenhuma. A D-004 (#32) foi aprovada em 2026-12-24.
 
 ## Ideias (sem issue ainda)
+- **Tecnologia capturada (pedido do PO, 2026-12-24):** quando um OVNI explode, a União da Terra pega partes dele e fica melhor, com mais tecnologia; a luta fica cada vez mais difícil para os invasores
+- **Desbloquear OVNIs (pedido do PO, 2026-12-24):** só o primeiro OVNI sem listra começa liberado; os outros exigem cumprir missões e desafios e depois comprar. Os 26 OVNIs atuais são comprados com pontos ganhos jogando (decisão do PO)
+- **Como conseguir um OVNI exclusivo:** falta o PO decidir (Robux ou outro jeito). Na M17 eles estão liberados para todos
 - Janelas e colunas dos prédios em imagem, para o jogo ficar mais leve (ver M16)
 - Poderes novos para os OVNIs
 - Suporte a mobile e gamepad

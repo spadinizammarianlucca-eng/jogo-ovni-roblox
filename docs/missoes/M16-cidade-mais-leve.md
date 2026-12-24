@@ -3,7 +3,7 @@
 - **Issue:** #40
 - **Branch:** `m16-cidade-mais-leve`
 - **PR:** #41
-- **Status:** Aguardando o PO testar
+- **Status:** Concluída (aprovada pelo PO em 2026-12-24)
 
 ## O que deixava lento
 O limite é a placa de vídeo (a do computador do PO é integrada ao processador). Medimos tirando uma parte da cidade de cada vez:
