@@ -15,6 +15,7 @@ local arquivos = {
 	"./Batalha.spec",
 	"./Tecnologia.spec",
 	"./Cargueiro.spec",
+	"./NavesMae.spec",
 	"./Progresso.spec",
 }
 

@@ -86,7 +86,7 @@ function Poderes.iniciar(cidade: Instance, acertar: Tiros.Acertar)
 		local naveAlvo: Naves.Nave? = nil
 
 		if poder.tipo == "Laser" then
-			local inimigas = Naves.inimigas(nave.equipe)
+			local inimigas = Naves.alvos(nave.equipe)
 			movimento = Mira.direcao(nave, inimigas, soCidade)
 			local pontos: { Trajetoria.Vetor }, donos: { any } = {}, {}
 			for _, inimiga in inimigas do
@@ -169,7 +169,7 @@ function Poderes.iniciar(cidade: Instance, acertar: Tiros.Acertar)
 		local caminho = vetor(projetil.pos) - antes
 		local batida = workspace:Raycast(antes, caminho, soCidade)
 		local fim = if batida then batida.Position else antes + caminho
-		local inimigas = Naves.inimigas(projetil.autor.equipe)
+		local inimigas = Naves.alvos(projetil.autor.equipe)
 		local tocada, ponto = Combate.noCaminho(inimigas, antes, fim - antes)
 		if batida or tocada then
 			local centro = if tocada then ponto else fim

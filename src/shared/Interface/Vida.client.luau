@@ -117,6 +117,27 @@ rodada:GetAttributeChangedSignal("CargueiroFase"):Connect(function()
 	end
 end)
 
+-- A batalha das naves-mãe (M24): o texto para a equipe que ela veio defender e o texto para a outra.
+local AVISOS_MAE: { [string]: { string } } = {
+	Chegando = { "Nossa nave-mãe veio nos proteger!", "Perigo! A nave-mãe inimiga chegou!" },
+	Rival = { "A nave-mãe inimiga chegou! Escudo ligado!", "Nossa nave-mãe chegou para o ataque!" },
+	Evacuando = { "Destrua a nave-mãe deles antes do laser!", "Proteja a nossa nave-mãe até o laser!" },
+	Laser = { "LASER GIGANTE! Saia da frente!", "LASER GIGANTE!" },
+	Perdeu = { "Nossa nave-mãe foi destruída!", "Destruímos a nave-mãe deles!" },
+	Salvou = { "Vitória! Nossa nave-mãe foi salva!", "Nossa nave-mãe foi destruída!" },
+}
+rodada:GetAttributeChangedSignal("MaeFase"):Connect(function()
+	local fase = rodada:GetAttribute("MaeFase") :: string
+	local salva = rodada:GetAttribute("MaeSalva") == true
+	local textos = AVISOS_MAE[if fase == "Queda" then (if salva then "Salvou" else "Perdeu") else fase]
+	local id = jogador.Team and jogador.Team:GetAttribute("Id")
+	if textos and id then
+		local defende = id == rodada:GetAttribute("MaeDefesa")
+		local bom = if fase == "Queda" then defende == salva else defende == (fase == "Chegando")
+		avisar(textos[if defende then 1 else 2], if bom then VERDE else VERMELHO)
+	end
+end)
+
 local ultimaVida = 0
 RunService.RenderStepped:Connect(function(dt)
 	local personagem = jogador.Character

@@ -36,7 +36,7 @@ function Regras.primeiraNoCaminho(
 	direcao: Vetor,
 	alcance: number,
 	centros: { Vetor },
-	raio: number,
+	raios: number | { number }, -- um para todos, ou um para cada centro
 	ajuda: number?
 ): (number?, number)
 	local melhor, menor = nil, math.huge
@@ -44,7 +44,7 @@ function Regras.primeiraNoCaminho(
 		local x, y, z = centro.x - origem.x, centro.y - origem.y, centro.z - origem.z
 		local t = math.clamp(x * direcao.x + y * direcao.y + z * direcao.z, 0, alcance)
 		local fx, fy, fz = x - direcao.x * t, y - direcao.y * t, z - direcao.z * t
-		local limite = raio + (ajuda or 0) * t
+		local limite = (if type(raios) == "table" then raios[n] else raios) + (ajuda or 0) * t
 		if fx * fx + fy * fy + fz * fz <= limite * limite and t < menor then
 			melhor, menor = n, t
 		end

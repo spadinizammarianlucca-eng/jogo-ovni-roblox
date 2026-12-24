@@ -129,7 +129,7 @@ Ideia do PO. Números em `src/shared/Config/Tecnologia.luau` (aprovados pelo PO)
 - Na rodada seguinte, a tecnologia volta do zero. O servidor decide tudo.
 
 ## O cargueiro dos invasores (M23)
-Ideia do PO. Números em `src/shared/Config/Cargueiro.luau` *(aguardam a aprovação do PO)*.
+Ideia do PO. Números em `src/shared/Config/Cargueiro.luau`, aprovados pelo PO.
 
 - **Quando vem:** com os invasores pelo menos 60 pontos atrás, depois dos primeiros 40 segundos e faltando pelo menos 47 para a rodada acabar. No máximo uma vez por rodada.
 - **Chegada (4 s):** o modelo do OVNI Cargueiro, 8 vezes maior, chega por warp e para no alto, virado para o centro da cidade. As duas equipes recebem um aviso, e uma seta na tela mostra onde ele está.
@@ -137,6 +137,19 @@ Ideia do PO. Números em `src/shared/Config/Cargueiro.luau` *(aguardam a aprova�
 - **Portões (10 s):** abrem em cima, e saem 10 navezinhas (Vigia com 45% do tamanho e 30 de vida). Elas atacam as naves da Terra e os prédios com um quarto da força de uma nave do computador. Derrubar uma vale 10 pontos, e ela não solta pedaços nem volta.
 - **Partida (4 s):** vai embora por warp. As navezinhas ficam até serem derrubadas ou até a rodada acabar.
 - O cargueiro não pode ser derrubado, e as naves passam por ele. Os prédios que ele e o enxame derrubam dão pontos só para a equipe.
+
+## A batalha das naves-mãe (M24)
+Ideia do PO. Números em `src/shared/Config/NavesMae.luau` *(aguardam a aprovação do PO)*.
+
+- **Quando vem:** com a União da Terra 60 pontos atrás, ou os invasores 150 (com menos que isso, quem ajuda os invasores é o cargueiro). Depois dos primeiros 40 segundos e faltando pelo menos 52 para a rodada acabar. No máximo uma vez por rodada, e nunca junto com o cargueiro.
+- **Chegada (4 s):** a nave-mãe da equipe que está perdendo chega por warp. A da Terra é o Encouraçado; a dos invasores é o OVNI Nave-Mãe, 10 vezes maior.
+- **Proteção (10 s):** 3 torres atiram, cada uma numa nave inimiga diferente, uma vez por segundo. Cada tiro tira 15 de vida; quem voa rápido escapa mais. A dos invasores atira em prédios quando não vê naves (40 de dano). As torres continuam atirando até o laser.
+- **A rival (4 s):** a nave-mãe da outra equipe chega do outro lado da cidade, e a primeira liga um escudo.
+- **Evacuação (11 s):** saem 6 navezinhas da rival, que junta energia. É a hora de destruí-la: ela tem 800 de vida, e mais 500 para cada jogador a mais na equipe atacada. Só jogadores miram nela.
+- **Laser (5 s):** depois de 1 segundo sai o laser gigante; 2 segundos depois o escudo quebra. Naves da equipe atacada perto do laser perdem 60 de vida por segundo.
+- **Queda (8 s):** a que perdeu explode e cai. Os prédios a até 95 studs caem junto, sem dar pontos. A que venceu vai embora por warp. O destroço fica até a rodada acabar, e as naves passam por ele.
+- **Se salvarem a nave-mãe:** a rival cai no lugar dela, e quem deu o último tiro e a equipe ganham 100 pontos.
+- O laser não acaba com a rodada.
 
 ## Cidade: Nova York (M01, M12)
 Gerada por código (D-002, aprovada) a partir de `src/shared/Config/Cidade.luau`. Valores atuais:

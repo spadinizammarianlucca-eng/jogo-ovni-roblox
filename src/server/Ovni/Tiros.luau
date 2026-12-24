@@ -34,7 +34,7 @@ function Tiros.iniciar(cidade: Instance, acertar: Acertar)
 			end
 			tirosFeitos[raiz] = tiros
 
-			local inimigas = Naves.inimigas(nave.equipe)
+			local inimigas = Naves.alvos(nave.equipe)
 			local caminho = Mira.direcao(nave, inimigas, soCidade) * ConfigInvasao.alcanceTiro
 			local batida = workspace:Raycast(raiz.Position, caminho, soCidade)
 			local fim = if batida then batida.Position else raiz.Position + caminho

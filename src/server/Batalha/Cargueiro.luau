@@ -86,6 +86,7 @@ local function aparecer(agora: number)
 	end
 	estado:SetAttribute("CargueiroLugar", lugar)
 	estado:SetAttribute("CargueiroDesde", agora)
+	estado:SetAttribute("CargueiroFase", "Chegando")
 end
 
 local function semVista(canhao: Canhao, nave: Naves.Nave): boolean
@@ -191,7 +192,10 @@ function Cargueiro.iniciar(cidade: Instance, pasta: Instance)
 		if not desde then
 			local pontos = Combate.pontos()
 			local atras = pontos[OUTRA.id] - pontos[EQUIPE.id]
-			if not jaVeio and Regras.deveVir(Config, atras, agora - comecou, termina - agora) then
+			-- Nunca no meio da batalha das naves-mãe (M24); com o destroço no chão, pode.
+			local mae = estado:GetAttribute("MaeFase")
+			local livre = mae == "" or mae == "Destroco"
+			if livre and not jaVeio and Regras.deveVir(Config, atras, agora - comecou, termina - agora) then
 				aparecer(agora)
 			end
 			return

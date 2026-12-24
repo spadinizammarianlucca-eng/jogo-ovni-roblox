@@ -2,8 +2,8 @@
 
 - **Issue:** #54
 - **Branch:** `m23-cargueiro`
-- **PR:** aberto (`Closes #54`)
-- **Status:** Esperando a aprovação do PO
+- **PR:** #55 (`Closes #54`)
+- **Status:** Concluída (aprovada pelo PO em 2026-12-24)
 
 ## Resultado
 - Quando os invasores estão perdendo, um cargueiro gigante chega por warp, ataca com 3 lasers contínuos, abre os portões de cima, solta 10 navezinhas e vai embora por warp.
@@ -25,6 +25,3 @@ No Roblox Studio (Windows), pelo Claude via MCP, com Play e 1 jogador parado:
 - Jogador se mexendo para escapar dos lasers e derrubando navezinhas de propósito.
 - Mais de um jogador de verdade.
 - Celular, controle e jogo publicado.
-
-## Pendências
-- PO jogar e aprovar os números.

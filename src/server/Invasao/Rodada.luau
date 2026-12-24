@@ -2,7 +2,7 @@
 -- Relógio da rodada (M04, M21): começa, termina, diz quem venceu, mostra o placar e recomeça.
 -- O cliente lê os atributos de ReplicatedStorage.Rodada para desenhar a tela:
 --   Fase, TerminaEm, Nivel, Pontos<id da equipe>, Pedacos, Tecnologia e Vencedor (id da equipe; vazio = empate).
---   Os do cargueiro estão explicados em Batalha/Cargueiro.
+--   Os do cargueiro estão explicados em Batalha/Cargueiro, e os das naves-mãe em Batalha/NavesMae.
 
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
@@ -14,6 +14,7 @@ local Combate = require(script.Parent.Parent.Batalha.Combate)
 local ConfigBatalha = require(ReplicatedStorage.Shared.Config.Batalha)
 local ConfigInvasao = require(ReplicatedStorage.Shared.Config.Invasao)
 local Equipes = require(ReplicatedStorage.Shared.Config.Equipes)
+local NavesMae = require(script.Parent.Parent.Batalha.NavesMae)
 local Pedacos = require(script.Parent.Parent.Batalha.Pedacos)
 local Progresso = require(script.Parent.Parent.Progresso)
 local Regras = require(ReplicatedStorage.Shared.Invasao.Regras)
@@ -54,6 +55,7 @@ function Rodada.iniciar(cidade: Instance, renascerTodos: () -> ())
 	Tecnologia.iniciar(estado)
 	Pedacos.iniciar(cidade)
 	Cargueiro.iniciar(cidade, estado)
+	NavesMae.iniciar(cidade, estado)
 	estado.Parent = ReplicatedStorage
 	Torres.iniciar(cidade, estado)
 
@@ -79,6 +81,7 @@ function Rodada.iniciar(cidade: Instance, renascerTodos: () -> ())
 			Torres.comecar(agora)
 			Robos.comecar()
 			Cargueiro.comecar(agora, fim)
+			NavesMae.comecar(agora, fim)
 			if anterior == "Placar" then
 				-- Volta todo mundo para o céu: um prédio podia reaparecer em cima de um OVNI.
 				renascerTodos()
@@ -86,6 +89,7 @@ function Rodada.iniciar(cidade: Instance, renascerTodos: () -> ())
 		else
 			Torres.parar()
 			Cargueiro.parar()
+			NavesMae.parar()
 			Pedacos.limpar()
 		end
 		if nova == "Placar" then
