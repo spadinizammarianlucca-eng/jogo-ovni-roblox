@@ -3,13 +3,18 @@
 ## Agora
 - **Missão atual:** M18 — OVNIs sem listra mais detalhados (#44)
 - **Branch:** `m18-ovnis-mais-detalhados`
-- **Situação:** 11 modelos desenhados no Blender; ainda não estão no jogo
+- **Situação:** os 11 modelos novos estão no jogo e foram testados no Studio; PR #45
 - **Próxima missão:** os 15 OVNIs com listras ou duas equipes (o PO escolhe)
-- **Bloqueios:** PO ver as imagens e autorizar o envio das malhas
+- **Bloqueios:** PO jogar e dizer se aprova
 - **Decisões pendentes:** PR #13
 
 ## Checkpoints
 <!-- Mais recente no topo. Formato: data — missão — o que mudou — testado/não testado — próximo passo -->
+
+### 2026-12-24 — M18
+- As 33 malhas foram enviadas à conta do PO, com autorização dele, e os 11 OVNIs sem listra novos estão no jogo.
+- **Testado / não testado:** ver docs/missoes/M18-ovnis-sem-listra-detalhados.md.
+- **Próximo passo:** PO jogar e dizer se aprova.
 
 ### 2026-12-24 — M18 (parcial)
 - O PO pediu os OVNIs mais parecidos com os da série, sem serem iguais. Desenho nosso (D-004), com muito mais detalhes: `arte/detalhados0.py`.
