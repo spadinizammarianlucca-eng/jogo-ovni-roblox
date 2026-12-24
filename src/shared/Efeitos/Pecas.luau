@@ -39,4 +39,13 @@ function Pecas.explosao(ponto: Vector3, diametro: number, segundos: number, cor:
 	Debris:AddItem(bola, segundos)
 end
 
+-- Um prédio que cai afunda no chão e entorta. A parede e os enfeites usam as mesmas contas.
+function Pecas.segundosDaQueda(altura: number): number
+	return 0.8 + altura / 100
+end
+
+function Pecas.fimDaQueda(inicio: CFrame, altura: number): CFrame
+	return (inicio - Vector3.yAxis * (altura + 6)) * CFrame.Angles(math.rad(6), 0, math.rad(8))
+end
+
 return Pecas

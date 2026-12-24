@@ -20,7 +20,10 @@ Toda linha aqui tem (ou terá) uma issue. Prioridade definida pelo PO com o PM.
 | 8 | M08 — OVNIs novos: os 11 sem listra | #21 | Concluída (PR #22) |
 | 9 | M09 — OVNIs de 1 listra (6) | #23 | Concluída (PR #26) |
 | 10 | M10 — OVNIs de 3 listras (6) | #27 | Concluída (PR #28) |
-| 11 | M11 — OVNIs de 5 listras (3) | #29 | Em revisão |
+| 11 | M11 — OVNIs de 5 listras (3) | #29 | Concluída (PR #30) |
+| 12 | M12 — Nova York em guerra | #31 | Em revisão |
+
+Depois da M12, na ordem combinada com o PO (a issue é criada quando a missão começar): naves mais realistas; duas equipes; a batalha entre elas; outros cenários.
 
 ## Defeitos abertos
 | Defeito | Issue | Status |
@@ -28,7 +31,7 @@ Toda linha aqui tem (ou terá) uma issue. Prioridade definida pelo PO com o PM.
 | Câmera presa depois da primeira explosão | #25 | Provável alarme falso (ver M11); falta o PO confirmar |
 
 ## Decisões abertas
-Nenhuma no momento.
+- D-004 — Guerra entre equipes em cenários reais (#32)
 
 ## Ideias (sem issue ainda)
 - Poderes novos para os OVNIs

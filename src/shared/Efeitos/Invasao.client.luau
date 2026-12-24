@@ -108,14 +108,13 @@ local function desabar(predio: BasePart)
 	Pecas.soVisual(copia)
 	local altura = copia.Size.Y
 	local chao = copia.Position - Vector3.yAxis * altura / 2
-	local tempo = 0.8 + altura / 100
-	local torto = CFrame.Angles(math.rad(6), 0, math.rad(8))
+	local tempo = Pecas.segundosDaQueda(altura)
 	local queda = TweenInfo.new(tempo, Enum.EasingStyle.Quad, Enum.EasingDirection.In)
-	TweenService:Create(copia, queda, { CFrame = (copia.CFrame - Vector3.yAxis * (altura + 6)) * torto }):Play()
+	TweenService:Create(copia, queda, { CFrame = Pecas.fimDaQueda(copia.CFrame, altura) }):Play()
 	Debris:AddItem(copia, tempo)
 
-	for n = 1, 5 do
-		local angulo = n / 5 * math.pi * 2
+	for n = 1, 8 do
+		local angulo = n / 8 * math.pi * 2
 		local poeira = Pecas.brilho(Enum.PartType.Ball, Vector3.one * 8, Color3.fromRGB(150, 145, 135))
 		poeira.Material = Enum.Material.SmoothPlastic
 		poeira.Transparency = 0.3

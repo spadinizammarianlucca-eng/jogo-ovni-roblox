@@ -1,15 +1,25 @@
 # Estado do projeto
 
 ## Agora
-- **Missão atual:** M11 — OVNIs de 5 listras (#29)
-- **Branch:** `m11-ovnis-5-listras`
-- **Situação:** 3 OVNIs de 5 listras no jogo e testados no Studio (26 no total); aguarda o PO jogar e aprovar
-- **Próxima missão:** a definir com o PO. Sugerido: atualizar o jogo publicado, que ainda é o da M06
+- **Missão atual:** M12 — Nova York em guerra (#31)
+- **Branch:** `m12-nova-york`
+- **Situação:** cenário pronto e testado no Studio; aguarda o PO jogar e aprovar
+- **Próxima missão:** naves mais realistas; depois equipes, batalha e outros cenários (ver BACKLOG)
 - **Bloqueios:** nenhum
-- **Decisões pendentes:** aprovação da M11 e do PR #13; fechar ou não a #25
+- **Decisões pendentes:** aprovação da M12; D-004 (#32); PR #13; fechar ou não a #25
 
 ## Checkpoints
 <!-- Mais recente no topo. Formato: data — missão — o que mudou — testado/não testado — próximo passo -->
+
+### 2026-12-24 — M12
+- O PO mudou o rumo: cenários reais e guerra entre equipes (D-004, proposta). O jogo publicado continua o da M06, a pedido do PO.
+- Primeiro cenário, Nova York em guerra: prédios, ruas, rio, ponte, frota, fumaça, fogo e escombros.
+- Ficou mais pesado que a M11 (números no arquivo da missão).
+- **Testado / não testado:** ver docs/missoes/M12-nova-york.md.
+- **Próximo passo:** PO jogar e dizer se aprova.
+
+### 2026-12-24 — M11 concluída
+- PR #30 aprovado pelo PO e juntado na `main`; issue #29 fechada.
 
 ### 2026-12-24 — M11
 - 3 OVNIs de 5 listras feitos no Blender. Os 26 planejados estão prontos.

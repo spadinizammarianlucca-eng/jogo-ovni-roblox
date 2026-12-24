@@ -3,7 +3,7 @@
 - **Issue:** #29
 - **Branch:** `m11-ovnis-5-listras`
 - **PR:** #30
-- **Status:** Em revisão — aguarda o PO jogar e aprovar
+- **Status:** Concluída — PR #30 aprovado pelo PO e juntado em 2026-12-24
 
 ## Resultado
 - 3 OVNIs novos: General, Titã e Nave-Mãe. Desenho e nomes nossos, com rosto de robô e cinco listras acesas no capacete, inspirados no estilo escolhido pelo PO. Os 26 planejados estão prontos.
