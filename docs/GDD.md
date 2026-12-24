@@ -94,6 +94,12 @@ Cada prédio tem a tag `AlvoCidade` e os atributos `Tipo`, `Vida`, `VidaMax` e `
 - **Só enfeite:** não param tiros nem o OVNI.
 - São cerca de 11.200 peças simples, calculadas por `src/shared/Cidade/Decoracao.luau` e desenhadas no computador de cada jogador. Cores e quantidades em `src/shared/Config/Visual.luau`; luz e céu em `default.project.json`.
 
+## Visual dos OVNIs (M13)
+- **Metal gasto:** blindagem com placas, rebites, tinta lascada, arranhões e ferrugem, igual nos 26 OVNIs.
+- **Luz e jato** embaixo, na cor da classe.
+- **Com menos de metade da vida**, solta fumaça e faíscas. Invisível, nada disso aparece.
+- Só enfeite: não muda vida, dano nem velocidade. Ajustes em `src/shared/Config/Visual.luau`.
+
 ## Voo (M02)
 O jogador nasce como OVNI num dos 4 pontos do céu. O voo tem **embalo** (escolha do PO): ao soltar as teclas, ele desliza um pouco antes de parar.
 
