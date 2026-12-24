@@ -1,15 +1,20 @@
 # Estado do projeto
 
 ## Agora
-- **Missão atual:** M14 — Abertura de Nova York (#36), junto com o piloto da M15 — OVNIs redesenhados (#37)
-- **Branch:** `m14-abertura-nova-york` e `m15-ovnis-redesenhados`
-- **Situação:** abertura escrita, falta testar no Studio; piloto do Recruta desenhado no Blender
-- **Próxima missão:** velocidade da cidade; depois duas equipes (D-004)
-- **Bloqueios:** o Studio estava em uso pelo PO; o visual do piloto espera a opinião dele
-- **Decisões pendentes:** visual da M15; envio dos modelos novos; PR #13
+- **Missão atual:** M14 — Abertura de Nova York (#36), PR #38
+- **Branch:** `m14-abertura-nova-york`
+- **Situação:** testada no Studio; aguardando o PO jogar e aprovar
+- **Próxima missão:** M15 — OVNIs redesenhados (#37), já em outra branch; depois a velocidade da cidade
+- **Bloqueios:** nenhum
+- **Decisões pendentes:** PR #13
 
 ## Checkpoints
 <!-- Mais recente no topo. Formato: data — missão — o que mudou — testado/não testado — próximo passo -->
+
+### 2026-12-24 — M14
+- Abertura testada no Studio, da entrada até o OVNI voar.
+- **Testado / não testado:** ver docs/missoes/M14-abertura-nova-york.md.
+- **Próximo passo:** PO jogar e dizer se aprova.
 
 ### 2026-12-24 — M14 (parcial)
 - Ao entrar, a câmera dá a volta em Nova York, com o nome, a missão e o botão Começar; depois vem a escolha do OVNI. O nome aparece de novo quando o OVNI nasce.
