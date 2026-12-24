@@ -1,15 +1,20 @@
 # Estado do projeto
 
 ## Agora
-- **Missão atual:** M17 — OVNIs exclusivos (issue #42)
-- **Branch:** `m17-ovnis-exclusivos`
-- **Situação:** pronta; PR #43 aguardando o PO testar e aprovar
-- **Próxima missão:** duas equipes (D-004)
+- **Missão atual:** nenhuma em andamento; M17 concluída
+- **Branch:** `m18-duas-equipes` (só com este registro)
+- **Situação:** M17 juntada na `main`; aguardando o PO dizer se a M18 começa
+- **Próxima missão:** M18 — duas equipes (D-004; a issue é criada ao começar)
 - **Bloqueios:** nenhum
 - **Decisões pendentes:** PR #13
 
 ## Checkpoints
 <!-- Mais recente no topo. Formato: data — missão — o que mudou — testado/não testado — próximo passo -->
+
+### 2026-12-24 — M17 concluída
+- PR #43 aprovado pelo PO e juntado na `main`; issue #42 fechada.
+- **Testado:** StyLua, Lune (129) e Rojo na `main` depois da junção.
+- **Próximo passo:** M18, duas equipes, quando o PO disser para começar.
 
 ### 2026-12-24 — M17
 - As 12 malhas foram enviadas à conta do PO, com autorização dele, e os 4 exclusivos estão no jogo, num grupo próprio da tela de escolha.
