@@ -1,15 +1,30 @@
 # Estado do projeto
 
 ## Agora
-- **Missão atual:** M12 — Nova York em guerra (#31)
-- **Branch:** `m12-nova-york`
-- **Situação:** cenário pronto e testado no Studio; aguarda o PO jogar e aprovar
-- **Próxima missão:** naves mais realistas; depois equipes, batalha e outros cenários (ver BACKLOG)
+- **Missão atual:** M13 — Naves mais realistas (#34)
+- **Branch:** `m13-naves-realistas`
+- **Situação:** pronta e testada no Studio; aguarda o PO jogar e aprovar (PR #35)
+- **Próxima missão:** duas equipes (D-004); antes dela, melhorar a velocidade
 - **Bloqueios:** nenhum
-- **Decisões pendentes:** aprovação da M12; D-004 (#32); PR #13; fechar ou não a #25
+- **Decisões pendentes:** aprovação da M13; PR #13
 
 ## Checkpoints
 <!-- Mais recente no topo. Formato: data — missão — o que mudou — testado/não testado — próximo passo -->
+
+### 2026-12-24 — M13
+- As 8 imagens foram enviadas à conta do PO, com autorização dele, e os 26 OVNIs ganharam metal gasto.
+- A velocidade ficou igual à da M12. A #25 (câmera) fecha neste PR: não se repetiu.
+- **Testado / não testado:** ver docs/missoes/M13-naves-realistas.md.
+- **Próximo passo:** PO jogar e dizer se aprova.
+
+### 2026-12-24 — M13 (parcial)
+- `arte/texturas.py` desenha o metal gasto; efeitos novos em `src/shared/Efeitos/Ovni.client.luau`.
+- **Testado:** no Studio, com 1 jogador: faíscas e fumaça com pouca vida, luz na cor da classe, e a câmera voltou com o OVNI depois da explosão (#25). A luz e a fumaça foram ajustadas depois desse teste.
+- **Não testado:** as texturas dentro do Roblox (só numa prévia no Blender) e os ajustes de luz e fumaça.
+- **Próximo passo:** autorização do PO para enviar as imagens.
+
+### 2026-12-24 — M12 concluída
+- PR #33 aprovado pelo PO e juntado na `main`; issue #31 fechada. D-004 (#32) aprovada pelo PO.
 
 ### 2026-12-24 — M12
 - O PO mudou o rumo: cenários reais e guerra entre equipes (D-004, proposta). O jogo publicado continua o da M06, a pedido do PO.

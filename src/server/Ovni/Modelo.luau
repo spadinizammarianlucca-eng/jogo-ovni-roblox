@@ -7,10 +7,11 @@ local ReplicatedStorage = game:GetService("ReplicatedStorage")
 
 local Modelos = require(ReplicatedStorage.Shared.Config.Modelos)
 
-local MATERIAIS: { [string]: { cor: Color3, material: Enum.Material } } = {
-	-- O material Metal ficava quase preto contra o céu do começo da noite.
-	Escuro = { cor = Color3.fromRGB(88, 92, 108), material = Enum.Material.SmoothPlastic },
-	Metal = { cor = Color3.fromRGB(180, 183, 195), material = Enum.Material.SmoothPlastic },
+-- "gasto" é o nome da textura de metal gasto, que fica no default.project.json (M13).
+-- A textura escurece a cor e o céu a deixa azulada; por isso aqui elas são claras e quentes.
+local MATERIAIS: { [string]: { cor: Color3, material: Enum.Material, gasto: string? } } = {
+	Escuro = { cor = Color3.fromRGB(204, 192, 178), material = Enum.Material.Metal, gasto = "Casco" },
+	Metal = { cor = Color3.fromRGB(228, 216, 202), material = Enum.Material.Metal, gasto = "Aco" },
 	Luz = { cor = Color3.new(1, 1, 1), material = Enum.Material.Neon }, -- a cor vem da classe
 }
 
@@ -39,6 +40,7 @@ local function carregar(classe: any)
 		malha.CFrame = CFrame.new(table.unpack(dados.centro)) * CFrame.Angles(0, math.pi, 0)
 		malha.Color = if nome == "Luz" then corDaLuz(classe) else MATERIAIS[nome].cor
 		malha.Material = MATERIAIS[nome].material
+		malha.MaterialVariant = MATERIAIS[nome].gasto or ""
 		malha.Massless = true
 		malha.CanCollide = false
 		malha.CanTouch = false

@@ -39,7 +39,7 @@ Só o PO muda uma decisão para Aprovada/Rejeitada.
 ---
 
 ## D-004 — Guerra entre equipes em cenários reais
-- **Status:** Proposta (aguarda o PO)
+- **Status:** Aprovada (PO, 2026-12-24)
 - **Data:** 2026-12-24
 - **Issue:** #32
 - **Contexto:** o PO pediu cenários reais, visual realista e uma luta entre equipes adversárias, perto da série que inspira o jogo. A licença da série está sendo tratada pelo PO em paralelo.

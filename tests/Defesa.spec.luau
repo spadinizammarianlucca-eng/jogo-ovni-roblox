@@ -131,5 +131,14 @@ return function(esperar)
 		esperar(Regras.recuperar(0, 100, 99, 1, c) == 0, "destruído não recupera")
 	end
 
+	casos["estrago: só aparece com pouca vida e some quando explode"] = function()
+		esperar(Regras.estrago(100, 100, 0.5) == 0, "inteiro")
+		esperar(Regras.estrago(50, 100, 0.5) == 0, "no limite")
+		esperar(math.abs(Regras.estrago(25, 100, 0.5) - 0.5) < 1e-9, "metade do limite")
+		esperar(Regras.estrago(1, 100, 0.5) > 0.9, "quase sem vida")
+		esperar(Regras.estrago(0, 100, 0.5) == 0, "explodiu")
+		esperar(Regras.estrago(10, 0, 0.5) == 0, "sem vida máxima")
+	end
+
 	return casos
 end

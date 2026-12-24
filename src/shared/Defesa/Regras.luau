@@ -108,4 +108,12 @@ function Regras.recuperar(vida: number, vidaMax: number, semDano: number, dt: nu
 	return math.min(vidaMax, vida + config.recuperaPorSegundo * dt)
 end
 
+-- Quanto o OVNI parece estragado (0 a 1). Só aparência: 0 acima do limite, 1 quase sem vida.
+function Regras.estrago(vida: number, vidaMax: number, aparece: number): number
+	if vida <= 0 or vidaMax <= 0 then
+		return 0
+	end
+	return math.clamp(1 - vida / vidaMax / aparece, 0, 1)
+end
+
 return Regras

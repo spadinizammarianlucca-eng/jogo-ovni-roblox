@@ -68,6 +68,30 @@
         }
       }
     },
+    "MaterialService": {
+      "Casco": {
+        "$className": "MaterialVariant",
+        "$properties": {
+          "BaseMaterial": "Metal",
+          "StudsPerTile": 13,
+          "ColorMap": "rbxassetid://85957815586214",
+          "NormalMap": "rbxassetid://93007124874014",
+          "RoughnessMap": "rbxassetid://137633066256805",
+          "MetalnessMap": "rbxassetid://80572425295678"
+        }
+      },
+      "Aco": {
+        "$className": "MaterialVariant",
+        "$properties": {
+          "BaseMaterial": "Metal",
+          "StudsPerTile": 6,
+          "ColorMap": "rbxassetid://93578421112536",
+          "NormalMap": "rbxassetid://87519209028260",
+          "RoughnessMap": "rbxassetid://80645093270109",
+          "MetalnessMap": "rbxassetid://79333657341483"
+        }
+      }
+    },
     "Players": {
       "$properties": {
         "CharacterAutoLoads": false

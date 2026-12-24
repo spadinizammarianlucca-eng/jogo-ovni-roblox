@@ -3,7 +3,7 @@
 - **Issue:** #31
 - **Branch:** `m12-nova-york`
 - **PR:** #33
-- **Status:** Em revisão — aguarda o PO jogar e aprovar
+- **Status:** Concluída (aprovada pelo PO em 2026-12-24)
 
 ## Resultado
 Primeiro cenário real pedido pelo PO. Tudo é criação nossa; as marcas dos painéis são inventadas.
@@ -31,4 +31,4 @@ No Roblox Studio (Windows), pelo Claude via MCP, com Play e 1 jogador:
 
 ## Pendências
 - A velocidade merece atenção antes de as equipes entrarem.
-- D-004 (#32) aguarda o PO.
+- D-004 (#32): aprovada pelo PO em 2026-12-24.
