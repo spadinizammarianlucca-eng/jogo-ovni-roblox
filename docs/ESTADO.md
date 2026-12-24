@@ -5,7 +5,7 @@
 - **Branch:** `m19-ovnis-com-listras`
 - **Situação:** os 15 OVNIs novos estão no jogo e testados no Studio; PR para o PO testar
 - **Próxima missão:** M20 — duas equipes (D-004)
-- **Bloqueios:** PO testar e aprovar o PR da M19
+- **Bloqueios:** PO testar e aprovar o PR #47
 - **Decisões pendentes:** PR #13
 
 ## Checkpoints

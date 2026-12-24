@@ -2,7 +2,7 @@
 
 - **Issue:** #46
 - **Branch:** `m19-ovnis-com-listras`
-- **PR:** aberto; número no ESTADO
+- **PR:** #47
 - **Status:** Esperando o PO testar
 
 ## Resultado
