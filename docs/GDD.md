@@ -73,11 +73,11 @@ Depois de **Começar**, o jogador escolhe um lado. Dá para trocar em **Trocar O
 | Naves | os 30 OVNIs | 6 naves humanas |
 | Tiros na cidade | tiram vida de prédios e torres | não estragam nada |
 | Torres | atiram neles | não atiram |
-| Pontos | por prédio e torre | ainda não ganha *(próxima missão)* |
+| Pontos | por prédio e torre | por invasor derrubado e pela cidade de pé |
 
-A equipe vem da nave escolhida e é decidida no servidor. A lista de jogadores do Roblox mostra os dois lados. A batalha entre as equipes é a próxima missão.
+A equipe vem da nave escolhida e é decidida no servidor. A lista de jogadores do Roblox mostra os dois lados. A batalha está logo abaixo.
 
-Números da União da Terra *(aguardam a aprovação do PO)*:
+Números da União da Terra (aprovados pelo PO):
 
 | Nave | Velocidade | Vida | Dano do tiro | Poder | Recarga |
 |---|---|---|---|---|---|
@@ -87,6 +87,29 @@ Números da União da Terra *(aguardam a aprovação do PO)*:
 | Sentinela | 72 | 180 | 38 | Laser (400) | 7 s |
 | Muralha | 56 | 230 | 44 | Laser (500) | 9 s |
 | Comandante | 50 | 270 | 45 | Bomba, raio 65 | 11 s |
+
+## Batalha entre as equipes (M21)
+Números em `src/shared/Config/Batalha.luau` *(aguardam a aprovação do PO)*.
+
+- Tiros, lasers e bombas de uma equipe machucam as naves da outra, nunca as da própria equipe. O servidor decide.
+- Com uma nave inimiga perto do círculo, o tiro vai para ela. O laser persegue a nave, até ela explodir ou ficar invisível.
+- Em naves, um poder tira 30% do dano normal, e nunca mais que metade da vida máxima da nave.
+
+| Pontos | Quem ganha | Quanto |
+|---|---|---|
+| Derrubar uma nave | a equipe e o jogador que derrubou | 40% da vida máxima dela, de 5 em 5 |
+| Torre derruba um invasor | União da Terra | igual |
+| Destruir prédio ou torre | Invasores e o jogador | como antes |
+| Proteger a cidade | União da Terra (só a equipe) | até 20 a cada 10 s; se metade da cidade caiu, 10 |
+
+**Quem vence:** a equipe com mais pontos no fim dos 3 minutos. Se a cidade inteira cair, os Invasores vencem na hora. Pontos iguais: empate.
+
+**Naves do computador:** completam cada equipe até 4 naves, ou até o tamanho da outra equipe (no máximo 6). Quando entra um jogador, sai uma delas.
+- Usam as mesmas naves e poderes, menos os exclusivos. Tiram 30% do dano em naves e 50% em prédios, e os poderes demoram 3 vezes mais.
+- Erram mais quando o alvo se mexe. Só uma por vez persegue cada jogador.
+- Pelo menos metade dos invasores ataca a cidade.
+
+**Marcas:** uma seta com a barra de vida em cima dos inimigos e um ponto em cima dos amigos, na cor da equipe. Nave invisível não tem marca.
 
 ## Cidade: Nova York (M01, M12)
 Gerada por código (D-002, aprovada) a partir de `src/shared/Config/Cidade.luau`. Valores atuais:

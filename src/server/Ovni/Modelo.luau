@@ -21,6 +21,9 @@ prontos.Name = "Ovnis"
 
 local Modelo = {}
 
+-- Grupo de colisão das naves: as do computador não batem nelas (ver Batalha/Robos).
+Modelo.GRUPO = "Naves"
+
 local function corDaLuz(classe: any): Color3
 	-- O neon clareia muito a cor (o verde virava azul), então começamos de um tom mais escuro.
 	return Color3.new():Lerp(Color3.fromRGB(table.unpack(classe.cor)), 0.5)
@@ -108,6 +111,7 @@ function Modelo.criar(): Model
 		Enum.Material.SmoothPlastic
 	)
 	raiz.Transparency = 1
+	raiz.CollisionGroup = Modelo.GRUPO
 	raiz.CustomPhysicalProperties = PhysicalProperties.new(0.5, 0, 0, 100, 100)
 	raiz.Parent = modelo
 	modelo.PrimaryPart = raiz

@@ -17,6 +17,7 @@ local SEGUNDOS_DA_BARRA = 2.5
 
 local efeitoTiro = ReplicatedStorage:WaitForChild("EfeitoTiro") :: UnreliableRemoteEvent
 local efeitoInvasao = ReplicatedStorage:WaitForChild("EfeitoInvasao") :: RemoteEvent
+local efeitoBatalha = ReplicatedStorage:WaitForChild("EfeitoBatalha") :: RemoteEvent
 
 efeitoTiro.OnClientEvent:Connect(function(raiz: BasePart?, fim: Vector3, id: string, acertou: boolean)
 	local classe = Regras.porId(Classes, id)
@@ -155,5 +156,12 @@ efeitoInvasao.OnClientEvent:Connect(function(jogador: Player?, ponto: Vector3, a
 		else
 			mostrarVida(predio, perto, dados.vida, dados.vidaMax)
 		end
+	end
+end)
+
+-- Numa nave, só quem acertou vê os pontos; a vida dela já aparece na marca (ver Batalha.client).
+efeitoBatalha.OnClientEvent:Connect(function(dados: any)
+	if dados.caiu and dados.autor == Players.LocalPlayer then
+		mostrarPontos(dados.ponto, dados.pontos)
 	end
 end)

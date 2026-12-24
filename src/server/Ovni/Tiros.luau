@@ -1,16 +1,15 @@
 --!strict
--- Faz o tiro normal acertar (M04). O tiro é instantâneo: vai reto do OVNI para onde a câmera olha.
+-- Faz o tiro normal acertar (M04, M21). O tiro é instantâneo: vai reto da nave para onde ela mira.
 
-local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local RunService = game:GetService("RunService")
 
-local Classes = require(ReplicatedStorage.Shared.Config.Classes)
+local Combate = require(script.Parent.Parent.Batalha.Combate)
 local ConfigInvasao = require(ReplicatedStorage.Shared.Config.Invasao)
 local Mira = require(script.Parent.Mira)
-local Regras = require(ReplicatedStorage.Shared.Classes.Regras)
+local Naves = require(script.Parent.Parent.Batalha.Naves)
 
-export type Acertar = (jogador: Player, alvos: { BasePart }, dano: number, ponto: Vector3) -> ()
+export type Acertar = (autor: Naves.Autor, alvos: { BasePart }, dano: number, ponto: Vector3) -> ()
 
 local Tiros = {}
 
@@ -27,25 +26,28 @@ function Tiros.iniciar(cidade: Instance, acertar: Acertar)
 	local tirosFeitos: { [Instance]: number } = setmetatable({}, { __mode = "k" }) :: any
 
 	RunService.PostSimulation:Connect(function()
-		for _, jogador in Players:GetPlayers() do
-			local personagem = jogador.Character
-			local raiz = personagem and personagem:FindFirstChild("HumanoidRootPart") :: BasePart?
-			if not raiz then
-				continue
-			end
+		for _, nave in Naves.vivas() do
+			local raiz, classe = nave.raiz, nave.classe
 			local tiros = (raiz:GetAttribute("Tiros") or 0) :: number
-			local classe = Regras.porId(Classes, raiz:GetAttribute("Classe"))
-			if not classe or tiros <= (tirosFeitos[raiz] or 0) then
+			if tiros <= (tirosFeitos[raiz] or 0) then
 				continue
 			end
 			tirosFeitos[raiz] = tiros
 
-			local caminho = Mira.direcao(jogador, raiz, soCidade) * ConfigInvasao.alcanceTiro
+			local inimigas = Naves.inimigas(nave.equipe)
+			local caminho = Mira.direcao(nave, inimigas, soCidade) * ConfigInvasao.alcanceTiro
 			local batida = workspace:Raycast(raiz.Position, caminho, soCidade)
 			local fim = if batida then batida.Position else raiz.Position + caminho
-			efeito:FireAllClients(raiz, fim, classe.id, batida ~= nil)
-			if batida then
-				acertar(jogador, { batida.Instance :: BasePart }, classe.tiro.dano, fim)
+			local alvo, ponto = Combate.noCaminho(inimigas, raiz.Position, fim - raiz.Position)
+			if alvo then
+				fim = ponto
+			end
+			local dano = classe.tiro.dano * Combate.forca(nave, alvo ~= nil)
+			efeito:FireAllClients(raiz, fim, classe.id, alvo ~= nil or batida ~= nil)
+			if alvo then
+				Combate.ferir(alvo, dano, nave, fim)
+			elseif batida then
+				acertar(nave, { batida.Instance :: BasePart }, dano, fim)
 			end
 		end
 	end)

@@ -2,8 +2,8 @@
 
 - **Issue:** #48
 - **Branch:** `m20-duas-equipes`
-- **PR:** aberto (`Closes #48`)
-- **Status:** Esperando a aprovação do PO
+- **PR:** #49
+- **Status:** Concluída (aprovada pelo PO em 2026-12-24)
 
 ## Resultado
 - Tela "Escolha o seu lado": Invasores ou União da Terra. Dá para trocar depois.
@@ -29,5 +29,4 @@ No Roblox Studio (Windows), pelo Claude via MCP, com Play e 1 jogador:
 - Celular, controle e jogo publicado.
 
 ## Pendências
-- PO aprovar o PR e os números das 6 naves.
-- A União da Terra ainda não ganha pontos: a batalha é a próxima missão.
+- A União da Terra ganha pontos a partir da M21.
