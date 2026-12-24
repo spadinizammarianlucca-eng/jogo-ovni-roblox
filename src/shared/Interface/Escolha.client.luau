@@ -15,7 +15,12 @@ local Regras = require(script.Parent.Parent.Classes.Regras)
 local LARGURA, ALTURA = 900, 440
 -- Altura de modelo, em studs, que cabe inteira na janelinha sem afastar a câmera.
 local ALTURA_VITRINE = 13.4
-local GRUPOS = { [0] = "Sem listra", [1] = "1 listra", [3] = "3 listras", [5] = "5 listras" }
+-- O mesmo para a diagonal: o Dragão (M17) é grande para todos os lados e saía cortado.
+local DIAGONAL_VITRINE = 28
+-- Os exclusivos (M17) formam um grupo só deles, no alto da lista.
+local EXCLUSIVOS = -1
+local GRUPOS =
+	{ [EXCLUSIVOS] = "Exclusivos", [0] = "Sem listra", [1] = "1 listra", [3] = "3 listras", [5] = "5 listras" }
 
 local jogador = Players.LocalPlayer
 local escolher = ReplicatedStorage:WaitForChild("EscolherClasse") :: RemoteEvent
@@ -119,11 +124,10 @@ local function vitrine(nome: string): (ViewportFrame, (id: string) -> (), (angul
 			local pronto = prontos:WaitForChild(id, 60)
 			if pronto and meu == pedido then
 				local modelo = pronto:Clone()
-				-- Os mais altos (M11) não cabiam: a câmera se afasta e mira no meio deles.
+				-- Os maiores (M11, M17) não cabiam: a câmera se afasta e mira no meio deles.
 				local caixa, tamanho = modelo:GetBoundingBox()
-				local alto = tamanho.Y > ALTURA_VITRINE
-				meio = if alto then caixa.Position.Y else 0.6
-				zoom = if alto then tamanho.Y / ALTURA_VITRINE else 1
+				zoom = math.max(1, tamanho.Y / ALTURA_VITRINE, tamanho.Magnitude / DIAGONAL_VITRINE)
+				meio = if zoom > 1 then caixa.Position.Y else 0.6
 				girar(ultimoAngulo)
 				modelo.Parent = janela
 			end
@@ -202,7 +206,7 @@ local function selecionar(id: string)
 		borda.Transparency = if outro == id then 0 else 1
 	end
 	local cor = Color3.fromRGB(table.unpack(classe.cor))
-	nomeGrande.Text = classe.nome
+	nomeGrande.Text = if classe.exclusivo then `★ {classe.nome}` else classe.nome
 	nomeGrande.TextColor3 = cor
 	jogar.BackgroundColor3 = cor
 	descricao.Text = classe.descricao
@@ -213,15 +217,15 @@ local function selecionar(id: string)
 	mostrarGrande(id)
 end
 
-local function novoGrupo(listras: number): Frame
-	local cabecalho = Estilo.texto(`Titulo{listras}`, GRUPOS[listras] or `{listras} listras`, 18)
-	cabecalho.LayoutOrder = listras * 2
+local function novoGrupo(grupo: number): Frame
+	local cabecalho = Estilo.texto(`Titulo{grupo}`, GRUPOS[grupo] or `{grupo} listras`, 18)
+	cabecalho.LayoutOrder = grupo * 2
 	cabecalho.Size = UDim2.new(1, -16, 0, 24)
 	cabecalho.TextXAlignment = Enum.TextXAlignment.Left
 	cabecalho.Parent = lista
 	local grade = Instance.new("Frame")
-	grade.Name = `Grupo{listras}`
-	grade.LayoutOrder = listras * 2 + 1
+	grade.Name = `Grupo{grupo}`
+	grade.LayoutOrder = grupo * 2 + 1
 	grade.Size = UDim2.new(1, -16, 0, 0)
 	grade.AutomaticSize = Enum.AutomaticSize.Y
 	grade.BackgroundTransparency = 1
@@ -237,8 +241,9 @@ end
 local grupos: { [number]: Frame } = {}
 for ordem, classe in Classes do
 	local cor = Color3.fromRGB(table.unpack(classe.cor))
-	local grupo = grupos[classe.listras] or novoGrupo(classe.listras)
-	grupos[classe.listras] = grupo
+	local qual = if classe.exclusivo then EXCLUSIVOS else classe.listras
+	local grupo = grupos[qual] or novoGrupo(qual)
+	grupos[qual] = grupo
 
 	local cartao = Estilo.botao(classe.id, "")
 	cartao.LayoutOrder = ordem
@@ -263,8 +268,19 @@ for ordem, classe in Classes do
 	nome.TextColor3 = cor
 	nome.Parent = cartao
 
+	if classe.exclusivo then
+		local selo = Estilo.texto("Exclusivo", "★", 14)
+		selo.Position = UDim2.fromOffset(4, 4)
+		selo.Size = UDim2.fromOffset(20, 18)
+		selo.BackgroundTransparency = 0
+		selo.BackgroundColor3 = Color3.fromRGB(255, 205, 70)
+		selo.TextColor3 = Estilo.FUNDO
+		Estilo.arredondar(selo, 6)
+		selo.Parent = cartao
+	end
+
 	local ultimo = Estilo.texto("Ultimo", "Último usado", 11)
-	ultimo.Position = UDim2.fromOffset(4, 4)
+	ultimo.Position = UDim2.fromOffset(if classe.exclusivo then 28 else 4, 4)
 	ultimo.Size = UDim2.fromOffset(84, 18)
 	ultimo.BackgroundTransparency = 0
 	ultimo.BackgroundColor3 = cor

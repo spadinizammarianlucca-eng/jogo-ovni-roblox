@@ -3,13 +3,18 @@
 ## Agora
 - **Missão atual:** M17 — OVNIs exclusivos (issue #42)
 - **Branch:** `m17-ovnis-exclusivos`
-- **Situação:** quatro OVNIs desenhados; aguardando o PO ver as imagens e autorizar o envio ao Roblox
+- **Situação:** pronta; PR #43 aguardando o PO testar e aprovar
 - **Próxima missão:** duas equipes (D-004)
-- **Bloqueios:** autorização do PO para enviar as malhas
+- **Bloqueios:** nenhum
 - **Decisões pendentes:** PR #13
 
 ## Checkpoints
 <!-- Mais recente no topo. Formato: data — missão — o que mudou — testado/não testado — próximo passo -->
+
+### 2026-12-24 — M17
+- As 12 malhas foram enviadas à conta do PO, com autorização dele, e os 4 exclusivos estão no jogo, num grupo próprio da tela de escolha.
+- **Testado / não testado:** ver docs/missoes/M17-ovnis-exclusivos.md.
+- **Próximo passo:** PO jogar e dizer se aprova.
 
 ### 2026-12-24 — M17 (parcial)
 - O PO escolheu fazer os OVNIs exclusivos antes das duas equipes. Desenhados Eclipse, Dragão, Samurai e Fantasma (`arte/exclusivos.py`).
