@@ -1,15 +1,20 @@
 # Estado do projeto
 
 ## Agora
-- **Missão atual:** nenhuma em andamento; M18 concluída
-- **Branch:** `m19-ovnis-com-listras` (só com este registro)
-- **Situação:** M18 juntada na `main`; aguardando o PO escolher a próxima
-- **Próxima missão:** M19 — os 15 OVNIs com listras no mesmo nível, ou duas equipes (o PO escolhe)
-- **Bloqueios:** nenhum
+- **Missão atual:** M19 — OVNIs com listras mais detalhados (#46)
+- **Branch:** `m19-ovnis-com-listras`
+- **Situação:** 15 modelos desenhados no Blender; ainda não estão no jogo
+- **Próxima missão:** M20 — duas equipes (D-004)
+- **Bloqueios:** PO ver as imagens e autorizar o envio das malhas
 - **Decisões pendentes:** PR #13
 
 ## Checkpoints
 <!-- Mais recente no topo. Formato: data — missão — o que mudou — testado/não testado — próximo passo -->
+
+### 2026-12-24 — M19 (parcial)
+- Os 15 OVNIs com listras redesenhados com muito mais detalhes: `arte/detalhados1.py`.
+- **Testado / não testado:** ver docs/missoes/M19-ovnis-com-listras-detalhados.md.
+- **Próximo passo:** com a permissão do PO, enviar as 45 malhas e testar no jogo.
 
 ### 2026-12-24 — M18 concluída
 - PR #45 aprovado pelo PO e juntado na `main`; issue #44 fechada.
