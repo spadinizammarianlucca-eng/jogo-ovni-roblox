@@ -103,8 +103,9 @@ Ao entrar, a câmera dá a volta na cidade, com o nome, a missão e o botão **C
 - **Só enfeite:** não param tiros nem o OVNI.
 - São cerca de 11.200 peças simples, calculadas por `src/shared/Cidade/Decoracao.luau` e desenhadas no computador de cada jogador. Cores e quantidades em `src/shared/Config/Visual.luau`; luz e céu em `default.project.json`.
 
-## Visual dos OVNIs (M13, M15)
+## Visual dos OVNIs (M13, M15, M18, M19)
 - **Formato (M15):** placas separadas, canos, turbinas, canhões e cascos ou asas; cabeça menor, presa ao corpo por uma gola. Desenho nosso, feito em `arte/realista.py`.
+- **Mais detalhes (M18, M19):** armas, lâminas, mísseis, cabos, torretas e enfeites de capacete, em `arte/detalhados0.py` (sem listra) e `arte/detalhados1.py` (com listras). As listras do capacete ficam sempre à vista.
 - **Metal gasto:** blindagem com placas, rebites, tinta lascada, arranhões e ferrugem, igual em todos os OVNIs. Os exclusivos têm a blindagem pintada na cor deles (`casco` em `Classes.luau`).
 - **Luz e jato** embaixo, na cor da classe.
 - **Com menos de metade da vida**, solta fumaça e faíscas. Invisível, nada disso aparece.

@@ -27,8 +27,10 @@ Toda linha aqui tem (ou terá) uma issue. Prioridade definida pelo PO com o PM.
 | 15 | M15 — OVNIs redesenhados | #37 | Concluída (PR #39) |
 | 16 | M16 — Cidade mais leve | #40 | Concluída (PR #41) |
 | 17 | M17 — OVNIs exclusivos | #42 | Concluída (PR #43) |
+| 18 | M18 — OVNIs sem listra mais detalhados | #44 | Concluída (PR #45) |
+| 19 | M19 — OVNIs com listras mais detalhados | #46 | Esperando o PO testar |
 
-Depois da M17, na ordem combinada com o PO (a issue é criada quando a missão começar): duas equipes; a batalha entre elas; outros cenários.
+Depois da M19, na ordem combinada com o PO (a issue é criada quando a missão começar): duas equipes; a batalha entre elas; outros cenários.
 
 ## Defeitos abertos
 | Defeito | Issue | Status |

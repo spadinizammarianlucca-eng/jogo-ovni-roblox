@@ -3,13 +3,18 @@
 ## Agora
 - **Missão atual:** M19 — OVNIs com listras mais detalhados (#46)
 - **Branch:** `m19-ovnis-com-listras`
-- **Situação:** 15 modelos desenhados no Blender; ainda não estão no jogo
+- **Situação:** os 15 OVNIs novos estão no jogo e testados no Studio; PR para o PO testar
 - **Próxima missão:** M20 — duas equipes (D-004)
-- **Bloqueios:** PO ver as imagens e autorizar o envio das malhas
+- **Bloqueios:** PO testar e aprovar o PR da M19
 - **Decisões pendentes:** PR #13
 
 ## Checkpoints
 <!-- Mais recente no topo. Formato: data — missão — o que mudou — testado/não testado — próximo passo -->
+
+### 2026-12-24 — M19 (pronta para o PO testar)
+- As 45 malhas foram enviadas com a permissão do PO e estão no jogo (`arte/malhas.json`, `Modelos.luau`).
+- **Testado / não testado:** ver docs/missoes/M19-ovnis-com-listras-detalhados.md.
+- **Próximo passo:** PO testar e aprovar o PR.
 
 ### 2026-12-24 — M19 (parcial)
 - Os 15 OVNIs com listras redesenhados com muito mais detalhes: `arte/detalhados1.py`.
