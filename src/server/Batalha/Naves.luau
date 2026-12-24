@@ -17,10 +17,12 @@ export type Nave = {
 	equipe: any,
 	-- nil nas naves do computador.
 	jogador: Player?,
+	-- Parte do dano normal que ela tira; só as navezinhas do cargueiro têm (M23).
+	forca: number?,
 }
 
 -- Quem fez um tiro. Fica guardado no projétil: a nave pode explodir ou mudar de equipe antes de ele chegar.
-export type Autor = { equipe: any, jogador: Player? }
+export type Autor = { equipe: any, jogador: Player?, forca: number? }
 
 local Naves = {}
 
@@ -45,6 +47,7 @@ local function ler(personagem: Model?, jogador: Player?): Nave?
 		classe = classe,
 		equipe = RegrasClasses.equipeDe(Equipes, classe),
 		jogador = jogador,
+		forca = raiz:GetAttribute("Forca") :: number?,
 	}
 end
 

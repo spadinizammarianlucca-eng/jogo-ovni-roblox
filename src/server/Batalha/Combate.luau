@@ -94,7 +94,7 @@ function Combate.forca(autor: Naves.Autor, emNave: boolean): number
 	if autor.jogador then
 		return tecnologia
 	end
-	return tecnologia * if emNave then ConfigBatalha.robo.dano else ConfigBatalha.robo.danoPredio
+	return tecnologia * (autor.forca or 1) * if emNave then ConfigBatalha.robo.dano else ConfigBatalha.robo.danoPredio
 end
 
 function Combate.ferir(alvo: Naves.Nave, dano: number, autor: Naves.Autor, ponto: Vector3)
@@ -129,7 +129,8 @@ function Combate.noCaminho(
 	naves: { Naves.Nave },
 	origem: Vector3,
 	caminho: Vector3,
-	ajuda: number?
+	ajuda: number?,
+	raio: number?
 ): (Naves.Nave?, Vector3)
 	local alcance = caminho.Magnitude
 	if alcance < 1e-4 then
@@ -140,8 +141,14 @@ function Combate.noCaminho(
 		centros[n] = tabela(nave.raiz.Position)
 	end
 	local direcao = caminho / alcance
-	local n, distancia =
-		Regras.primeiraNoCaminho(tabela(origem), tabela(direcao), alcance, centros, ConfigBatalha.raioNave, ajuda)
+	local n, distancia = Regras.primeiraNoCaminho(
+		tabela(origem),
+		tabela(direcao),
+		alcance,
+		centros,
+		raio or ConfigBatalha.raioNave,
+		ajuda
+	)
 	if not n then
 		return nil, origem
 	end

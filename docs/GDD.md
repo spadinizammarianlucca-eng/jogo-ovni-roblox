@@ -112,7 +112,7 @@ Números em `src/shared/Config/Batalha.luau` (aprovados pelo PO).
 **Marcas:** uma seta com a barra de vida em cima dos inimigos e um ponto em cima dos amigos, na cor da equipe. Nave invisível não tem marca.
 
 ## Tecnologia capturada (M22)
-Ideia do PO. Números em `src/shared/Config/Tecnologia.luau` *(aguardam a aprovação do PO)*.
+Ideia do PO. Números em `src/shared/Config/Tecnologia.luau` (aprovados pelo PO).
 
 - Cada invasor derrubado solta 3 pedaços, que somem em 20 segundos (piscam nos últimos 5).
 - As naves da União da Terra pegam chegando a 16 studs. Nos primeiros 4 segundos, só os jogadores podem pegar; depois, as naves do computador também, e uma por vez vai buscar.
@@ -127,6 +127,16 @@ Ideia do PO. Números em `src/shared/Config/Tecnologia.luau` *(aguardam a aprova
 - Vale para todas as naves da Terra, na hora. As torres não mudam. O limite de meia vida por poder continua valendo.
 - O propulsor das naves da Terra fica mais forte a cada nível.
 - Na rodada seguinte, a tecnologia volta do zero. O servidor decide tudo.
+
+## O cargueiro dos invasores (M23)
+Ideia do PO. Números em `src/shared/Config/Cargueiro.luau` *(aguardam a aprovação do PO)*.
+
+- **Quando vem:** com os invasores pelo menos 60 pontos atrás, depois dos primeiros 40 segundos e faltando pelo menos 47 para a rodada acabar. No máximo uma vez por rodada.
+- **Chegada (4 s):** o modelo do OVNI Cargueiro, 8 vezes maior, chega por warp e para no alto, virado para o centro da cidade. As duas equipes recebem um aviso, e uma seta na tela mostra onde ele está.
+- **Canhões (14 s):** junta energia por 1,5 segundo e liga 3 lasers contínuos. O do meio ataca prédios; os dos lados preferem naves da Terra, cada um uma diferente. A mira anda a 50 studs por segundo: quem se mexe escapa. Cada laser tira 40 de vida por segundo de uma nave e 60 de um prédio.
+- **Portões (10 s):** abrem em cima, e saem 10 navezinhas (Vigia com 45% do tamanho e 30 de vida). Elas atacam as naves da Terra e os prédios com um quarto da força de uma nave do computador. Derrubar uma vale 10 pontos, e ela não solta pedaços nem volta.
+- **Partida (4 s):** vai embora por warp. As navezinhas ficam até serem derrubadas ou até a rodada acabar.
+- O cargueiro não pode ser derrubado, e as naves passam por ele. Os prédios que ele e o enxame derrubam dão pontos só para a equipe.
 
 ## Cidade: Nova York (M01, M12)
 Gerada por código (D-002, aprovada) a partir de `src/shared/Config/Cidade.luau`. Valores atuais:
