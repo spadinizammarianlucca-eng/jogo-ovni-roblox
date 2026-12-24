@@ -3,13 +3,18 @@
 ## Agora
 - **Missão atual:** M24 — A batalha das naves-mãe (#56)
 - **Branch:** `m24-naves-mae`
-- **Situação:** código pronto e testado com uma nave emprestada; falta enviar o modelo do Encouraçado
+- **Situação:** pronta e testada no Studio; PR #57 aguardando a aprovação do PO
 - **Próxima missão:** missões, compra e desbloqueio de naves
-- **Bloqueios:** permissão do PO para enviar as 3 malhas do Encouraçado
+- **Bloqueios:** nenhum
 - **Decisões pendentes:** PR #13
 
 ## Checkpoints
 <!-- Mais recente no topo. Formato: data — missão — o que mudou — testado/não testado — próximo passo -->
+
+### 2026-12-24 — M24 pronta para aprovação
+- As 3 malhas do Encouraçado foram enviadas com a permissão do PO e estão no jogo.
+- **Testado / não testado:** ver docs/missoes/M24-naves-mae.md.
+- **Próximo passo:** PO jogar e aprovar o PR.
 
 ### 2026-12-24 — M24: a batalha funciona
 - M23 aprovada e juntada (PR #55), com os números do cargueiro.
