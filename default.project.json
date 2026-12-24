@@ -7,17 +7,6 @@
       "$properties": {
         "AuthorityMode": { "Enum": 0 },
         "StreamingEnabled": true
-      },
-      "Terrain": {
-        "$className": "Terrain",
-        "Nuvens": {
-          "$className": "Clouds",
-          "$properties": {
-            "Cover": 0.92,
-            "Density": 0.55,
-            "Color": [0.62, 0.56, 0.54]
-          }
-        }
       }
     },
     "Lighting": {
@@ -37,7 +26,7 @@
       "Sky": {
         "$className": "Sky",
         "$properties": {
-          "SunAngularSize": 14
+          "CelestialBodiesShown": false
         }
       },
       "Atmosphere": {
@@ -45,8 +34,8 @@
         "$properties": {
           "Density": 0.36,
           "Offset": 0,
-          "Color": [0.68, 0.55, 0.47],
-          "Decay": [0.64, 0.31, 0.28],
+          "Color": [0.72, 0.6, 0.55],
+          "Decay": [0.68, 0.4, 0.34],
           "Glare": 0.4,
           "Haze": 2.8
         }

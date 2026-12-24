@@ -12,8 +12,8 @@ local Pecas = require(script.Parent.Pecas)
 local Visual = require(Shared.Config.Visual)
 
 local TAG_ALVO = "AlvoCidade"
--- Quantas peças montar antes de deixar o jogo respirar.
-local PECAS_POR_VEZ = 400
+-- Quanto tempo de cada quadro a montagem pode usar. Assim o jogo não trava enquanto a cidade aparece.
+local SEGUNDOS_POR_QUADRO = 0.004
 
 local pasta = Instance.new("Folder")
 pasta.Name = "EnfeitesDaCidade"
@@ -74,7 +74,7 @@ local EFEITOS: { [string]: () -> ParticleEmitter } = {
 	end,
 }
 
-local montadas = 0
+local comecouEm = os.clock()
 
 local function escrever(parte: Part, texto: string)
 	local tela = Instance.new("SurfaceGui")
@@ -94,7 +94,7 @@ local function escrever(parte: Part, texto: string)
 	tela.Parent = parte
 end
 
-local function montar(nome: string, pecas: { Decoracao.Peca }): Model
+local function montar(nome: string, pecas: { Decoracao.Peca }, deUmaVez: boolean?): Model
 	local modelo = Instance.new("Model")
 	modelo.Name = nome
 	for _, peca in pecas do
@@ -132,11 +132,6 @@ local function montar(nome: string, pecas: { Decoracao.Peca }): Model
 			luz.Shadows = false
 			luz.Parent = parte
 		end
-		if peca.esticar then
-			local malha = Instance.new("BlockMesh")
-			malha.Scale = Vector3.new(peca.esticar, 1, peca.esticar)
-			malha.Parent = parte
-		end
 		if peca.efeito then
 			parte.Transparency = 1
 			EFEITOS[peca.efeito]().Parent = parte
@@ -145,9 +140,9 @@ local function montar(nome: string, pecas: { Decoracao.Peca }): Model
 			escrever(parte, peca.texto)
 		end
 		parte.Parent = modelo
-		montadas += 1
-		if montadas % PECAS_POR_VEZ == 0 then
+		if not deUmaVez and os.clock() - comecouEm > SEGUNDOS_POR_QUADRO then
 			task.wait()
+			comecouEm = os.clock()
 		end
 	end
 	return modelo
@@ -156,6 +151,7 @@ end
 local layout = Layout.gerar(Config)
 local enfeites: { [string]: Model } = {}
 local escombros: { [string]: Model } = {}
+local predios: { [string]: Layout.Predio } = {}
 local caindo: { [string]: RBXScriptConnection } = {}
 
 -- Os enfeites afundam junto com a cópia do prédio, que Efeitos/Invasao desenha.
@@ -186,7 +182,14 @@ local function atualizar(alvo: Instance, dePe: boolean)
 		return
 	end
 	local caiu = not dePe and alvo:GetAttribute("Vida") == 0
-	escombros[alvo.Name].Parent = if caiu then pasta else nil
+	if caiu and not escombros[alvo.Name] then
+		-- Montados só quando o prédio cai: a maioria nunca aparece.
+		escombros[alvo.Name] = montar("Escombros", Decoracao.escombros(predios[alvo.Name], Config, Visual), true)
+		escombros[alvo.Name].Parent = pasta
+	elseif not caiu and escombros[alvo.Name] then
+		escombros[alvo.Name]:Destroy()
+		escombros[alvo.Name] = nil
+	end
 	if dePe then
 		if caindo[alvo.Name] then
 			caindo[alvo.Name]:Disconnect()
@@ -220,7 +223,7 @@ for _, predio in layout.predios do
 	end
 	local modelo = montar(nome, pecas)
 	modelo.WorldPivot = CFrame.new(predio.centro.x, predio.centro.y, predio.centro.z)
-	escombros[nome] = montar("Escombros", Decoracao.escombros(predio, Config, Visual))
+	predios[nome] = predio
 	enfeites[nome] = modelo
 	for _, alvo in CollectionService:GetTagged(TAG_ALVO) do
 		if alvo.Name == nome then

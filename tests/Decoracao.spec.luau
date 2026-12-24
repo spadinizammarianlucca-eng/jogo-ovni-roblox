@@ -145,5 +145,35 @@ return function(esperar)
 		end
 	end
 
+	casos["visual: nada do lado de fora passa por baixo da cidade"] = function()
+		-- Ninguém vê, mas pesa na placa de vídeo (M16).
+		local meio = layout.tamanhoTotal.x / 2 - 10
+		for n, peca in Decoracao.arredores(layout, Config, Visual) do
+			if peca.centro.y < 0 then
+				local centro, tamanho = peca.centro, peca.tamanho
+				local fora = math.abs(centro.x) - tamanho.x / 2 >= meio or math.abs(centro.z) - tamanho.z / 2 >= meio
+				esperar(fora, `peça {n} escondida embaixo da cidade`)
+			end
+		end
+	end
+
+	casos["visual: o rio cerca a cidade sem buracos"] = function()
+		local pecas = Decoracao.arredores(layout, Config, Visual)
+		for passo = 0, 71 do
+			local angulo = math.rad(passo * 5)
+			for _, longe in { 480, 700, 1500, 3000 } do
+				local x, z = math.cos(angulo) * longe, math.sin(angulo) * longe
+				local tem = false
+				for _, peca in pecas do
+					if peca.centro.y < 0 and not peca.giro then
+						local centro, tamanho = peca.centro, peca.tamanho
+						tem = tem or math.abs(centro.x - x) <= tamanho.x / 2 and math.abs(centro.z - z) <= tamanho.z / 2
+					end
+				end
+				esperar(tem or math.max(math.abs(x), math.abs(z)) < layout.tamanhoTotal.x / 2, `buraco em {x}, {z}`)
+			end
+		end
+	end
+
 	return casos
 end

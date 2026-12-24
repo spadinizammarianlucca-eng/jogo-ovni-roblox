@@ -89,8 +89,8 @@ Cada prédio tem a tag `AlvoCidade` e os atributos `Tipo`, `Vida`, `VidaMax` e `
 ### Abertura (M14)
 Ao entrar, a câmera dá a volta na cidade, com o nome, a missão e o botão **Começar**. O nome aparece de novo quando o primeiro OVNI nasce. Textos em `src/shared/Config/Cenario.luau`.
 
-### Visual (M12)
-- **Clima:** fim de tarde nublado, com fumaça e luz avermelhada de guerra.
+### Visual (M12, M16)
+- **Clima:** fim de tarde com névoa de guerra, fumaça e luz avermelhada; sem nuvens, sol nem lua à vista.
 - **Prédios:** tijolo, pedra ou vidro, com escadas de incêndio, caixas d'água, topos em degraus e poucas janelas acesas. Parte deles está quebrada ou pegando fogo.
 - **Ruas:** faixas, táxis, carros destruídos, crateras, entulho e painéis com marcas inventadas.
 - **Em volta:** rio, píeres, ponte quebrada, prédios na outra margem e quatro naves invasoras paradas no céu.

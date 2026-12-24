@@ -81,5 +81,6 @@ return {
 
 	-- Em volta da cidade
 	corAgua = { 44, 50, 54 },
+	fimDaAgua = 5500, -- studs; mais longe que isto a névoa esconde tudo
 	prediosNoHorizonte = 130,
 }
