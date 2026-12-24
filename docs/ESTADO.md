@@ -3,19 +3,19 @@
 ## Agora
 - **Missão atual:** M20 — Duas equipes (#48)
 - **Branch:** `m20-duas-equipes`
-- **Situação:** escolha de equipe pronta; naves da Terra desenhadas, mas no jogo com modelos provisórios
+- **Situação:** pronta e testada no Studio; PR aberto
 - **Próxima missão:** M21 — a batalha entre as equipes
-- **Bloqueios:** PO aprovar as 6 naves e os números, e autorizar o envio das malhas
+- **Bloqueios:** aprovação do PO (PR da M20 e números das 6 naves)
 - **Decisões pendentes:** PR #13
 
 ## Checkpoints
 <!-- Mais recente no topo. Formato: data — missão — o que mudou — testado/não testado — próximo passo -->
 
-### 2026-12-24 — M20 (parcial)
+### 2026-12-24 — M20 pronta para aprovação
 - M19 aprovada e juntada (PR #47).
-- Escolha de equipe, regras das torres e da cidade, e 6 naves da União da Terra desenhadas.
+- Escolha de equipe, regras das torres e da cidade, e 6 naves da União da Terra no jogo (18 malhas enviadas com a permissão do PO).
 - **Testado / não testado:** ver docs/missoes/M20-duas-equipes.md.
-- **Próximo passo:** com a permissão do PO, enviar as 18 malhas, trocar os modelos provisórios e testar no jogo.
+- **Próximo passo:** PO aprovar o PR; depois, M21 (a batalha).
 
 ### 2026-12-24 — M19 (pronta para o PO testar)
 - As 45 malhas foram enviadas com a permissão do PO e estão no jogo (`arte/malhas.json`, `Modelos.luau`).
