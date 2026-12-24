@@ -38,6 +38,8 @@ Depois da M16, na ordem combinada com o PO (a issue é criada quando a missão c
 Nenhuma. A D-004 (#32) foi aprovada em 2026-12-24.
 
 ## Ideias (sem issue ainda)
+- **Tecnologia capturada (pedido do PO, 2026-12-24):** quando um OVNI explode, a União da Terra pega partes dele e fica melhor, com mais tecnologia; a luta fica cada vez mais difícil para os invasores
+- **Desbloquear OVNIs (pedido do PO, 2026-12-24):** só o primeiro OVNI sem listra começa liberado; os outros exigem cumprir missões e desafios e depois comprar. Falta o PO dizer com que se compra (sugestão: pontos ganhos jogando) e terminar de contar a ideia
 - Janelas e colunas dos prédios em imagem, para o jogo ficar mais leve (ver M16)
 - Poderes novos para os OVNIs
 - Suporte a mobile e gamepad
