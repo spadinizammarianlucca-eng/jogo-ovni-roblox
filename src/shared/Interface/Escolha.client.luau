@@ -1,11 +1,12 @@
 --!strict
 -- Tela de escolha do OVNI (M03, refeita na M08). À esquerda, os OVNIs em grupos; à direita, o escolhido.
--- Aparece ao entrar e pelo botão "Trocar OVNI".
+-- Aparece depois da abertura (M14) e pelo botão "Trocar OVNI".
 
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local RunService = game:GetService("RunService")
 
+local Abertura = require(script.Parent.Abertura)
 local Classes = require(script.Parent.Parent.Config.Classes)
 local Estilo = require(script.Parent.Estilo)
 local Regras = require(script.Parent.Parent.Classes.Regras)
@@ -34,7 +35,7 @@ fundo.AutoButtonColor = false
 fundo.Selectable = false
 fundo.Size = UDim2.fromScale(1, 1)
 fundo.BackgroundColor3 = Color3.fromRGB(8, 10, 20)
-fundo.BackgroundTransparency = 0.35
+fundo.BackgroundTransparency = 0.5
 fundo.Parent = tela
 
 local titulo = Estilo.texto("Titulo", "Escolha o seu OVNI", 34)
@@ -360,26 +361,32 @@ local function camera(tipo: Enum.CameraType)
 	return atual
 end
 
+local interface = jogador:WaitForChild("PlayerGui")
+local anunciou = false
 jogador.CharacterAdded:Connect(function()
 	esperando = false
 	tela.Enabled = false
 	camera(Enum.CameraType.Custom)
+	if not anunciou then
+		anunciou = true
+		Abertura.anunciar(interface)
+	end
 end)
 
-local interface = jogador:WaitForChild("PlayerGui")
 barra.Parent = interface
 tela.Parent = interface
 
 if not jogador.Character then
-	mostrar()
-	-- Enquanto escolhe, mostra a cidade de cima. O Roblox pode trocar a câmera no começo, então insiste.
+	Abertura.mostrar(interface, mostrar)
+	-- Até escolher, a câmera dá a volta na cidade. O Roblox pode trocar a câmera no começo, então insiste.
 	task.spawn(function()
+		local comeco = os.clock()
 		while not jogador.Character do
 			local atual = camera(Enum.CameraType.Scriptable)
 			if atual then
-				atual.CFrame = CFrame.lookAt(Vector3.new(350, 210, 350), Vector3.new(0, 60, 0))
+				atual.CFrame = Abertura.camera(os.clock() - comeco)
 			end
-			task.wait(0.2)
+			RunService.RenderStepped:Wait()
 		end
 		camera(Enum.CameraType.Custom)
 	end)

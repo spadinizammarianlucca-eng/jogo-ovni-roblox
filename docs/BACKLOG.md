@@ -22,14 +22,16 @@ Toda linha aqui tem (ou terá) uma issue. Prioridade definida pelo PO com o PM.
 | 10 | M10 — OVNIs de 3 listras (6) | #27 | Concluída (PR #28) |
 | 11 | M11 — OVNIs de 5 listras (3) | #29 | Concluída (PR #30) |
 | 12 | M12 — Nova York em guerra | #31 | Concluída (PR #33) |
-| 13 | M13 — Naves mais realistas | #34 | Em revisão |
+| 13 | M13 — Naves mais realistas | #34 | Concluída (PR #35) |
+| 14 | M14 — Abertura de Nova York | #36 | Em andamento |
+| 15 | M15 — OVNIs redesenhados | #37 | Em andamento (piloto aguarda o PO) |
 
-Depois da M13, na ordem combinada com o PO (a issue é criada quando a missão começar): duas equipes; a batalha entre elas; outros cenários.
+Depois da M15, na ordem combinada com o PO (a issue é criada quando a missão começar): duas equipes; a batalha entre elas; outros cenários.
 
 ## Defeitos abertos
 | Defeito | Issue | Status |
 |---|---|---|
-| Câmera presa depois da primeira explosão | #25 | Alarme falso; fecha com a M13 |
+| Câmera presa depois da primeira explosão | #25 | Alarme falso; fechada com a M13 |
 
 ## Decisões abertas
 Nenhuma. A D-004 (#32) foi aprovada em 2026-12-24.
