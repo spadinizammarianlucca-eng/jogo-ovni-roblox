@@ -9,11 +9,12 @@ O jogador é um **OVNI** que invade uma cidade. Voa sobre ruas e prédios, ataca
 - Roblox; PC primeiro, com plano para mobile e gamepad *(a definir)*.
 
 ## Loop principal
-1. Escolher a classe de OVNI.
-2. Entrar na cidade pelo céu.
-3. Destruir/atacar alvos → ganhar pontos.
-4. Desviar e reagir às defesas.
-5. Fim da rodada → placar → progresso salvo.
+1. Ver a abertura do cenário (Nova York) e clicar em **Começar**.
+2. Escolher a classe de OVNI.
+3. Entrar na cidade pelo céu.
+4. Destruir/atacar alvos → ganhar pontos.
+5. Desviar e reagir às defesas.
+6. Fim da rodada → placar → progresso salvo.
 
 ## Classes
 | OVNI | Velocidade | Vida | Dano do tiro | Poder | Recarga |
@@ -84,6 +85,9 @@ Tipos de alvo por altura (vida e pontos aprovados pelo PO na M04):
 | Grande | — | 500 | 50 | 31 |
 
 Cada prédio tem a tag `AlvoCidade` e os atributos `Tipo`, `Vida`, `VidaMax` e `Pontos`. Os spawns têm a tag `SpawnOVNI`. A pasta `Workspace.Cidade` tem os atributos `LimiteMin` e `LimiteMax` (área do mapa, para a M02).
+
+### Abertura (M14)
+Ao entrar, a câmera dá a volta na cidade, com o nome, a missão e o botão **Começar**. O nome aparece de novo quando o primeiro OVNI nasce. Textos em `src/shared/Config/Cenario.luau`.
 
 ### Visual (M12)
 - **Clima:** fim de tarde nublado, com fumaça e luz avermelhada de guerra.

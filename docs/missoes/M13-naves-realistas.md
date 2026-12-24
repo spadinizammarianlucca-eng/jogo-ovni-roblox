@@ -3,7 +3,7 @@
 - **Issue:** #34 (fecha também a #25)
 - **Branch:** `m13-naves-realistas`
 - **PR:** #35
-- **Status:** Em revisão — aguarda o PO jogar e aprovar
+- **Status:** Concluída (aprovada pelo PO em 2026-12-24)
 
 ## Resultado
 Os 26 OVNIs ficaram com cara de nave de guerra. O desenho continua sendo nosso.
@@ -35,4 +35,6 @@ No Roblox Studio (Windows), pelo Claude via MCP, com Play e 1 jogador:
 - As texturas em gráficos baixos.
 
 ## Pendências
+- O PO achou os OVNIs ainda feios e pouco realistas: o formato será refeito na M15 (#37).
+- O PO não percebeu que a cidade era Nova York: M14 (#36).
 - Melhorar a velocidade da cidade antes de as equipes entrarem.
