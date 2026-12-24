@@ -9,11 +9,12 @@ O jogador é um **OVNI** que invade uma cidade. Voa sobre ruas e prédios, ataca
 - Roblox; PC primeiro, com plano para mobile e gamepad *(a definir)*.
 
 ## Loop principal
-1. Escolher a classe de OVNI.
-2. Entrar na cidade pelo céu.
-3. Destruir/atacar alvos → ganhar pontos.
-4. Desviar e reagir às defesas.
-5. Fim da rodada → placar → progresso salvo.
+1. Ver a abertura do cenário (Nova York) e clicar em **Começar**.
+2. Escolher a classe de OVNI.
+3. Entrar na cidade pelo céu.
+4. Destruir/atacar alvos → ganhar pontos.
+5. Desviar e reagir às defesas.
+6. Fim da rodada → placar → progresso salvo.
 
 ## Classes
 | OVNI | Velocidade | Vida | Dano do tiro | Poder | Recarga |
@@ -85,6 +86,9 @@ Tipos de alvo por altura (vida e pontos aprovados pelo PO na M04):
 
 Cada prédio tem a tag `AlvoCidade` e os atributos `Tipo`, `Vida`, `VidaMax` e `Pontos`. Os spawns têm a tag `SpawnOVNI`. A pasta `Workspace.Cidade` tem os atributos `LimiteMin` e `LimiteMax` (área do mapa, para a M02).
 
+### Abertura (M14)
+Ao entrar, a câmera dá a volta na cidade, com o nome, a missão e o botão **Começar**. O nome aparece de novo quando o primeiro OVNI nasce. Textos em `src/shared/Config/Cenario.luau`.
+
 ### Visual (M12)
 - **Clima:** fim de tarde nublado, com fumaça e luz avermelhada de guerra.
 - **Prédios:** tijolo, pedra ou vidro, com escadas de incêndio, caixas d'água, topos em degraus e poucas janelas acesas. Parte deles está quebrada ou pegando fogo.
@@ -94,7 +98,8 @@ Cada prédio tem a tag `AlvoCidade` e os atributos `Tipo`, `Vida`, `VidaMax` e `
 - **Só enfeite:** não param tiros nem o OVNI.
 - São cerca de 11.200 peças simples, calculadas por `src/shared/Cidade/Decoracao.luau` e desenhadas no computador de cada jogador. Cores e quantidades em `src/shared/Config/Visual.luau`; luz e céu em `default.project.json`.
 
-## Visual dos OVNIs (M13)
+## Visual dos OVNIs (M13, M15)
+- **Formato (M15):** placas separadas, canos, turbinas, canhões e cascos ou asas; cabeça menor, presa ao corpo por uma gola. Desenho nosso, feito em `arte/realista.py`.
 - **Metal gasto:** blindagem com placas, rebites, tinta lascada, arranhões e ferrugem, igual nos 26 OVNIs.
 - **Luz e jato** embaixo, na cor da classe.
 - **Com menos de metade da vida**, solta fumaça e faíscas. Invisível, nada disso aparece.
