@@ -12,6 +12,8 @@ local Regras = require(script.Parent.Parent.Classes.Regras)
 
 -- Tamanho do painel antes de encolher para caber na tela.
 local LARGURA, ALTURA = 900, 440
+-- Altura de modelo, em studs, que cabe inteira na janelinha sem afastar a câmera.
+local ALTURA_VITRINE = 13.4
 local GRUPOS = { [0] = "Sem listra", [1] = "1 listra", [3] = "3 listras", [5] = "5 listras" }
 
 local jogador = Players.LocalPlayer
@@ -93,11 +95,14 @@ local function vitrine(nome: string): (ViewportFrame, (id: string) -> (), (angul
 	camera.Parent = janela
 	janela.CurrentCamera = camera
 
+	local meio, zoom, ultimoAngulo = 0.6, 1, math.rad(-22)
 	local function girar(angulo: number)
-		local lugar = CFrame.Angles(0, angulo, 0) * Vector3.new(0, 6.5, -27)
-		camera.CFrame = CFrame.lookAt(lugar, Vector3.new(0, 0.6, 0))
+		ultimoAngulo = angulo
+		local lugar = CFrame.Angles(0, angulo, 0) * Vector3.new(0, 5.9, -27) * zoom
+		local alvo = Vector3.new(0, meio, 0)
+		camera.CFrame = CFrame.lookAt(alvo + lugar, alvo)
 	end
-	girar(math.rad(-22))
+	girar(ultimoAngulo)
 
 	local pedido = 0
 	local function mostrar(id: string)
@@ -112,7 +117,14 @@ local function vitrine(nome: string): (ViewportFrame, (id: string) -> (), (angul
 			local prontos = ReplicatedStorage:WaitForChild("Ovnis")
 			local pronto = prontos:WaitForChild(id, 60)
 			if pronto and meu == pedido then
-				pronto:Clone().Parent = janela
+				local modelo = pronto:Clone()
+				-- Os mais altos (M11) não cabiam: a câmera se afasta e mira no meio deles.
+				local caixa, tamanho = modelo:GetBoundingBox()
+				local alto = tamanho.Y > ALTURA_VITRINE
+				meio = if alto then caixa.Position.Y else 0.6
+				zoom = if alto then tamanho.Y / ALTURA_VITRINE else 1
+				girar(ultimoAngulo)
+				modelo.Parent = janela
 			end
 		end)
 	end

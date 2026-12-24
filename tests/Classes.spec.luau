@@ -95,13 +95,14 @@ return function(esperar)
 		end
 	end
 
-	casos["classes: Vigia é o mais rápido, Colosso o mais resistente e com o laser mais forte"] = function()
-		local colosso = Regras.porId(Classes, "Colosso")
+	casos["classes: Vigia é o mais rápido, Nave-Mãe a mais resistente e Titã tem o laser mais forte"] = function()
+		local naveMae = Regras.porId(Classes, "NaveMae")
+		local tita = Regras.porId(Classes, "Tita")
 		for _, classe in Classes do
 			esperar(classe.velocidade <= Regras.porId(Classes, "Vigia").velocidade, `{classe.id} rápido demais`)
-			esperar(classe.vida <= colosso.vida, `{classe.id} resistente demais`)
+			esperar(classe.vida <= naveMae.vida, `{classe.id} resistente demais`)
 			local laser = classe.poder.tipo == "Laser"
-			esperar(not laser or classe.poder.dano <= colosso.poder.dano, `{classe.id}: laser forte demais`)
+			esperar(not laser or classe.poder.dano <= tita.poder.dano, `{classe.id}: laser forte demais`)
 		end
 	end
 
