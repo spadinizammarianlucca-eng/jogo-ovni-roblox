@@ -19,13 +19,13 @@ Toda linha aqui tem (ou terá) uma issue. Prioridade definida pelo PO com o PM.
 | 7 | M07 — Cidade mais bonita | #19 | Concluída (PR #20) |
 | 8 | M08 — OVNIs novos: os 11 sem listra | #21 | Concluída (PR #22) |
 | 9 | M09 — OVNIs de 1 listra (6) | #23 | Concluída (PR #26) |
-| 10 | M10 — OVNIs de 3 listras (6) | #27 | Em revisão |
-| 11 | M11 — OVNIs de 5 listras (3) | a criar | Planejada |
+| 10 | M10 — OVNIs de 3 listras (6) | #27 | Concluída (PR #28) |
+| 11 | M11 — OVNIs de 5 listras (3) | #29 | Em revisão |
 
 ## Defeitos abertos
 | Defeito | Issue | Status |
 |---|---|---|
-| Câmera presa depois da primeira explosão | #25 | Aberto |
+| Câmera presa depois da primeira explosão | #25 | Provável alarme falso (ver M11); falta o PO confirmar |
 
 ## Decisões abertas
 Nenhuma no momento.

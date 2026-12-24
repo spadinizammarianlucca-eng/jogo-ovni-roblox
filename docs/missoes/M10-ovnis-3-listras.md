@@ -3,7 +3,7 @@
 - **Issue:** #27
 - **Branch:** `m10-ovnis-3-listras`
 - **PR:** #28
-- **Status:** Em revisão — aguarda o PO jogar e aprovar
+- **Status:** Concluída — PR #28 aprovado pelo PO e juntado em 2026-12-24
 
 ## Resultado
 - 6 OVNIs novos: Centurião, Polvo, Trovão, Escorpião, Fortaleza e Colosso. Desenho e nomes nossos, com rosto de robô e três listras acesas no capacete, inspirados no estilo escolhido pelo PO.

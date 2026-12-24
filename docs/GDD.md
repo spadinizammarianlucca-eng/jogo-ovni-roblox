@@ -44,8 +44,12 @@ O jogador é um **OVNI** que invade uma cidade. Voa sobre ruas e prédios, ataca
 | Escorpião | 70 | 185 | 42 | Laser (450) | 7 s |
 | Fortaleza | 55 | 220 | 40 | Bomba, raio 60 | 10 s |
 | Colosso | 55 | 230 | 45 | Laser (500) | 9 s |
+| **5 listras** | | | | | |
+| General | 75 | 200 | 46 | Invisível por 8 s | 12 s |
+| Titã | 65 | 240 | 50 | Laser (600) | 9 s |
+| Nave-Mãe | 50 | 280 | 46 | Bomba, raio 70 | 11 s |
 
-Os números ficam em `src/shared/Config/Classes.luau`. Os sem listra (M08) e os de 1 listra (M09) estão aprovados; os de 3 listras são da M10 e aguardam a aprovação do PO. As listras acesas no capacete mostram o grupo. Faltam os de 5 listras.
+Os números ficam em `src/shared/Config/Classes.luau`. Os sem listra (M08), de 1 listra (M09) e de 3 listras (M10) estão aprovados; os de 5 listras são da M11 e aguardam a aprovação do PO. As listras acesas no capacete mostram o grupo. Com eles, os 26 planejados estão feitos.
 
 - **Modelos:** feitos no Blender pelos programas da pasta `arte/`, com rosto de robô e nomes nossos. Cada um tem três malhas (Escuro, Metal e Luz) enviadas à conta do PO no Roblox; os números delas ficam em `arte/malhas.json`. Se um modelo não carregar, aparece um disco simples.
 - **Caixa de colisão:** igual para todos, 11 × 4 × 11 studs. As pontas dos modelos maiores passam dela.

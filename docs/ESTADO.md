@@ -1,15 +1,25 @@
 # Estado do projeto
 
 ## Agora
-- **Missão atual:** M10 — OVNIs de 3 listras (#27)
-- **Branch:** `m10-ovnis-3-listras`
-- **Situação:** 6 OVNIs de 3 listras no jogo e testados no Studio; aguarda o PO jogar e aprovar
-- **Próxima missão:** M11 — OVNIs de 5 listras (3). Antes, sugerido: câmera presa (#25)
+- **Missão atual:** M11 — OVNIs de 5 listras (#29)
+- **Branch:** `m11-ovnis-5-listras`
+- **Situação:** 3 OVNIs de 5 listras no jogo e testados no Studio (26 no total); aguarda o PO jogar e aprovar
+- **Próxima missão:** a definir com o PO. Sugerido: atualizar o jogo publicado, que ainda é o da M06
 - **Bloqueios:** nenhum
-- **Decisões pendentes:** aprovação da M10 e do PR #13
+- **Decisões pendentes:** aprovação da M11 e do PR #13; fechar ou não a #25
 
 ## Checkpoints
 <!-- Mais recente no topo. Formato: data — missão — o que mudou — testado/não testado — próximo passo -->
+
+### 2026-12-24 — M11
+- 3 OVNIs de 5 listras feitos no Blender. Os 26 planejados estão prontos.
+- Tela de escolha: modelos altos agora cabem inteiros na janelinha.
+- Câmera presa (#25): não se repetiu em 3 partidas novas; a causa provável é a ferramenta de teste, não o jogo.
+- **Testado / não testado:** ver docs/missoes/M11-ovnis-5-listras.md.
+- **Próximo passo:** PO jogar e dizer se aprova.
+
+### 2026-12-24 — M10 concluída
+- PR #28 aprovado pelo PO e juntado na `main`; issue #27 fechada.
 
 ### 2026-12-24 — M10
 - 6 OVNIs de 3 listras feitos no Blender, num grupo próprio da tela de escolha. São os mais fortes até agora.
