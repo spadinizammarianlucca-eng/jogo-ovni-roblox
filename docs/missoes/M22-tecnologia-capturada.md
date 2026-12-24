@@ -2,8 +2,8 @@
 
 - **Issue:** #52
 - **Branch:** `m22-tecnologia-capturada`
-- **PR:** aberto (`Closes #52`)
-- **Status:** Esperando a aprovação do PO
+- **PR:** #53
+- **Status:** Concluída (aprovada pelo PO em 2026-12-24)
 
 ## Resultado
 - Invasores derrubados soltam pedaços; as naves da União da Terra pegam voando até eles.
@@ -29,4 +29,4 @@ No Roblox Studio (Windows), pelo Claude via MCP, com Play e 1 jogador controlado
 - Celular, controle e jogo publicado.
 
 ## Pendências
-- PO jogar e aprovar os números. A Terra venceu as três rodadas de teste: se parecer fácil demais, diminuir o ganho por nível.
+- Os números foram aprovados. A Terra venceu as três rodadas de teste: se parecer fácil demais, diminuir o ganho por nível.

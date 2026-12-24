@@ -88,7 +88,8 @@ function Pedacos.iniciar(cidade: Instance)
 	soCidade.FilterDescendantsInstances = { cidade }
 
 	Combate.aoCair(function(nave)
-		if not nave.equipe.capturaPedacos then
+		-- As navezinhas do cargueiro são pequenas demais para soltar pedaços (M23).
+		if not nave.equipe.capturaPedacos and not nave.forca then
 			soltar(nave, soCidade)
 		end
 	end)

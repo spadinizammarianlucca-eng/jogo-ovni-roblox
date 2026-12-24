@@ -102,6 +102,21 @@ rodada:GetAttributeChangedSignal("Tecnologia"):Connect(function()
 	end
 end)
 
+-- O cargueiro dos invasores (M23): o texto para eles e o texto para a Terra.
+local AVISOS_CARGUEIRO: { [string]: { string } } = {
+	Chegando = { "Reforço! O cargueiro veio ajudar!", "Perigo! Um cargueiro gigante está chegando!" },
+	Portoes = { "Os portões abriram: lá vem o enxame!", "Os portões abriram: derrube as navezinhas!" },
+	Partindo = { "O cargueiro vai embora", "O cargueiro vai embora" },
+}
+rodada:GetAttributeChangedSignal("CargueiroFase"):Connect(function()
+	local textos = AVISOS_CARGUEIRO[rodada:GetAttribute("CargueiroFase") :: string]
+	local equipe = jogador.Team and Regras.porId(Equipes, jogador.Team:GetAttribute("Id"))
+	if textos and equipe then
+		local invasor = equipe.atacaCidade
+		avisar(textos[if invasor then 1 else 2], if invasor then VERDE else VERMELHO)
+	end
+end)
+
 local ultimaVida = 0
 RunService.RenderStepped:Connect(function(dt)
 	local personagem = jogador.Character

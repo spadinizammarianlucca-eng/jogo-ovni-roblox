@@ -47,6 +47,8 @@ type Robo = {
 	poderEm: number,
 	lado: number,
 	altura: number,
+	-- Navezinha do cargueiro (M23): não conta no tamanho da equipe e não volta.
+	enxame: boolean,
 	-- Quando ela sai da tela, depois de explodir.
 	someEm: number?,
 }
@@ -88,23 +90,32 @@ local function vaiParaCidade(equipe: any): boolean
 	return equipe.atacaCidade and naCidade * 2 <= total
 end
 
-local function criar(equipe: any)
-	criados += 1
-	local classe = sortearClasse(equipe)
+local function montar(equipe: any, classe: any, lugar: CFrame, enxame: any?)
 	local personagem = molde:Clone()
 	personagem.Name = classe.nome
 	Modelo.vestir(personagem, classe)
 	local raiz = personagem:FindFirstChild("HumanoidRootPart") :: BasePart
 	raiz.CollisionGroup = GRUPO
 	raiz:SetAttribute("Classe", classe.id)
+	if enxame then
+		raiz:SetAttribute("Forca", enxame.forca)
+		personagem:ScaleTo(enxame.escala)
+		-- São muitas: sem sombra, pesam menos.
+		for _, parte in personagem:GetChildren() do
+			if parte:IsA("BasePart") then
+				parte.CastShadow = false
+			end
+		end
+		local flutuar = raiz:FindFirstChild("Flutuar") :: VectorForce
+		flutuar.Force = Vector3.new(0, raiz:GetMass() * workspace.Gravity, 0)
+	end
 	local humanoide = personagem:FindFirstChildOfClass("Humanoid") :: Humanoid
-	Vida.preparar(personagem, humanoide, Tecnologia.vidaMax(classe), 1, true)
-
-	local pontos = pontosDe[equipe.id]
-	local ponto = pontos[criados % #pontos + 1]
-		+ Vector3.new(sorte:NextNumber(-45, 45), sorte:NextNumber(-10, 10), sorte:NextNumber(-45, 45))
-	personagem:PivotTo(CFrame.lookAt(ponto, Vector3.new(0, ponto.Y, 0)))
+	Vida.preparar(personagem, humanoide, if enxame then enxame.vida else Tecnologia.vidaMax(classe), 1, not enxame)
+	personagem:PivotTo(lugar)
 	personagem.Parent = Naves.pasta
+	if enxame then
+		raiz.AssemblyLinearVelocity = Vector3.yAxis * enxame.subida
+	end
 	local agora = time()
 	table.insert(robos, {
 		personagem = personagem,
@@ -115,11 +126,27 @@ local function criar(equipe: any)
 		voo = RegrasClasses.configDoVoo(ConfigVoo, classe),
 		prefereCidade = vaiParaCidade(equipe),
 		pensaEm = 0,
+		enxame = enxame ~= nil,
 		atiraEm = agora + sorte:NextNumber(1, 3),
-		poderEm = agora + sorte:NextNumber(0.5, 1.5) * classe.poder.recarga * CONFIG.recargaPoder,
+		poderEm = if enxame
+			then math.huge
+			else agora + sorte:NextNumber(0.5, 1.5) * classe.poder.recarga * CONFIG.recargaPoder,
 		lado = if sorte:NextNumber() < 0.5 then -1 else 1,
 		altura = sorte:NextNumber(0, 30),
 	})
+end
+
+local function criar(equipe: any)
+	criados += 1
+	local pontos = pontosDe[equipe.id]
+	local ponto = pontos[criados % #pontos + 1]
+		+ Vector3.new(sorte:NextNumber(-45, 45), sorte:NextNumber(-10, 10), sorte:NextNumber(-45, 45))
+	montar(equipe, sortearClasse(equipe), CFrame.lookAt(ponto, Vector3.new(0, ponto.Y, 0)))
+end
+
+-- Uma navezinha do cargueiro (M23). enxame: a parte "enxame" de Config/Cargueiro.
+function Robos.soltar(equipe: any, enxame: any, lugar: CFrame)
+	montar(equipe, RegrasClasses.porId(Classes, enxame.classe), lugar, enxame)
 end
 
 -- Deixa cada equipe do tamanho certo. Quando entra um jogador, sai uma nave do computador.
@@ -136,7 +163,9 @@ local function completar()
 		end
 	end
 	for _, robo in robos do
-		table.insert(dela[robo.equipe.id], robo)
+		if not robo.enxame then
+			table.insert(dela[robo.equipe.id], robo)
+		end
 	end
 	for n, equipe in Equipes do
 		local outra = Equipes[3 - n]

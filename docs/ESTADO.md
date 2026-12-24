@@ -1,15 +1,22 @@
 # Estado do projeto
 
 ## Agora
-- **Missão atual:** M22 — Tecnologia capturada (#52)
-- **Branch:** `m22-tecnologia-capturada`
+- **Missão atual:** M23 — O cargueiro dos invasores (#54)
+- **Branch:** `m23-cargueiro`
 - **Situação:** pronta e testada no Studio; PR aberto
-- **Próxima missão:** missões, compra e desbloqueio de naves
-- **Bloqueios:** aprovação do PO (PR da M22 e números da tecnologia)
+- **Próxima missão:** M24 — A batalha das naves-mãe
+- **Bloqueios:** aprovação do PO (PR da M23 e números do cargueiro)
 - **Decisões pendentes:** PR #13
 
 ## Checkpoints
 <!-- Mais recente no topo. Formato: data — missão — o que mudou — testado/não testado — próximo passo -->
+
+### 2026-12-24 — M23 pronta para aprovação
+- M22 aprovada e juntada (PR #53), com os números da tecnologia.
+- O PO pediu os eventos de virada: o cargueiro (M23) e as naves-mãe (M24) passam na frente das missões e da compra de naves.
+- Quando os invasores estão perdendo, um cargueiro gigante chega por warp, ataca com 3 lasers, solta 10 navezinhas e vai embora por warp.
+- **Testado / não testado:** ver docs/missoes/M23-cargueiro.md.
+- **Próximo passo:** PO jogar e aprovar o PR.
 
 ### 2026-12-24 — M22 pronta para aprovação
 - M21 aprovada e juntada (PR #51), com os números da batalha.

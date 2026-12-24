@@ -125,7 +125,8 @@ RunService.RenderStepped:Connect(function()
 		local raiz, humanoide = nave.raiz, nave.humanoide
 		-- Quando a nave explode, o servidor tira a classe dela.
 		local classe = Regras.porId(Classes, raiz:GetAttribute("Classe"))
-		if not classe then
+		-- As navezinhas do cargueiro (M23) são muitas e pequenas: ficam sem enfeite, para não pesar.
+		if not classe or raiz:GetAttribute("Forca") then
 			continue
 		end
 		vistas[raiz] = true

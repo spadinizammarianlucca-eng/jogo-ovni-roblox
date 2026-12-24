@@ -2,12 +2,14 @@
 -- Relógio da rodada (M04, M21): começa, termina, diz quem venceu, mostra o placar e recomeça.
 -- O cliente lê os atributos de ReplicatedStorage.Rodada para desenhar a tela:
 --   Fase, TerminaEm, Nivel, Pontos<id da equipe>, Pedacos, Tecnologia e Vencedor (id da equipe; vazio = empate).
+--   Os do cargueiro estão explicados em Batalha/Cargueiro.
 
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local RunService = game:GetService("RunService")
 
 local Alvos = require(script.Parent.Alvos)
+local Cargueiro = require(script.Parent.Parent.Batalha.Cargueiro)
 local Combate = require(script.Parent.Parent.Batalha.Combate)
 local ConfigBatalha = require(ReplicatedStorage.Shared.Config.Batalha)
 local ConfigInvasao = require(ReplicatedStorage.Shared.Config.Invasao)
@@ -51,6 +53,7 @@ function Rodada.iniciar(cidade: Instance, renascerTodos: () -> ())
 	Combate.iniciar(estado)
 	Tecnologia.iniciar(estado)
 	Pedacos.iniciar(cidade)
+	Cargueiro.iniciar(cidade, estado)
 	estado.Parent = ReplicatedStorage
 	Torres.iniciar(cidade, estado)
 
@@ -75,12 +78,14 @@ function Rodada.iniciar(cidade: Instance, renascerTodos: () -> ())
 			Progresso.comecoDaRodada()
 			Torres.comecar(agora)
 			Robos.comecar()
+			Cargueiro.comecar(agora, fim)
 			if anterior == "Placar" then
 				-- Volta todo mundo para o céu: um prédio podia reaparecer em cima de um OVNI.
 				renascerTodos()
 			end
 		else
 			Torres.parar()
+			Cargueiro.parar()
 			Pedacos.limpar()
 		end
 		if nova == "Placar" then

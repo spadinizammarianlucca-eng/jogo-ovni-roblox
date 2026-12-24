@@ -31,9 +31,10 @@ Toda linha aqui tem (ou terá) uma issue. Prioridade definida pelo PO com o PM.
 | 19 | M19 — OVNIs com listras mais detalhados | #46 | Concluída (PR #47) |
 | 20 | M20 — Duas equipes | #48 | Concluída (PR #49) |
 | 21 | M21 — A batalha entre as equipes | #50 | Concluída (PR #51) |
-| 22 | M22 — Tecnologia capturada | #52 | Em andamento |
+| 22 | M22 — Tecnologia capturada | #52 | Concluída (PR #53) |
+| 23 | M23 — O cargueiro dos invasores | #54 | Em andamento |
 
-Depois da M22, na ordem combinada com o PO (a issue é criada quando a missão começar): missões, compra e desbloqueio de naves; outros cenários.
+Depois da M23, na ordem combinada com o PO (a issue é criada quando a missão começar): M24, a batalha das naves-mãe; missões, compra e desbloqueio de naves; outros cenários.
 
 ## Defeitos abertos
 | Defeito | Issue | Status |
@@ -44,6 +45,7 @@ Depois da M22, na ordem combinada com o PO (a issue é criada quando a missão c
 Nenhuma. A D-004 (#32) foi aprovada em 2026-12-24.
 
 ## Ideias (sem issue ainda)
+- **A batalha das naves-mãe (M24, pedido do PO, 2026-12-24):** quando a União da Terra está perdendo, chega a nave-mãe dela, que protege a cidade e ataca as navezinhas. Aí vem a nave-mãe dos invasores, e a da Terra liga um escudo. Os invasores evacuam a deles, que solta um laser enorme e destrói tudo; sobra o destroço da nave-mãe da Terra. Dependendo da situação, pode ser o contrário
 - **Desbloquear OVNIs (pedido do PO, 2026-12-24):** só o primeiro OVNI sem listra começa liberado; os outros exigem cumprir missões e desafios e depois comprar. Os 26 OVNIs atuais são comprados com pontos ganhos jogando (decisão do PO)
 - **Como conseguir um OVNI exclusivo:** falta o PO decidir (Robux ou outro jeito). Na M17 eles estão liberados para todos
 - Janelas e colunas dos prédios em imagem, para o jogo ficar mais leve (ver M16)
