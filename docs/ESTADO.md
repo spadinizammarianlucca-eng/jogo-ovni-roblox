@@ -1,15 +1,20 @@
 # Estado do projeto
 
 ## Agora
-- **Missão atual:** nenhuma em andamento; M16 concluída
-- **Branch:** `m17-duas-equipes` (só com este registro)
-- **Situação:** M16 juntada na `main`; aguardando o PO dizer se a M17 começa
-- **Próxima missão:** M17 — duas equipes (D-004; a issue é criada ao começar)
-- **Bloqueios:** nenhum
+- **Missão atual:** M17 — OVNIs exclusivos (issue #42)
+- **Branch:** `m17-ovnis-exclusivos`
+- **Situação:** quatro OVNIs desenhados; aguardando o PO ver as imagens e autorizar o envio ao Roblox
+- **Próxima missão:** duas equipes (D-004)
+- **Bloqueios:** autorização do PO para enviar as malhas
 - **Decisões pendentes:** PR #13
 
 ## Checkpoints
 <!-- Mais recente no topo. Formato: data — missão — o que mudou — testado/não testado — próximo passo -->
+
+### 2026-12-24 — M17 (parcial)
+- O PO escolheu fazer os OVNIs exclusivos antes das duas equipes. Desenhados Eclipse, Dragão, Samurai e Fantasma (`arte/exclusivos.py`).
+- **Testado / não testado:** ver docs/missoes/M17-ovnis-exclusivos.md.
+- **Próximo passo:** com a permissão do PO, enviar as malhas e colocar no jogo.
 
 ### 2026-12-24 — M16 concluída
 - PR #41 aprovado pelo PO e juntado na `main`; issue #40 fechada.
