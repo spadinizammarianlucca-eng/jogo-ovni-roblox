@@ -10,8 +10,8 @@ local Modelos = require(ReplicatedStorage.Shared.Config.Modelos)
 -- "gasto" é o nome da textura de metal gasto, que fica no default.project.json (M13).
 -- A textura escurece a cor e o céu a deixa azulada; por isso aqui elas são claras e quentes.
 local MATERIAIS: { [string]: { cor: Color3, material: Enum.Material, gasto: string? } } = {
-	Escuro = { cor = Color3.fromRGB(204, 192, 178), material = Enum.Material.Metal, gasto = "Casco" },
-	Metal = { cor = Color3.fromRGB(228, 216, 202), material = Enum.Material.Metal, gasto = "Aco" },
+	Escuro = { cor = Color3.fromRGB(160, 168, 180), material = Enum.Material.Metal, gasto = "Casco" },
+	Metal = { cor = Color3.fromRGB(176, 184, 196), material = Enum.Material.Metal, gasto = "Aco" },
 	Luz = { cor = Color3.new(1, 1, 1), material = Enum.Material.Neon }, -- a cor vem da classe
 }
 
