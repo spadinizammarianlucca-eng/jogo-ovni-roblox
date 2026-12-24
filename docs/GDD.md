@@ -59,7 +59,7 @@ Os números ficam em `src/shared/Config/Classes.luau`. Os sem listra (M08), de 1
 - **Bomba:** cai com o embalo do OVNI e explode num raio de 35 a 50 studs, conforme o OVNI.
 - A recarga continua valendo depois de reiniciar ou trocar de OVNI.
 
-## Cidade (M01)
+## Cidade: Nova York (M01, M12)
 Gerada por código (D-002, aprovada) a partir de `src/shared/Config/Cidade.luau`. Valores atuais:
 
 | Item | Valor |
@@ -69,28 +69,30 @@ Gerada por código (D-002, aprovada) a partir de `src/shared/Config/Cidade.luau`
 | Rua | 24 studs |
 | Tamanho total | 648 × 648 studs |
 | Prédios | 4 por quarteirão (144 no total), base 32 × 32 studs |
-| Altura | 16 a 120 studs; mais altos perto do centro (`pesoCentro = 0.6`) |
+| Altura | 20 a 170 studs; mais altos perto do centro (`pesoCentro = 0.6`) |
 | Semente | 2026 (mesma semente = mesma cidade) |
-| Spawns do OVNI | 4, em círculo, a 180 studs de altura |
-| Teto do voo | 300 studs |
+| Spawns do OVNI | 4, em círculo, a 230 studs de altura |
+| Teto do voo | 350 studs |
 | Partes | 185 |
 
 Tipos de alvo por altura (vida e pontos aprovados pelo PO na M04):
 
 | Tipo | Altura até | Vida | Pontos | Quantos na semente 2026 |
 |---|---|---|---|---|
-| Pequeno | 40 | 100 | 10 | 8 |
-| Medio | 80 | 250 | 25 | 105 |
+| Pequeno | 55 | 100 | 10 | 8 |
+| Medio | 112 | 250 | 25 | 105 |
 | Grande | — | 500 | 50 | 31 |
 
 Cada prédio tem a tag `AlvoCidade` e os atributos `Tipo`, `Vida`, `VidaMax` e `Pontos`. Os spawns têm a tag `SpawnOVNI`. A pasta `Workspace.Cidade` tem os atributos `LimiteMin` e `LimiteMax` (área do mapa, para a M02).
 
-### Visual (M07)
-- **Horário:** começo da noite, escolhido pelo PO. Céu roxo e laranja com um pouco de neblina.
-- **Prédios:** tijolo, concreto ou vidro, com janelas acesas e apagadas, caixas d'água e antenas com luz vermelha.
-- **Ruas:** faixas, árvores, postes e carros parados.
-- **Só enfeite:** não param tiros nem o OVNI. Quando um prédio cai, os enfeites dele somem; voltam na rodada seguinte.
-- São cerca de 6.700 peças simples, calculadas por `src/shared/Cidade/Decoracao.luau` e desenhadas no computador de cada jogador. Cores e quantidades em `src/shared/Config/Visual.luau`; luz e céu em `default.project.json`.
+### Visual (M12)
+- **Clima:** fim de tarde nublado, com fumaça e luz avermelhada de guerra.
+- **Prédios:** tijolo, pedra ou vidro, com escadas de incêndio, caixas d'água, topos em degraus e poucas janelas acesas. Parte deles está quebrada ou pegando fogo.
+- **Ruas:** faixas, táxis, carros destruídos, crateras, entulho e painéis com marcas inventadas.
+- **Em volta:** rio, píeres, ponte quebrada, prédios na outra margem e quatro naves invasoras paradas no céu.
+- **Quando um prédio cai**, os enfeites afundam junto e ficam escombros até a rodada seguinte.
+- **Só enfeite:** não param tiros nem o OVNI.
+- São cerca de 11.200 peças simples, calculadas por `src/shared/Cidade/Decoracao.luau` e desenhadas no computador de cada jogador. Cores e quantidades em `src/shared/Config/Visual.luau`; luz e céu em `default.project.json`.
 
 ## Voo (M02)
 O jogador nasce como OVNI num dos 4 pontos do céu. O voo tem **embalo** (escolha do PO): ao soltar as teclas, ele desliza um pouco antes de parar.
@@ -111,7 +113,7 @@ O jogador nasce como OVNI num dos 4 pontos do céu. O voo tem **embalo** (escolh
 | Velocidade máxima | 80 studs/s (subir e descer: 45); muda com a classe |
 | Aceleração | 90 studs/s² |
 | Freio (embalo) | 1,4; menor = desliza mais longe |
-| Altura do centro do OVNI | 5 a 292 studs |
+| Altura do centro do OVNI | 5 a 342 studs |
 | Distância até a borda do mapa | 8 studs |
 
 Celular: planejado (botões na tela para voar, subir e descer), ainda não feito.

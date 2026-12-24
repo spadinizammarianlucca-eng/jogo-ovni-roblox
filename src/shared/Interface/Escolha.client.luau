@@ -377,7 +377,7 @@ if not jogador.Character then
 		while not jogador.Character do
 			local atual = camera(Enum.CameraType.Scriptable)
 			if atual then
-				atual.CFrame = CFrame.lookAt(Vector3.new(330, 260, 330), Vector3.new(0, 20, 0))
+				atual.CFrame = CFrame.lookAt(Vector3.new(350, 210, 350), Vector3.new(0, 60, 0))
 			end
 			task.wait(0.2)
 		end

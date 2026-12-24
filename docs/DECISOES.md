@@ -35,3 +35,14 @@ Só o PO muda uma decisão para Aprovada/Rejeitada.
 - **Proposta:** usar o modo Server Authority do Roblox (`Workspace.AuthorityMode = Server`, no `default.project.json`). O jogador só manda quais teclas apertou; servidor e cliente rodam a mesma simulação (`src/shared/Simulacao`), e o cliente prevê o resultado para responder na hora.
 - **Consequências:** o modo liga outras configurações (StreamingEnabled, sinais adiados, Input Action System). Todo código de jogo que mexe no OVNI tem que ficar em `src/shared/Simulacao` e seguir as regras do topo do arquivo. O modo é novo no Roblox e pode mudar.
 - **Alternativas:** o cliente move o OVNI e o servidor só confere (mais simples, mais fácil de trapacear).
+
+---
+
+## D-004 — Guerra entre equipes em cenários reais
+- **Status:** Proposta (aguarda o PO)
+- **Data:** 2026-12-24
+- **Issue:** #32
+- **Contexto:** o PO pediu cenários reais, visual realista e uma luta entre equipes adversárias, perto da série que inspira o jogo. A licença da série está sendo tratada pelo PO em paralelo.
+- **Proposta:** duas equipes (os invasores, com os nossos 26 OVNIs, contra a defesa da Terra), com o computador completando os times. Um cenário real por missão, começando por Nova York. Enquanto não houver licença, nomes, personagens, naves e músicas são criações nossas ou de uso permitido, guardados separados do código para poderem ser trocados depois.
+- **Consequências:** o objetivo do jogo passa de "destruir a cidade" para "vencer a outra equipe"; o GDD muda quando as equipes chegarem. Com a licença em mãos, a troca segue o que ela permitir.
+- **Alternativas:** copiar a série desde já (risco de o Roblox tirar o jogo do ar); manter só o jogador contra a cidade.
