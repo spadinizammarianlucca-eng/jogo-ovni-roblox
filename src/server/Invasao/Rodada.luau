@@ -1,7 +1,7 @@
 --!strict
 -- Relógio da rodada (M04, M21): começa, termina, diz quem venceu, mostra o placar e recomeça.
 -- O cliente lê os atributos de ReplicatedStorage.Rodada para desenhar a tela:
---   Fase, TerminaEm, Nivel, Pontos<id da equipe> e Vencedor (id da equipe; vazio = empate).
+--   Fase, TerminaEm, Nivel, Pontos<id da equipe>, Pedacos, Tecnologia e Vencedor (id da equipe; vazio = empate).
 
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
@@ -12,10 +12,12 @@ local Combate = require(script.Parent.Parent.Batalha.Combate)
 local ConfigBatalha = require(ReplicatedStorage.Shared.Config.Batalha)
 local ConfigInvasao = require(ReplicatedStorage.Shared.Config.Invasao)
 local Equipes = require(ReplicatedStorage.Shared.Config.Equipes)
+local Pedacos = require(script.Parent.Parent.Batalha.Pedacos)
 local Progresso = require(script.Parent.Parent.Progresso)
 local Regras = require(ReplicatedStorage.Shared.Invasao.Regras)
 local RegrasBatalha = require(ReplicatedStorage.Shared.Batalha.Regras)
 local Robos = require(script.Parent.Parent.Batalha.Robos)
+local Tecnologia = require(script.Parent.Parent.Batalha.Tecnologia)
 local Torres = require(script.Parent.Parent.Defesa.Torres)
 
 local Rodada = {}
@@ -47,6 +49,8 @@ function Rodada.iniciar(cidade: Instance, renascerTodos: () -> ())
 	estado:SetAttribute("Nivel", 1)
 	estado:SetAttribute("Vencedor", "")
 	Combate.iniciar(estado)
+	Tecnologia.iniciar(estado)
+	Pedacos.iniciar(cidade)
 	estado.Parent = ReplicatedStorage
 	Torres.iniciar(cidade, estado)
 
@@ -67,6 +71,7 @@ function Rodada.iniciar(cidade: Instance, renascerTodos: () -> ())
 			premiaEm = agora + ConfigBatalha.segundosProtecao
 			Alvos.recomecar()
 			Combate.recomecar()
+			Tecnologia.recomecar()
 			Progresso.comecoDaRodada()
 			Torres.comecar(agora)
 			Robos.comecar()
@@ -76,6 +81,7 @@ function Rodada.iniciar(cidade: Instance, renascerTodos: () -> ())
 			end
 		else
 			Torres.parar()
+			Pedacos.limpar()
 		end
 		if nova == "Placar" then
 			local vencedor = RegrasBatalha.vencedor(Equipes, Combate.pontos(), Alvos.restantes())

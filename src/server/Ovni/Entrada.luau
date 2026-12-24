@@ -14,6 +14,7 @@ local Equipes = require(script.Parent.Equipes)
 local Modelo = require(script.Parent.Modelo)
 local Progresso = require(script.Parent.Parent.Progresso)
 local Regras = require(ReplicatedStorage.Shared.Classes.Regras)
+local Tecnologia = require(script.Parent.Parent.Batalha.Tecnologia)
 local Vida = require(script.Parent.Vida)
 
 -- Espera mínima entre dois pedidos (reiniciar ou trocar de OVNI) do mesmo jogador, em segundos.
@@ -60,7 +61,7 @@ function Entrada.iniciar(pontos: { [string]: { Vector3 } }): () -> ()
 
 		Equipes.entrar(jogador, classe)
 		Modelo.vestir(personagem, classe)
-		Vida.aoNascer(jogador, personagem, humanoide, classe.vida)
+		Vida.aoNascer(jogador, personagem, humanoide, Tecnologia.vidaMax(classe))
 		raiz:SetAttribute("PoderProntoEm", prontoEm[jogador] or 0)
 		raiz:SetAttribute("Classe", classe.id)
 

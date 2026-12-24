@@ -45,7 +45,7 @@ rotulo.Parent = caixa
 
 local aviso = Estilo.texto("Aviso", "", 28)
 aviso.AnchorPoint = Vector2.new(0.5, 0)
-aviso.Position = UDim2.new(0.5, 0, 0, 84)
+aviso.Position = UDim2.new(0.5, 0, 0, 112)
 aviso.Size = UDim2.new(1, -20, 0, 40)
 aviso.TextColor3 = VERMELHO
 aviso.TextStrokeTransparency = 0.3
@@ -77,11 +77,28 @@ task.spawn(function()
 end)
 
 local avisoAte = 0
+local textoAviso = ""
+local corAviso = VERMELHO
+local function avisar(texto: string, cor: Color3)
+	textoAviso, corAviso, avisoAte = texto, cor, os.clock() + SEGUNDOS_DO_AVISO
+end
 rodada:GetAttributeChangedSignal("Nivel"):Connect(function()
 	-- Só interessa a quem as torres atacam (M20).
 	local equipe = jogador.Team and Regras.porId(Equipes, jogador.Team:GetAttribute("Id"))
 	if ((rodada:GetAttribute("Nivel") or 1) :: number) > 1 and equipe and equipe.atacaCidade then
-		avisoAte = os.clock() + SEGUNDOS_DO_AVISO
+		avisar("Cuidado: mais torres!", VERMELHO)
+	end
+end)
+rodada:GetAttributeChangedSignal("Tecnologia"):Connect(function()
+	local nivel = (rodada:GetAttribute("Tecnologia") or 0) :: number
+	local equipe = jogador.Team and Regras.porId(Equipes, jogador.Team:GetAttribute("Id"))
+	if nivel <= 0 or not equipe then
+		return
+	end
+	if equipe.capturaPedacos then
+		avisar(`Tecnologia nível {nivel}! Tiros e vida mais fortes`, VERDE)
+	else
+		avisar(`Cuidado: a Terra chegou à tecnologia nível {nivel}!`, VERMELHO)
 	end
 end)
 
@@ -111,7 +128,8 @@ RunService.RenderStepped:Connect(function(dt)
 		local falta = ((jogador:GetAttribute("VoltaEm") or 0) :: number) - workspace:GetServerTimeNow()
 		aviso.Text = `Sua nave explodiu! Voltando em {math.max(0, math.ceil(falta))}s`
 	elseif os.clock() < avisoAte then
-		aviso.Text = "Cuidado: mais torres!"
+		aviso.Text = textoAviso
+		aviso.TextColor3 = corAviso
 	elseif (personagem :: Model):FindFirstChildOfClass("ForceField") then
 		aviso.Text = "Protegido"
 		aviso.TextColor3 = VERDE

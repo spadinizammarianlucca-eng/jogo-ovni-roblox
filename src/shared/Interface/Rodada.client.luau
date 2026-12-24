@@ -1,14 +1,16 @@
 --!strict
--- Relógio, pontos das equipes e do jogador, mira e placar da rodada (M04, M21). Só lê o que o servidor manda.
+-- Relógio, pontos das equipes e do jogador, mira e placar da rodada (M04, M21, M22). Só lê o que o servidor manda.
 
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local RunService = game:GetService("RunService")
 
+local ConfigTecnologia = require(script.Parent.Parent.Config.Tecnologia)
 local Equipes = require(script.Parent.Parent.Config.Equipes)
 local Estilo = require(script.Parent.Estilo)
 local Regras = require(script.Parent.Parent.Invasao.Regras)
 local RegrasClasses = require(script.Parent.Parent.Classes.Regras)
+local RegrasTecnologia = require(script.Parent.Parent.Batalha.Tecnologia)
 
 local MAX_LINHAS = 8
 
@@ -24,7 +26,7 @@ local caixa = Instance.new("Frame")
 caixa.Name = "Caixa"
 caixa.AnchorPoint = Vector2.new(0.5, 0)
 caixa.Position = UDim2.new(0.5, 0, 0, 8)
-caixa.Size = UDim2.fromOffset(420, 66)
+caixa.Size = UDim2.fromOffset(420, 94)
 caixa.BackgroundColor3 = Estilo.FUNDO
 caixa.BackgroundTransparency = 0.25
 Estilo.arredondar(caixa, 10)
@@ -70,6 +72,35 @@ pontos.Position = UDim2.new(0.5, -70, 0, 38)
 pontos.Size = UDim2.fromOffset(140, 20)
 pontos.TextColor3 = Estilo.DESTAQUE
 pontos.Parent = caixa
+
+-- Barra da tecnologia que a União da Terra capturou (M22). As duas equipes veem.
+local barra = Instance.new("Frame")
+barra.Name = "Tecnologia"
+barra.Position = UDim2.fromOffset(12, 68)
+barra.Size = UDim2.new(1, -24, 0, 18)
+barra.BackgroundColor3 = Color3.fromRGB(15, 18, 25)
+barra.BorderSizePixel = 0
+Estilo.arredondar(barra, 6)
+barra.Parent = caixa
+local cheia = Instance.new("Frame")
+cheia.Name = "Cheia"
+cheia.BackgroundColor3 = Color3.fromRGB(35, 125, 165)
+cheia.BorderSizePixel = 0
+Estilo.arredondar(cheia, 6)
+cheia.Parent = barra
+local textoBarra = Estilo.texto("Texto", "", 13)
+textoBarra.Size = UDim2.fromScale(1, 1)
+textoBarra.Parent = barra
+
+local function atualizarTecnologia()
+	local pedacos = (rodada:GetAttribute("Pedacos") or 0) :: number
+	local nivel = RegrasTecnologia.nivel(ConfigTecnologia, pedacos)
+	local proximo = ConfigTecnologia.niveis[nivel + 1]
+	cheia.Size = UDim2.fromScale(RegrasTecnologia.progresso(ConfigTecnologia, pedacos), 1)
+	textoBarra.Text = if proximo
+		then `Tecnologia da Terra: nível {nivel} (pedaços: {pedacos} de {proximo})`
+		else `Tecnologia da Terra: nível {nivel}, o máximo!`
+end
 
 tela.Parent = interface
 
@@ -172,6 +203,7 @@ RunService.RenderStepped:Connect(function()
 		relogio.TextColor3 = if falta <= 10 then Color3.fromRGB(255, 80, 70) else Estilo.TEXTO
 		pontos.Text = `Você: {jogador:GetAttribute("Pontos") or 0}`
 		atualizarTopo()
+		atualizarTecnologia()
 	elseif telaPlacar.Enabled then
 		preencherPlacar()
 		atualizarPlacar()

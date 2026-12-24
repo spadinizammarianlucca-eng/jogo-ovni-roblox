@@ -19,8 +19,10 @@ local Fisica = require(ReplicatedStorage.Shared.Voo.Fisica)
 local Mira = require(script.Parent.Parent.Ovni.Mira)
 local Modelo = require(script.Parent.Parent.Ovni.Modelo)
 local Naves = require(script.Parent.Naves)
+local Pedacos = require(script.Parent.Pedacos)
 local Regras = require(ReplicatedStorage.Shared.Batalha.Regras)
 local RegrasClasses = require(ReplicatedStorage.Shared.Classes.Regras)
+local Tecnologia = require(script.Parent.Tecnologia)
 local Vida = require(script.Parent.Parent.Ovni.Vida)
 
 local TAG_ALVO = "AlvoCidade"
@@ -38,6 +40,8 @@ type Robo = {
 	prefereCidade: boolean,
 	naveAlvo: Naves.Nave?,
 	predioAlvo: BasePart?,
+	-- Pedaço de invasor que ela foi buscar (M22).
+	pedaco: BasePart?,
 	pensaEm: number,
 	atiraEm: number,
 	poderEm: number,
@@ -93,7 +97,8 @@ local function criar(equipe: any)
 	local raiz = personagem:FindFirstChild("HumanoidRootPart") :: BasePart
 	raiz.CollisionGroup = GRUPO
 	raiz:SetAttribute("Classe", classe.id)
-	Vida.preparar(personagem, personagem:FindFirstChildOfClass("Humanoid") :: Humanoid, classe.vida, 1, true)
+	local humanoide = personagem:FindFirstChildOfClass("Humanoid") :: Humanoid
+	Vida.preparar(personagem, humanoide, Tecnologia.vidaMax(classe), 1, true)
 
 	local pontos = pontosDe[equipe.id]
 	local ponto = pontos[criados % #pontos + 1]
@@ -186,16 +191,28 @@ local function pensar(robo: Robo, inimigas: { Naves.Nave })
 	elseif not robo.predioAlvo or not CollectionService:HasTag(robo.predioAlvo, TAG_ALVO) then
 		robo.predioAlvo = escolherPredio(robo)
 	end
+	robo.pedaco = nil
+	if robo.equipe.capturaPedacos then
+		-- Só uma por vez, para sobrar pedaço para os jogadores.
+		local ocupado = false
+		for _, outro in robos do
+			ocupado = ocupado or (outro.pedaco ~= nil and outro.pedaco.Parent ~= nil and not outro.someEm)
+		end
+		robo.pedaco = if ocupado then nil else Pedacos.maisPerto(robo.raiz.Position, CONFIG.alturaMin - 5)
+	end
 	if sorte:NextNumber() < 0.3 then
 		robo.lado = -robo.lado
 	end
 end
 
-local function voar(robo: Robo, destino: Vector3, dt: number)
+-- atravessar: passa por cima do destino em vez de dar voltas em torno dele.
+local function voar(robo: Robo, destino: Vector3, atravessar: boolean, dt: number)
 	local raiz = robo.raiz
 	local pos, vel = raiz.Position, raiz.AssemblyLinearVelocity
-	local altura = math.clamp(destino.Y + robo.altura, CONFIG.alturaMin + robo.altura, CONFIG.alturaMax)
-	local direcao = Regras.pilotar(tabela(pos), tabela(destino), robo.lado, altura, CONFIG.distancia)
+	local acima = if atravessar then 0 else robo.altura
+	local altura = math.clamp(destino.Y + acima, CONFIG.alturaMin + acima, CONFIG.alturaMax)
+	local distancia = if atravessar then -40 else CONFIG.distancia
+	local direcao = Regras.pilotar(tabela(pos), tabela(destino), robo.lado, altura, distancia)
 	-- Um empurrão para longe das companheiras, para uma não ficar dentro da outra.
 	for _, outro in robos do
 		local ate = pos - outro.raiz.Position
@@ -326,7 +343,12 @@ function Robos.iniciar(cidade: Instance, pontos: { [string]: { Vector3 } }, area
 			elseif predio then
 				destino = predio.Position + Vector3.yAxis * (predio.Size.Y / 2 - 4)
 			end
-			voar(robo, destino, dt)
+			local pedaco = robo.pedaco
+			if pedaco and pedaco.Parent then
+				voar(robo, pedaco.Position, true, dt)
+			else
+				voar(robo, destino, false, dt)
+			end
 			if (alvo or predio) and Combate.aberto() then
 				lutar(robo, destino, soCidade)
 			end

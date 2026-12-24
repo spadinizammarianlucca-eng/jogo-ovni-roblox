@@ -13,6 +13,7 @@ local arquivos = {
 	"./Invasao.spec",
 	"./Defesa.spec",
 	"./Batalha.spec",
+	"./Tecnologia.spec",
 	"./Progresso.spec",
 }
 
