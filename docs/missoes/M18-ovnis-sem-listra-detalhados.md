@@ -3,7 +3,7 @@
 - **Issue:** #44
 - **Branch:** `m18-ovnis-mais-detalhados`
 - **PR:** #45
-- **Status:** Esperando o PO jogar e aprovar
+- **Status:** Concluída (aprovada pelo PO em 2026-12-24)
 
 ## Resultado
 O PO queria os OVNIs iguais às fotos da wiki. Sem a licença, vale a D-004: mesmo clima, com desenho e nome nossos. Em 2026-12-24 ele pediu "o mais parecido possível", sem ser igual.

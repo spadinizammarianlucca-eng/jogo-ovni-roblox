@@ -1,15 +1,20 @@
 # Estado do projeto
 
 ## Agora
-- **Missão atual:** M18 — OVNIs sem listra mais detalhados (#44)
-- **Branch:** `m18-ovnis-mais-detalhados`
-- **Situação:** os 11 modelos novos estão no jogo e foram testados no Studio; PR #45
-- **Próxima missão:** os 15 OVNIs com listras ou duas equipes (o PO escolhe)
-- **Bloqueios:** PO jogar e dizer se aprova
+- **Missão atual:** nenhuma em andamento; M18 concluída
+- **Branch:** `m19-ovnis-com-listras` (só com este registro)
+- **Situação:** M18 juntada na `main`; aguardando o PO escolher a próxima
+- **Próxima missão:** M19 — os 15 OVNIs com listras no mesmo nível, ou duas equipes (o PO escolhe)
+- **Bloqueios:** nenhum
 - **Decisões pendentes:** PR #13
 
 ## Checkpoints
 <!-- Mais recente no topo. Formato: data — missão — o que mudou — testado/não testado — próximo passo -->
+
+### 2026-12-24 — M18 concluída
+- PR #45 aprovado pelo PO e juntado na `main`; issue #44 fechada.
+- **Testado:** StyLua, Lune (129) e Rojo na `main` depois da junção.
+- **Próximo passo:** PO escolher entre os 15 OVNIs com listras e as duas equipes.
 
 ### 2026-12-24 — M18
 - As 33 malhas foram enviadas à conta do PO, com autorização dele, e os 11 OVNIs sem listra novos estão no jogo.
