@@ -2,7 +2,7 @@
 
 import math
 
-from pecas import Ovni
+from realista import Nave as Ovni
 
 LADOS = (-1, 1)
 
@@ -46,7 +46,7 @@ def centuriao():
     o.anel("Luz", 2.45, 0.13, (-5.45, 2.62, 0.1), (-0.25, 1, 0), lados=36, tubo=5)
     o.anel("Metal", 1.5, 0.13, (-5.45, 2.65, 0.1), (-0.25, 1, 0), lados=28, tubo=5)
     o.esfera("Metal", (0.7, 0.5, 0.7), (-5.45, 2.65, 0.1), lados=16)
-    o.cabeca((0, 0.2, 3.1), 1.15, "fenda", listras=3)
+    o.cabeca((0, 0.2, 3.1), 1.15, "fenda", listras=3, gola=False)
     # Crista do elmo, atrás das listras.
     for i in range(4):
         o.caixa("Metal", (0.9, 0.45, 0.9), (0, -1.75 - i * 0.12, 4.2 - i * 0.6), giro=(30 + i * 18, 0, 0), chanfro=0.1)
@@ -57,7 +57,7 @@ def polvo():
     o = Ovni("Polvo")
     o.esfera("Escuro", (2.8, 2.5, 1.9), (0, 0, 0), lados=26, aneis=14)
     o.anel("Metal", 2.75, 0.22, (0, 0, 0), lados=36, tubo=6)
-    o.farol((0, 2.2, -0.3), 1.1, fundo=0.9)
+    o.farol((0, 2.9, -0.3), 1.1, fundo=0.9)
     o.cilindro("Escuro", 1.6, 1.2, (0, 0, -1.8), r2=1.1, lados=24)
     o.farol((0, 0, -2.6), 0.9, (0, 0, -1), fundo=0.7)
     for l in LADOS:
@@ -81,7 +81,7 @@ def polvo():
 
 def trovao():
     o = Ovni("Trovao")
-    o.caixa("Escuro", (4.0, 4.0, 3.0), (0, -0.2, 0), chanfro=0.6, afinar=(0.8, 0.85))
+    o.fuselagem([(-4.6, 1.2, 1.0, 0.9, 0.8), (-2.4, 2.1, 1.5, 1.4, 0.65), (0.8, 2.1, 1.4, 1.6, 0.65), (1.9, 1.8, 1.1, 1.4, 0.75)])
     # Cinco luzes juntas no peito.
     o.farol((0, 1.9, 0.2), 1.0, fundo=1.0)
     for i in range(4):
@@ -89,9 +89,8 @@ def trovao():
         o.farol((math.cos(a) * 1.65, 1.75, 0.2 + math.sin(a) * 1.45), 0.52, fundo=0.8)
     for l in LADOS:
         # Asa grossa em dois degraus, com aletas em cima.
-        o.caixa("Escuro", (7.6, 2.6, 0.9), (l * 5.2, -0.6, 0.7), giro=(0, l * 3, l * -8), chanfro=0.25, afinar=(0.96, 0.7))
-        o.caixa("Metal", (6.8, 0.25, 0.3), (l * 5.3, 0.55, 0.85), giro=(0, l * 3, l * -8), chanfro=0.06)
-        o.haste("Metal", (l * 8.6, -1.0, 0.5), (l * 9.7, 0.6, 0.3), 0.36, 0.05, lados=8)
+        o.asa((l * 1.4, -0.2, 0.7), (l * 9.2, -2.6, 0.9), (4.8, 2.0), (1.1, 0.4), luz=True)
+        o.haste("Metal", (l * 9.1, -2.0, 0.9), (l * 9.7, 0.8, 0.8), 0.36, 0.05, lados=8)
         for i in range(3):
             lugar = (l * (3.0 + i * 1.7), -1.3, 1.8 - i * 0.12)
             o.caixa("Escuro", (0.35, 1.5, 1.7 - i * 0.3), lugar, giro=(28, l * 14, 0), chanfro=0.08, afinar=(1, 0.45))
@@ -106,7 +105,7 @@ def trovao():
             x, z = l * 5.2 + d * math.cos(a), -2.4 + d * math.sin(a)
             o.cilindro("Metal", 0.3, 0.7, (x, 2.2, z), (0, 1, 0), r2=0.06, lados=10)
             o.anel("Luz", 0.33, 0.05, (x, 2.03, z), (0, 1, 0), lados=12, tubo=4)
-        o.farol((l * 1.1, -2.6, 0.2), 0.85, (0, -1, 0), fundo=1.4)
+        o.motor((l * 0.95, -5.0, 0.1), 0.85, (0, -1, 0), petalas=14)
         o.haste("Metal", (l * 1.5, -1.6, 1.4), (l * 1.8, -2.0, 5.0), 0.13, 0.05, lados=6)
     for i in range(3):
         o.haste("Escuro", ((i - 1) * 0.9, 0.2, -1.4), ((i - 1) * 1.1, 0.4, -3.0 - (i == 1) * 0.8), 0.35, 0.05, lados=6)
@@ -133,8 +132,9 @@ def escorpiao():
             incl = math.degrees(math.atan2(b[0] - a[0], a[2] - b[2]))
             o.caixa("Escuro", (1.9 - i * 0.12, 2.1 - i * 0.12, 2.15), (l * meio[0], meio[1], meio[2]), giro=(0, l * -incl, 0), chanfro=0.3)
             o.caixa("Metal", (2.05 - i * 0.12, 0.5, 0.35), (l * a[0], a[1] + 0.85, a[2] - 0.15), giro=(0, l * -incl, 0), chanfro=0.08)
+            o.torno("Escuro", [(0.5, -1.05), (1.0, -1.0), (1.05, 0), (1.0, 1.0), (0.5, 1.05)], (l * a[0], a[1], a[2]), (0, 1, 0), 16)
             o.cilindro("Luz", 0.26, 0.2, (l * meio[0], meio[1] + 1.08 - i * 0.06, meio[2]), (0, 1, 0), lados=12, chanfro=0)
-        o.farol((l * 6.3, 0.9, 0.4), 0.75, fundo=0.9)
+        o.canhao((l * 6.9, 1.2, 0.6), 3.2, 0.22)
         o.haste("Escuro", (l * 4.6, -0.6, 5.0), (l * 3.2, 0.8, 6.3), 0.6, 0.4)
         o.haste("Metal", (l * 3.2, 0.8, 6.3), (l * 2.6, 3.4, 5.9), 0.4, 0.04)
         o.haste("Escuro", (l * 5.2, 1.5, -4.0), (l * 5.8, 2.8, -5.0), 0.6, 0.4)
@@ -149,7 +149,7 @@ def fortaleza():
     o = Ovni("Fortaleza")
     # Casco largo, em três andares.
     o.caixa("Escuro", (10.4, 6.6, 2.4), (0, -0.4, -0.8), chanfro=0.6, afinar=(0.88, 0.85))
-    o.caixa("Escuro", (7.4, 5.0, 1.6), (0, -0.8, 1.1), chanfro=0.45, afinar=(0.85, 0.85))
+    o.caixa("Escuro", (8.8, 5.0, 1.6), (0, -0.8, 1.1), chanfro=0.45, afinar=(0.85, 0.85))
     o.caixa("Escuro", (6.4, 4.6, 1.4), (0, -0.4, -2.6), chanfro=0.4)
     o.caixa("Metal", (9.2, 0.35, 0.4), (0, 2.75, -0.2), chanfro=0.08)
     for i in range(9):
@@ -164,9 +164,9 @@ def fortaleza():
         o.caixa("Metal", (3.4, 0.25, 0.25), (l * 6.8, 0.6, -0.15), giro=(0, l * 14, l * -14), chanfro=0.05)
         for i in range(3):
             alto = 3.4 - i * 0.7
-            o.caixa("Escuro", (0.8, 0.9, alto), (l * (2.6 + i * 1.0), -2.2, 1.6 + alto / 2), chanfro=0.15, afinar=(0.6, 0.6))
-            o.caixa("Luz", (0.3, 0.12, 0.16), (l * (2.6 + i * 1.0), -1.76, 1.9 + alto * 0.4), chanfro=0.02)
-        o.haste("Metal", (l * 2.6, -2.2, 4.8), (l * 2.7, -2.4, 7.2), 0.12, 0.04, lados=6)
+            o.caixa("Escuro", (0.8, 0.9, alto), (l * (1.9 + i * 0.95), -2.2, 1.6 + alto / 2), chanfro=0.15, afinar=(0.6, 0.6))
+            o.caixa("Luz", (0.3, 0.12, 0.16), (l * (1.9 + i * 0.95), -1.76, 1.9 + alto * 0.4), chanfro=0.02)
+        o.haste("Metal", (l * 1.9, -2.2, 4.8), (l * 2.0, -2.4, 7.2), 0.12, 0.04, lados=6)
         o.farol((l * 2.6, -3.7, -0.8), 1.1, (0, -1, 0), fundo=1.4)
     o.cabeca((0, 0.4, 3.6), 1.15, "mascara", listras=3)
     # Aro com raios atrás da cabeça.

@@ -2,7 +2,7 @@
 
 import math
 
-from pecas import Ovni
+from realista import Nave as Ovni
 
 LADOS = (-1, 1)
 
@@ -47,7 +47,7 @@ def general():
         o.farol((l * 3.0, -4.4, -0.9), 0.95, (0, -1, 0), fundo=1.5)
     # Peito e trono.
     o.caixa("Escuro", (4.2, 3.0, 2.0), (0, 0, 1.6), chanfro=0.45, afinar=(0.75, 0.8))
-    o.farol((0, 1.6, 1.4), 0.7, fundo=0.6)
+    o.farol((0, 2.0, 1.4), 0.7, fundo=0.6)
     o.cilindro("Escuro", 2.5, 0.5, (0, -1.9, 4.0), (0, 1, 0.12), lados=30, chanfro=0.15)
     o.anel("Metal", 2.45, 0.16, (0, -1.68, 4.0), (0, 1, 0.12), lados=34, tubo=5)
     o.anel("Luz", 2.05, 0.08, (0, -1.62, 4.0), (0, 1, 0.12), lados=34, tubo=5)
@@ -66,7 +66,7 @@ def general():
     o.farol((0, 4.6, -4.4), 1.05, fundo=0.9, garras=6)
     for l in LADOS:
         o.haste("Metal", (l * 0.9, 0.2, -4.8), (l * 1.8, -0.8, -6.4), 0.35, 0.05, lados=6)
-    o.cabeca((0, 0.4, 3.9), 1.25, "fenda", listras=5)
+    o.cabeca((0, 0.4, 3.9), 1.25, "fenda", listras=5, gola=False)
     coroa(o, (0, 0.2, 3.9), 1.25)
     return o
 
@@ -154,8 +154,8 @@ def nave_mae():
         for i in range(3):
             o.haste("Metal", (l * 5.8 + (i - 1) * 0.4, -0.8, 5.5), (l * 5.8 + (i - 1) * 0.5, -0.8, 6.9 - i * 0.4), 0.1, 0.03, lados=5)
         # Canhões na frente e motores atrás.
-        o.farol((l * 3.6, 5.6, 0.1), 1.05, (l * 0.25, 1, 0), fundo=2.0, garras=5)
-        o.farol((l * 6.4, 4.2, -0.1), 0.8, (l * 0.5, 1, 0), fundo=1.8)
+        o.farol((l * 3.6, 6.4, 0.1), 1.05, (l * 0.25, 1, 0), fundo=2.0, garras=5)
+        o.farol((l * 6.6, 5.0, -0.1), 0.8, (l * 0.5, 1, 0), fundo=1.8)
         o.farol((l * 3.4, -5.8, 0.1), 1.15, (0, -1, 0), fundo=1.8)
         # Blocos pendurados, como prédios de cabeça para baixo.
         for i in range(4):
@@ -163,7 +163,7 @@ def nave_mae():
             x, y = l * (4.4 + (i % 2) * 1.2), 1.4 - i * 1.0
             o.caixa("Escuro", (0.9, 0.9, fundo), (x, y, -1.4 - fundo / 2), giro=(180, 0, 0), chanfro=0.15, afinar=(0.5, 0.5))
             o.caixa("Luz", (0.26, 0.12, 0.16), (x, y + 0.44, -2.0), chanfro=0.02)
-    o.farol((0, 6.6, 0.0), 1.3, fundo=1.4, garras=8)
+    o.farol((0, 7.4, 0.0), 1.3, fundo=1.4, garras=8)
     # Coluna de baixo, com janelas e o raio da bomba.
     for i, (r, z) in enumerate(((3.2, -2.3), (2.7, -3.2), (2.2, -4.1))):
         o.cilindro("Escuro", r * 0.9, 1.0, (0, 0, z), r2=r, lados=32, chanfro=0.14)
