@@ -24,7 +24,7 @@ Toda linha aqui tem (ou terá) uma issue. Prioridade definida pelo PO com o PM.
 | 12 | M12 — Nova York em guerra | #31 | Concluída (PR #33) |
 | 13 | M13 — Naves mais realistas | #34 | Concluída (PR #35) |
 | 14 | M14 — Abertura de Nova York | #36 | Aguardando o PO (PR #38) |
-| 15 | M15 — OVNIs redesenhados | #37 | Em andamento (piloto aguarda o PO) |
+| 15 | M15 — OVNIs redesenhados | #37 | Aguardando o PO (PR #39) |
 
 Depois da M15, na ordem combinada com o PO (a issue é criada quando a missão começar): duas equipes; a batalha entre elas; outros cenários.
 

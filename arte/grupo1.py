@@ -2,31 +2,29 @@
 
 import math
 
-from pecas import Ovni
+from realista import Nave as Ovni
 
 LADOS = (-1, 1)
 
 
 def falcao():
     o = Ovni("Falcao")
-    o.caixa("Escuro", (2.8, 5.6, 2.0), (0, 0, 0), chanfro=0.5, afinar=(0.7, 0.85))
-    o.haste("Escuro", (0, 2.4, -0.1), (0, 6.6, -0.5), 1.0, 0.12, lados=12)
-    o.anel("Metal", 0.98, 0.12, (0, 2.9, -0.15), (0, 1, 0), lados=20, tubo=6)
-    o.cilindro("Luz", 0.4, 0.25, (0, 2.9, -1.0), (0, 1, -0.5), lados=14, chanfro=0)
-    o.caixa("Escuro", (0.35, 2.4, 3.4), (0, -2.6, 2.2), giro=(24, 0, 0), chanfro=0.1, afinar=(1, 0.4))
+    o.fuselagem([(-5.4, 1.1, 0.8, 0.7, 0.85), (-3.2, 1.8, 1.1, 1.0, 0.75), (0.6, 1.7, 1.1, 1.1, 0.75), (4.4, 0.9, 0.5, 0.7, 0.9), (8.4, 0.15, 0.1, 0.12, 1)])
+    o.asa((0, -3.6, 0.7), (0, -5.6, 4.0), (3.0, 1.2), (0.36, 0.12))
     for l in LADOS:
-        # Asa reta com turbina, e quatro asas finas em X.
-        o.caixa("Escuro", (6.0, 1.9, 0.5), (l * 4.2, -0.4, 0), giro=(0, 0, l * -10), chanfro=0.15, afinar=(0.95, 0.6))
-        o.caixa("Metal", (5.2, 0.22, 0.24), (l * 4.4, 0.45, 0.15), giro=(0, 0, l * -10), chanfro=0.05)
-        o.farol((l * 6.6, -0.5, -0.5), 0.75, fundo=1.6)
-        o.haste("Metal", (l * 7.2, -0.8, 0), (l * 7.3, 2.4, 0.1), 0.16, 0.04, lados=8)
+        # Asa grande enflechada, asas menores em X e aletas na frente.
+        o.asa((l * 1.3, -0.8, 0.1), (l * 8.8, -4.0, -0.2), (5.0, 1.3), (0.8, 0.18), luz=True)
         for c in LADOS:
-            a, b = (l * 1.2, -0.8, c * 0.6), (l * 6.0, -1.8, c * 3.9)
-            o.haste("Escuro", a, b, 0.55, 0.22, lados=6)
-            o.haste("Metal", b, (l * 7.0, -0.6, c * 4.6), 0.2, 0.04, lados=6)
-            o.caixa("Luz", (0.9, 0.14, 0.14), (l * 3.6, -0.9, c * 2.25), giro=(0, -l * c * 35, 0), chanfro=0.03)
-        o.farol((l * 0.75, -3.0, 0), 0.65, (0, -1, 0), fundo=1.2)
-    o.cabeca((0, 0.1, 2.2), 1.05, "fenda", listras=1)
+            o.asa((l * 1.1, -2.4, c * 0.5), (l * 5.6, -4.8, c * 3.8), (2.4, 0.8), (0.4, 0.12))
+        o.asa((l * 0.9, 3.4, 0.1), (l * 2.9, 2.4, 0.3), (1.5, 0.6), (0.24, 0.1))
+        o.canhao((l * 8.7, -3.2, -0.2), 4.0, 0.15)
+        o.caixa("Escuro", (1.2, 3.4, 1.1), (l * 2.1, -0.6, -0.5), chanfro=0.25, afinar=(0.8, 0.9))
+        o.farol((l * 2.1, 1.2, -0.55), 0.46, fundo=0.6)
+        o.motor((l * 0.95, -6.0, 0.05), 0.85, (0, -1, 0), fundo=1.8, petalas=14)
+        for i in range(2):
+            o.haste("Escuro", (l * (4.2 + i * 1.5), -2.6 - i * 0.6, -0.65), (l * (4.2 + i * 1.5), 0.6 - i * 0.6, -0.65), 0.22, 0.2, lados=8)
+            o.haste("Metal", (l * (4.2 + i * 1.5), 0.6 - i * 0.6, -0.65), (l * (4.2 + i * 1.5), 1.3 - i * 0.6, -0.65), 0.2, 0.02, lados=8)
+    o.cabeca((0, 0.4, 2.45), 0.98, "fenda", listras=1)
     return o
 
 
@@ -64,30 +62,27 @@ def ariete():
 
 def bombardeiro():
     o = Ovni("Bombardeiro")
-    o.caixa("Escuro", (3.4, 4.4, 2.4), (0, 0, 0), chanfro=0.5, afinar=(0.8, 0.85))
-    o.farol((0, 2.2, -0.2), 0.95, fundo=0.8)
+    # Bombardeiro de asa larga, com quatro bombas acesas penduradas.
+    o.fuselagem([(-5.6, 1.0, 0.8, 0.7, 0.85), (-3.2, 1.9, 1.2, 1.2, 0.7), (1.2, 2.0, 1.2, 1.4, 0.65), (3.6, 1.6, 0.8, 1.2, 0.75), (5.2, 0.8, 0.2, 0.7, 0.9)])
+    o.farol((0, 5.5, -0.35), 0.6, fundo=0.8)
     for l in LADOS:
-        # Asa de treliça, com duas bombas acesas penduradas.
-        for z in (0.1, 1.0):
-            o.haste("Escuro", (l * 1.2, -0.4, z), (l * 8.4, -0.4, z * 0.8 + 0.1), 0.24, 0.18, lados=8)
-        for i in range(6):
-            x = 1.9 + i * 1.1
-            o.haste("Metal", (l * x, -0.4, 0.15), (l * (x + 0.55), -0.4, 0.95), 0.1, lados=6)
-            o.haste("Metal", (l * (x + 0.55), -0.4, 0.95), (l * (x + 1.1), -0.4, 0.15), 0.1, lados=6)
-        o.caixa("Escuro", (0.5, 2.6, 1.6), (l * 8.4, -0.5, 0.5), chanfro=0.15, afinar=(1, 0.5))
-        for x in (3.5, 5.9):
-            o.haste("Escuro", (l * x, -0.4, 0.1), (l * x, -0.2, -1.0), 0.25, lados=8)
-            o.esfera("Escuro", (0.95, 1.25, 0.95), (l * x, -0.2, -1.7), lados=18)
-            o.anel("Metal", 0.95, 0.12, (l * x, -0.2, -1.7), (0, 1, 0), lados=20, tubo=6)
-            o.cilindro("Luz", 0.6, 0.3, (l * x, 0.95, -1.7), (0, 1, 0), lados=16, chanfro=0)
-            o.cilindro("Luz", 0.45, 0.2, (l * x, -0.2, -2.66), lados=14, chanfro=0)
-            for c in LADOS:
-                o.caixa("Escuro", (0.12, 0.8, 0.6), (l * x + c * 0.5, -1.5, -1.7), giro=(0, 0, c * 12), chanfro=0.03)
-        for c in LADOS:
-            o.haste("Escuro", (l * 1.2, -1.0, c * 0.7), (l * 3.4, -2.6, c * 3.3 + 0.4), 0.5, 0.12, lados=6)
-        o.farol((l * 0.9, -2.5, 0.1), 0.7, (0, -1, 0), fundo=1.2)
-    o.haste("Metal", (0, 0.4, -1.1), (0, 0.8, -3.2), 0.4, 0.05, lados=8)
-    o.cabeca((0, 0.4, 2.4), 1.1, "fenda", mochila=True, listras=1)
+        o.asa((l * 1.5, -0.4, 0.4), (l * 9.3, -2.4, 0.9), (4.8, 2.0), (1.0, 0.32), luz=True)
+        o.asa((l * 1.0, -4.4, 0.4), (l * 3.0, -5.8, 3.2), (2.6, 1.2), (0.36, 0.14))
+        for x, y in ((3.7, -0.6), (6.1, -1.2)):
+            o.haste("Escuro", (l * x, y, 0.3), (l * x, y, -0.9), 0.35)
+            o.torno("Escuro", [(0, -2.0), (0.42, -1.9), (0.55, -1.4), (0.95, -0.6), (1.0, 0.4), (0.8, 1.1), (0.52, 1.5), (0.45, 1.36), (0, 1.32)], (l * x, y, -1.8), (0, 1, 0), 20)
+            o.torno("Luz", [(0, 1.62), (0.3, 1.52), (0.42, 1.36)], (l * x, y, -1.8), (0, 1, 0), 14)
+            for f in (-0.3, 0.5):
+                o.anel("Metal", 0.98, 0.1, (l * x, y + f, -1.8), (0, 1, 0), lados=20, tubo=5)
+            o.anel("Luz", 0.99, 0.06, (l * x, y + 0.1, -1.8), (0, 1, 0), lados=20)
+            for i in range(4):
+                a = math.pi / 4 + i * math.pi / 2
+                o.asa((l * x + 0.4 * math.cos(a), y - 1.6, -1.8 + 0.4 * math.sin(a)), (l * x + 1.15 * math.cos(a), y - 2.0, -1.8 + 1.15 * math.sin(a)), (1.0, 0.6), (0.12, 0.08))
+        o.fuselagem([(-2.6, 0.5, 0.5, 0.5, 1), (-1.0, 0.8, 0.75, 0.75, 0.9), (1.4, 0.7, 0.65, 0.65, 0.9)], (l * 4.9, -0.8, 1.2))
+        o.farol((l * 4.9, 0.8, 1.2), 0.56, fundo=0.5)
+        o.motor((l * 4.9, -3.8, 1.2), 0.62, (0, -1, 0), petalas=12)
+    o.motor((0, -6.0, 0), 0.9, (0, -1, 0), fundo=1.4, petalas=14)
+    o.cabeca((0, 0.8, 2.6), 1.0, "fenda", listras=1)
     return o
 
 
@@ -142,7 +137,7 @@ def garra():
     # Terceiro braço, que passa por cima da cabeça.
     o.perna([(0, -1.4, 0.4), (0, -4.2, 2.6), (0, -3.4, 5.6), (0, -0.4, 6.4)], 0.72, garra=False)
     pinca((0, 0.4, 6.3))
-    o.cabeca((0, 0.4, 2.3), 1.1, "olhos", listras=1)
+    o.cabeca((0, 0.4, 2.3), 1.1, "olhos", listras=1, gola=False)
     return o
 
 
@@ -174,7 +169,7 @@ def cacador():
         o.perna([(l * 0.8, -0.6, -1.2), (l * 1.3, -1.6, -3.4), (l * 1.4, -4.4, -4.2)], 0.78, garra=False)
         o.caixa("Escuro", (0.9, 0.7, 1.7), (l * 1.4, -4.9, -4.4), giro=(-20, 0, 0), chanfro=0.15, afinar=(0.8, 0.8))
         o.cilindro("Luz", 0.35, 0.2, (l * 1.4, -5.35, -4.4), (0, -1, 0), lados=14, chanfro=0)
-    o.cabeca((0, 0.4, 4.4), 0.95, "fenda", listras=1)
+    o.cabeca((0, 0.4, 4.4), 0.95, "fenda", listras=1, gola=False)
     o.haste("Metal", (0, -0.2, 5.8), (0, -1.4, 7.0), 0.3, 0.04, lados=6)
     return o
 

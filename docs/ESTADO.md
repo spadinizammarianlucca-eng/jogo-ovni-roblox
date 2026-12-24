@@ -1,15 +1,27 @@
 # Estado do projeto
 
 ## Agora
-- **Missão atual:** M14 — Abertura de Nova York (#36), PR #38
-- **Branch:** `m14-abertura-nova-york`
-- **Situação:** testada no Studio; aguardando o PO jogar e aprovar
-- **Próxima missão:** M15 — OVNIs redesenhados (#37), já em outra branch; depois a velocidade da cidade
+- **Missão atual:** M15 — OVNIs redesenhados (#37), PR #39; a M14 (#36, PR #38) vem antes
+- **Branch:** `m15-ovnis-redesenhados` (já contém a M14)
+- **Situação:** as duas testadas no Studio; aguardando o PO jogar e aprovar
+- **Próxima missão:** velocidade da cidade; depois duas equipes (D-004)
 - **Bloqueios:** nenhum
 - **Decisões pendentes:** PR #13
 
 ## Checkpoints
 <!-- Mais recente no topo. Formato: data — missão — o que mudou — testado/não testado — próximo passo -->
+
+### 2026-12-24 — M15
+- As 78 malhas novas foram enviadas à conta do PO, com autorização dele, e os 26 OVNIs novos estão no jogo.
+- O metal ficou cor de aço, sem o tom bege.
+- **Testado / não testado:** ver docs/missoes/M15-ovnis-redesenhados.md.
+- **Próximo passo:** PO jogar e dizer se aprova.
+
+### 2026-12-24 — M15 (parcial)
+- O PO aprovou o estilo do piloto. Os 26 OVNIs foram redesenhados com placas, turbinas, canhões, cascos e asas novos (`arte/realista.py`).
+- **Testado:** exportação no Blender; as 78 peças têm até 20 mil triângulos e cabem no tamanho antigo.
+- **Não testado:** nada disso está no Roblox; falta medir a velocidade do jogo.
+- **Próximo passo:** com a permissão do PO, enviar as malhas, atualizar `Modelos.luau` e testar.
 
 ### 2026-12-24 — M14
 - Abertura testada no Studio, da entrada até o OVNI voar.
