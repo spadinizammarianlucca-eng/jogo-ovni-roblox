@@ -1,15 +1,22 @@
 # Estado do projeto
 
 ## Agora
-- **Missão atual:** M20 — Duas equipes (#48)
-- **Branch:** `m20-duas-equipes`
+- **Missão atual:** M21 — A batalha entre as equipes (#50)
+- **Branch:** `m21-batalha`
 - **Situação:** pronta e testada no Studio; PR aberto
-- **Próxima missão:** M21 — a batalha entre as equipes
-- **Bloqueios:** aprovação do PO (PR da M20 e números das 6 naves)
+- **Próxima missão:** tecnologia capturada
+- **Bloqueios:** aprovação do PO (PR da M21 e números da batalha)
 - **Decisões pendentes:** PR #13
 
 ## Checkpoints
 <!-- Mais recente no topo. Formato: data — missão — o que mudou — testado/não testado — próximo passo -->
+
+### 2026-12-24 — M21 pronta para aprovação
+- M20 aprovada e juntada (PR #49), com os números das 6 naves.
+- Tiros e poderes entre as equipes, pontos por equipe, vencedor da rodada, naves do computador e marcas em cima das naves.
+- Só a nave do próprio jogador tem luz de verdade: a luz em todas deixava o jogo lento.
+- **Testado / não testado:** ver docs/missoes/M21-batalha.md.
+- **Próximo passo:** PO jogar e aprovar o PR.
 
 ### 2026-12-24 — M20 pronta para aprovação
 - M19 aprovada e juntada (PR #47).

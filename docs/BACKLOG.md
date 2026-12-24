@@ -29,9 +29,10 @@ Toda linha aqui tem (ou terá) uma issue. Prioridade definida pelo PO com o PM.
 | 17 | M17 — OVNIs exclusivos | #42 | Concluída (PR #43) |
 | 18 | M18 — OVNIs sem listra mais detalhados | #44 | Concluída (PR #45) |
 | 19 | M19 — OVNIs com listras mais detalhados | #46 | Concluída (PR #47) |
-| 20 | M20 — Duas equipes | #48 | Em andamento |
+| 20 | M20 — Duas equipes | #48 | Concluída (PR #49) |
+| 21 | M21 — A batalha entre as equipes | #50 | Em andamento |
 
-Depois da M20, na ordem combinada com o PO (a issue é criada quando a missão começar): a batalha entre as equipes; tecnologia capturada; missões, compra e desbloqueio de naves; outros cenários.
+Depois da M21, na ordem combinada com o PO (a issue é criada quando a missão começar): tecnologia capturada; missões, compra e desbloqueio de naves; outros cenários.
 
 ## Defeitos abertos
 | Defeito | Issue | Status |

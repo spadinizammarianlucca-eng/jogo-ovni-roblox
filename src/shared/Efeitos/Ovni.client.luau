@@ -7,6 +7,7 @@ local RunService = game:GetService("RunService")
 local Shared = script.Parent.Parent
 local Classes = require(Shared.Config.Classes)
 local Config = require(Shared.Config.Visual).ovni
+local Naves = require(script.Parent.Naves)
 local Pecas = require(script.Parent.Pecas)
 local Regras = require(Shared.Classes.Regras)
 local RegrasDefesa = require(Shared.Defesa.Regras)
@@ -23,7 +24,7 @@ type Enfeite = {
 	faiscas: ParticleEmitter,
 }
 
-local enfeites: { [Player]: Enfeite } = {}
+local enfeites: { [BasePart]: Enfeite } = {}
 
 local function encolher(tamanho: number, fim: number): NumberSequence
 	return NumberSequence.new(tamanho, fim)
@@ -101,39 +102,38 @@ local function criar(classe: any): Enfeite
 	}
 end
 
-local function apagar(jogador: Player)
-	local enfeite = enfeites[jogador]
+local function apagar(raiz: BasePart)
+	local enfeite = enfeites[raiz]
 	if enfeite then
 		enfeite.parte:Destroy()
-		enfeites[jogador] = nil
+		enfeites[raiz] = nil
 	end
 end
-Players.PlayerRemoving:Connect(apagar)
 
 RunService.RenderStepped:Connect(function()
 	local agora = time()
-	for _, jogador in Players:GetPlayers() do
-		local personagem = jogador.Character
-		local raiz = personagem and personagem:FindFirstChild("HumanoidRootPart") :: BasePart?
-		local humanoide = personagem and personagem:FindFirstChildOfClass("Humanoid")
-		-- Quando o OVNI explode, o servidor tira a classe dele.
-		local classe = raiz and Regras.porId(Classes, raiz:GetAttribute("Classe"))
-		if not raiz or not humanoide or not classe then
-			apagar(jogador)
+	local vistas: { [BasePart]: boolean } = {}
+	for _, nave in Naves.todas() do
+		local raiz, humanoide = nave.raiz, nave.humanoide
+		-- Quando a nave explode, o servidor tira a classe dela.
+		local classe = Regras.porId(Classes, raiz:GetAttribute("Classe"))
+		if not classe then
 			continue
 		end
-		local enfeite = enfeites[jogador]
+		vistas[raiz] = true
+		local enfeite = enfeites[raiz]
 		if not enfeite or enfeite.classe ~= classe.id then
-			apagar(jogador)
+			apagar(raiz)
 			enfeite = criar(classe)
-			enfeites[jogador] = enfeite
+			enfeites[raiz] = enfeite
 		end
 		enfeite.parte.CFrame = raiz.CFrame
 
 		-- Invisível não pode ser entregue pela luz nem pela fumaça.
 		local aparece = agora >= ((raiz:GetAttribute("PoderAte") or 0) :: number)
 		local estrago = RegrasDefesa.estrago(humanoide.Health, humanoide.MaxHealth, Config.danoAparece)
-		enfeite.luz.Enabled = aparece
+		-- Só a nave deste jogador ilumina em volta: uma luz em cada nave deixava o jogo lento (M21).
+		enfeite.luz.Enabled = aparece and nave.jogador == Players.LocalPlayer
 		-- Muito estragado, a luz falha.
 		enfeite.luz.Brightness = Config.luzForca * (1 - estrago * 0.6 * math.abs(math.sin(agora * 17)))
 		enfeite.propulsor.Enabled = aparece
@@ -141,5 +141,10 @@ RunService.RenderStepped:Connect(function()
 		enfeite.fumaca.Rate = 4 + 10 * estrago
 		enfeite.faiscas.Enabled = aparece and estrago > 0
 		enfeite.faiscas.Rate = 6 + 20 * estrago
+	end
+	for raiz in enfeites do
+		if not vistas[raiz] then
+			apagar(raiz)
+		end
 	end
 end)

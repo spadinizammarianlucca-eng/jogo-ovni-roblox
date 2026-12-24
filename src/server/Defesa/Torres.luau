@@ -2,16 +2,16 @@
 -- Torres antiaéreas (M05): aparecem com o tempo, miram, atiram e acertam. Tudo no servidor.
 -- O cliente recebe avisos pelo RemoteEvent EfeitoDefesa e só desenha (ver Shared/Efeitos).
 
-local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local RunService = game:GetService("RunService")
 
 local Alvos = require(script.Parent.Parent.Invasao.Alvos)
+local Combate = require(script.Parent.Parent.Batalha.Combate)
 local ConfigCidade = require(ReplicatedStorage.Shared.Config.Cidade)
 local ConfigDefesa = require(ReplicatedStorage.Shared.Config.Defesa)
-local Equipes = require(script.Parent.Parent.Ovni.Equipes)
+local Equipes = require(ReplicatedStorage.Shared.Config.Equipes)
+local Naves = require(script.Parent.Parent.Batalha.Naves)
 local Regras = require(ReplicatedStorage.Shared.Defesa.Regras)
-local Vida = require(script.Parent.Parent.Ovni.Vida)
 
 assert(Regras.validar(ConfigDefesa))
 
@@ -19,6 +19,14 @@ type Torre = { alvo: BasePart, boca: Vector3, prontaEm: number }
 type Tiro = { id: number, pos: Vector3, direcao: Vector3, resta: number }
 
 local Torres = {}
+
+-- As torres são da União da Terra (M20): só enxergam quem ataca a cidade, e dão pontos para ela (M21).
+local AUTOR: Naves.Autor
+for _, equipe in Equipes do
+	if not equipe.atacaCidade then
+		AUTOR = { equipe = equipe }
+	end
+end
 
 local torres: { Torre } = {}
 local tiros: { [number]: Tiro } = {}
@@ -87,27 +95,14 @@ function Torres.iniciar(cidade: Instance, estado: Instance)
 	soCidade.FilterType = Enum.RaycastFilterType.Include
 	soCidade.FilterDescendantsInstances = { cidade }
 
-	-- As torres defendem a cidade: quem é da União da Terra elas não veem nem acertam (M20).
-	local function raizDoAlvo(jogador: Player): BasePart?
-		local personagem = jogador.Character
-		if not personagem or Vida.destruido(jogador) or not Equipes.atacaCidade(jogador) then
-			return nil
-		end
-		return personagem:FindFirstChild("HumanoidRootPart") :: BasePart?
-	end
-
 	-- O OVNI mais perto que a torre consegue ver. Invisível ou protegido, ela não vê.
 	local function escolher(torre: Torre): BasePart?
 		local melhor, menor = nil, ConfigDefesa.alcance
-		for _, jogador in Players:GetPlayers() do
-			local raiz = raizDoAlvo(jogador)
-			if
-				not raiz
-				or ((raiz:GetAttribute("PoderAte") or 0) :: number) > time()
-				or (raiz.Parent :: Instance):FindFirstChildOfClass("ForceField")
-			then
+		for _, nave in Naves.inimigas(AUTOR.equipe) do
+			if not Naves.visivel(nave) then
 				continue
 			end
+			local raiz = nave.raiz
 			local ate = raiz.Position - torre.boca
 			if ate.Magnitude <= menor and not workspace:Raycast(torre.boca, ate, soCidade) then
 				melhor, menor = raiz, ate.Magnitude
@@ -140,10 +135,9 @@ function Torres.iniciar(cidade: Instance, estado: Instance)
 		local antes, depois = tiro.pos, tiro.pos + passo
 		local parede = workspace:Raycast(antes, passo, soCidade)
 		local fim = if parede then parede.Position else depois
-		for _, jogador in Players:GetPlayers() do
-			local raiz = raizDoAlvo(jogador)
-			if raiz and Regras.acertou(tabela(antes), tabela(fim), tabela(raiz.Position), ConfigDefesa.raioAcerto) then
-				Vida.danificar(jogador, ConfigDefesa.dano)
+		for _, nave in Naves.inimigas(AUTOR.equipe) do
+			if Regras.acertou(tabela(antes), tabela(fim), tabela(nave.raiz.Position), ConfigDefesa.raioAcerto) then
+				Combate.ferir(nave, ConfigDefesa.dano, AUTOR, fim)
 				acabar(tiro, fim)
 				return
 			end

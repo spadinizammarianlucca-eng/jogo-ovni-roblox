@@ -1,7 +1,6 @@
 --!strict
--- Desenha os tiros das torres e a explosão do OVNI (M05). Não muda nada no jogo de verdade.
+-- Desenha os tiros das torres (M05). Não muda nada no jogo de verdade.
 
-local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local RunService = game:GetService("RunService")
 
@@ -50,29 +49,3 @@ RunService.RenderStepped:Connect(function(dt)
 		end
 	end
 end)
-
-local function vigiar(jogador: Player)
-	local function aoNascer(personagem: Model)
-		local humanoide = personagem:WaitForChild("Humanoid", 10) :: Humanoid?
-		local raiz = personagem:WaitForChild("HumanoidRootPart", 10) :: BasePart?
-		if not humanoide or not raiz then
-			return
-		end
-		local explodiu = false
-		humanoide.HealthChanged:Connect(function(vida)
-			if vida <= 0 and not explodiu then
-				explodiu = true
-				Pecas.explosao(raiz.Position, 50, 0.8, Color3.fromRGB(255, 150, 40))
-				Pecas.explosao(raiz.Position, 26, 0.5, Color3.fromRGB(255, 230, 120))
-			end
-		end)
-	end
-	jogador.CharacterAdded:Connect(aoNascer)
-	if jogador.Character then
-		aoNascer(jogador.Character)
-	end
-end
-Players.PlayerAdded:Connect(vigiar)
-for _, jogador in Players:GetPlayers() do
-	task.spawn(vigiar, jogador)
-end

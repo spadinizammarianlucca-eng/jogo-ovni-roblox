@@ -31,10 +31,4 @@ function Equipes.entrar(jogador: Player, classe: any)
 	jogador.Team = times[Regras.equipeDe(ConfigEquipes, classe).id]
 end
 
--- Quem não ataca a cidade também não é atacado pelas torres.
-function Equipes.atacaCidade(jogador: Player): boolean
-	local equipe = jogador.Team and Regras.porId(ConfigEquipes, jogador.Team:GetAttribute("Id"))
-	return equipe ~= nil and equipe.atacaCidade
-end
-
 return Equipes

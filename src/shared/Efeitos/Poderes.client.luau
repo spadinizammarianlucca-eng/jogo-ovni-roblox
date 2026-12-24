@@ -9,6 +9,7 @@ local TweenService = game:GetService("TweenService")
 
 local Shared = script.Parent.Parent
 local Classes = require(Shared.Config.Classes)
+local Naves = require(script.Parent.Naves)
 local Pecas = require(script.Parent.Pecas)
 local Regras = require(Shared.Classes.Regras)
 local Trajetoria = require(Shared.Poderes.Trajetoria)
@@ -43,6 +44,7 @@ local function aoDisparar(dados: any)
 		pos = tabela(dados.pos),
 		movimento = tabela(dados.movimento),
 		alvo = dados.alvo and tabela(dados.alvo),
+		nave = dados.nave,
 		idade = 0,
 	}
 end
@@ -113,6 +115,10 @@ RunService.RenderStepped:Connect(function(dt)
 	for id, desenho in desenhos do
 		local poder = desenho.poder
 		if poder.tipo == "Laser" then
+			-- Uma nave se mexe: o laser vai atrás dela.
+			if desenho.nave and desenho.nave.Parent then
+				desenho.alvo = tabela(desenho.nave.Position)
+			end
 			desenho.pos, desenho.movimento =
 				Trajetoria.passoLaser(desenho.pos, desenho.movimento, desenho.alvo, poder.velocidade, desenho.idade, dt)
 		else
@@ -130,12 +136,8 @@ RunService.RenderStepped:Connect(function(dt)
 	end
 
 	local agora = time()
-	for _, jogador in Players:GetPlayers() do
-		local personagem = jogador.Character
-		local raiz = personagem and personagem:FindFirstChild("HumanoidRootPart")
-		if personagem and raiz then
-			local ate = (raiz:GetAttribute("PoderAte") or 0) :: number
-			mostrarOvni(personagem, agora < ate, jogador == Players.LocalPlayer)
-		end
+	for _, nave in Naves.todas() do
+		local ate = (nave.raiz:GetAttribute("PoderAte") or 0) :: number
+		mostrarOvni(nave.personagem, agora < ate, nave.jogador == Players.LocalPlayer)
 	end
 end)

@@ -45,7 +45,7 @@ rotulo.Parent = caixa
 
 local aviso = Estilo.texto("Aviso", "", 28)
 aviso.AnchorPoint = Vector2.new(0.5, 0)
-aviso.Position = UDim2.new(0.5, 0, 0, 70)
+aviso.Position = UDim2.new(0.5, 0, 0, 84)
 aviso.Size = UDim2.new(1, -20, 0, 40)
 aviso.TextColor3 = VERMELHO
 aviso.TextStrokeTransparency = 0.3

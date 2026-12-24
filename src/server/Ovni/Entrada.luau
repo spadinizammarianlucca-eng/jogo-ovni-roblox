@@ -9,6 +9,7 @@ local StarterPlayer = game:GetService("StarterPlayer")
 
 local Classes = require(ReplicatedStorage.Shared.Config.Classes)
 local ConfigDefesa = require(ReplicatedStorage.Shared.Config.Defesa)
+local ConfigEquipes = require(ReplicatedStorage.Shared.Config.Equipes)
 local Equipes = require(script.Parent.Equipes)
 local Modelo = require(script.Parent.Modelo)
 local Progresso = require(script.Parent.Parent.Progresso)
@@ -28,7 +29,8 @@ local function novoPedido(nome: string): RemoteEvent
 end
 
 -- Devolve uma função que faz todo mundo que está jogando nascer de novo (usada entre as rodadas).
-function Entrada.iniciar(pontos: { Vector3 }): () -> ()
+-- pontos: onde cada equipe nasce.
+function Entrada.iniciar(pontos: { [string]: { Vector3 } }): () -> ()
 	Equipes.iniciar()
 	Modelo.criar().Parent = StarterPlayer
 	Modelo.carregarTodos(Classes)
@@ -62,8 +64,9 @@ function Entrada.iniciar(pontos: { Vector3 }): () -> ()
 		raiz:SetAttribute("PoderProntoEm", prontoEm[jogador] or 0)
 		raiz:SetAttribute("Classe", classe.id)
 
-		proximo = proximo % #pontos + 1
-		local ponto = pontos[proximo]
+		proximo += 1
+		local daEquipe = pontos[Regras.equipeDe(ConfigEquipes, classe).id]
+		local ponto = daEquipe[proximo % #daEquipe + 1]
 		-- Nasce virado para o centro da cidade.
 		personagem:PivotTo(CFrame.lookAt(ponto, Vector3.new(0, ponto.Y, 0)))
 
