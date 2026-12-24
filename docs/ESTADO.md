@@ -1,15 +1,21 @@
 # Estado do projeto
 
 ## Agora
-- **Missão atual:** M19 — OVNIs com listras mais detalhados (#46)
-- **Branch:** `m19-ovnis-com-listras`
-- **Situação:** os 15 OVNIs novos estão no jogo e testados no Studio; PR para o PO testar
-- **Próxima missão:** M20 — duas equipes (D-004)
-- **Bloqueios:** PO testar e aprovar o PR #47
+- **Missão atual:** M20 — Duas equipes (#48)
+- **Branch:** `m20-duas-equipes`
+- **Situação:** pronta e testada no Studio; PR aberto
+- **Próxima missão:** M21 — a batalha entre as equipes
+- **Bloqueios:** aprovação do PO (PR da M20 e números das 6 naves)
 - **Decisões pendentes:** PR #13
 
 ## Checkpoints
 <!-- Mais recente no topo. Formato: data — missão — o que mudou — testado/não testado — próximo passo -->
+
+### 2026-12-24 — M20 pronta para aprovação
+- M19 aprovada e juntada (PR #47).
+- Escolha de equipe, regras das torres e da cidade, e 6 naves da União da Terra no jogo (18 malhas enviadas com a permissão do PO).
+- **Testado / não testado:** ver docs/missoes/M20-duas-equipes.md.
+- **Próximo passo:** PO aprovar o PR; depois, M21 (a batalha).
 
 ### 2026-12-24 — M19 (pronta para o PO testar)
 - As 45 malhas foram enviadas com a permissão do PO e estão no jogo (`arte/malhas.json`, `Modelos.luau`).

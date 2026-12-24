@@ -1,6 +1,6 @@
 --!strict
 -- Tela de escolha do OVNI (M03, refeita na M08). À esquerda, os OVNIs em grupos; à direita, o escolhido.
--- Aparece depois da abertura (M14) e pelo botão "Trocar OVNI".
+-- Aparece depois da escolha da equipe (M20) e pelo botão de trocar de nave.
 
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
@@ -8,19 +8,26 @@ local RunService = game:GetService("RunService")
 
 local Abertura = require(script.Parent.Abertura)
 local Classes = require(script.Parent.Parent.Config.Classes)
+local Equipes = require(script.Parent.Parent.Config.Equipes)
+local EscolhaEquipe = require(script.Parent.EscolhaEquipe)
 local Estilo = require(script.Parent.Estilo)
 local Regras = require(script.Parent.Parent.Classes.Regras)
+local vitrine = require(script.Parent.Vitrine)
 
 -- Tamanho do painel antes de encolher para caber na tela.
 local LARGURA, ALTURA = 900, 440
--- Altura de modelo, em studs, que cabe inteira na janelinha sem afastar a câmera.
-local ALTURA_VITRINE = 13.4
--- O mesmo para a diagonal: o Dragão (M17) é grande para todos os lados e saía cortado.
-local DIAGONAL_VITRINE = 28
 -- Os exclusivos (M17) formam um grupo só deles, no alto da lista.
 local EXCLUSIVOS = -1
-local GRUPOS =
-	{ [EXCLUSIVOS] = "Exclusivos", [0] = "Sem listra", [1] = "1 listra", [3] = "3 listras", [5] = "5 listras" }
+-- As naves da União da Terra (M20) também: elas não têm listras.
+local TERRA = 10
+local GRUPOS = {
+	[EXCLUSIVOS] = "Exclusivos",
+	[0] = "Sem listra",
+	[1] = "1 listra",
+	[3] = "3 listras",
+	[5] = "5 listras",
+	[TERRA] = "União da Terra",
+}
 
 local jogador = Players.LocalPlayer
 local escolher = ReplicatedStorage:WaitForChild("EscolherClasse") :: RemoteEvent
@@ -84,57 +91,14 @@ tela:GetPropertyChangedSignal("AbsoluteSize"):Connect(ajustar)
 
 local voltar = Estilo.botao("Voltar", "Voltar")
 voltar.AnchorPoint = Vector2.new(0.5, 1)
-voltar.Position = UDim2.new(0.5, 0, 1, -16)
+voltar.Position = UDim2.new(0.5, 90, 1, -16)
 voltar.Size = UDim2.fromOffset(120, 40)
 voltar.Parent = fundo
 
--- Janelinha que mostra um modelo em 3D.
-local function vitrine(nome: string): (ViewportFrame, (id: string) -> (), (angulo: number) -> ())
-	local janela = Instance.new("ViewportFrame")
-	janela.Name = nome
-	janela.BackgroundTransparency = 1
-	janela.Ambient = Color3.fromRGB(235, 230, 245)
-	janela.LightColor = Color3.fromRGB(255, 240, 225)
-	janela.LightDirection = Vector3.new(0.5, -1, 0.8)
-	local camera = Instance.new("Camera")
-	camera.FieldOfView = 30
-	camera.Parent = janela
-	janela.CurrentCamera = camera
-
-	local meio, zoom, ultimoAngulo = 0.6, 1, math.rad(-22)
-	local function girar(angulo: number)
-		ultimoAngulo = angulo
-		local lugar = CFrame.Angles(0, angulo, 0) * Vector3.new(0, 5.9, -27) * zoom
-		local alvo = Vector3.new(0, meio, 0)
-		camera.CFrame = CFrame.lookAt(alvo + lugar, alvo)
-	end
-	girar(ultimoAngulo)
-
-	local pedido = 0
-	local function mostrar(id: string)
-		pedido += 1
-		local meu = pedido
-		local antigo = janela:FindFirstChildOfClass("Model")
-		if antigo then
-			antigo:Destroy()
-		end
-		task.spawn(function()
-			-- O servidor põe os modelos aqui conforme carregam.
-			local prontos = ReplicatedStorage:WaitForChild("Ovnis")
-			local pronto = prontos:WaitForChild(id, 60)
-			if pronto and meu == pedido then
-				local modelo = pronto:Clone()
-				-- Os maiores (M11, M17) não cabiam: a câmera se afasta e mira no meio deles.
-				local caixa, tamanho = modelo:GetBoundingBox()
-				zoom = math.max(1, tamanho.Y / ALTURA_VITRINE, tamanho.Magnitude / DIAGONAL_VITRINE)
-				meio = if zoom > 1 then caixa.Position.Y else 0.6
-				girar(ultimoAngulo)
-				modelo.Parent = janela
-			end
-		end)
-	end
-	return janela, mostrar, girar
-end
+local trocarEquipe = Estilo.botao("TrocarEquipe", "Trocar equipe")
+trocarEquipe.AnchorPoint = Vector2.new(0.5, 1)
+trocarEquipe.Size = UDim2.fromOffset(150, 40)
+trocarEquipe.Parent = fundo
 
 local lista = Instance.new("ScrollingFrame")
 lista.Name = "Lista"
@@ -195,10 +159,11 @@ jogar.Parent = detalhes
 local bordas: { [string]: UIStroke } = {}
 local ultimos: { [string]: TextLabel } = {}
 local selecionado = ""
+local equipeAtual = Equipes[1]
 
 local function selecionar(id: string)
 	local classe = Regras.porId(Classes, id)
-	if not classe or id == selecionado then
+	if not classe or id == selecionado or Regras.equipeDe(Equipes, classe) ~= equipeAtual then
 		return
 	end
 	selecionado = id
@@ -239,11 +204,14 @@ local function novoGrupo(grupo: number): Frame
 end
 
 local grupos: { [number]: Frame } = {}
+local equipeDoGrupo: { [number]: any } = {}
 for ordem, classe in Classes do
 	local cor = Color3.fromRGB(table.unpack(classe.cor))
-	local qual = if classe.exclusivo then EXCLUSIVOS else classe.listras
+	local equipe = Regras.equipeDe(Equipes, classe)
+	local qual = if classe.exclusivo then EXCLUSIVOS elseif equipe.id == "Terra" then TERRA else classe.listras
 	local grupo = grupos[qual] or novoGrupo(qual)
 	grupos[qual] = grupo
+	equipeDoGrupo[qual] = equipe
 
 	local cartao = Estilo.botao(classe.id, "")
 	cartao.LayoutOrder = ordem
@@ -294,7 +262,6 @@ for ordem, classe in Classes do
 		selecionar(classe.id)
 	end)
 end
-selecionar(Classes[1].id)
 
 RunService.RenderStepped:Connect(function()
 	if tela.Enabled then
@@ -357,14 +324,47 @@ jogador.AttributeChanged:Connect(function(atributo)
 	end
 end)
 mostrarProgresso()
-selecionar((jogador:GetAttribute("UltimoOvni") or "") :: string)
+
+-- Mostra só as naves de uma equipe, com a última usada já marcada.
+local function usarEquipe(equipe: any)
+	equipeAtual = equipe
+	titulo.Text = equipe.titulo
+	lista.CanvasPosition = Vector2.zero
+	for qual, grupo in grupos do
+		local minha = equipeDoGrupo[qual] == equipe
+		grupo.Visible = minha
+		local cabecalho = lista:FindFirstChild(`Titulo{qual}`) :: TextLabel
+		cabecalho.Visible = minha
+	end
+	for _, classe in Classes do
+		if Regras.equipeDe(Equipes, classe) == equipe then
+			selecionar(classe.id)
+			break
+		end
+	end
+	selecionar((jogador:GetAttribute("UltimoOvni") or "") :: string)
+end
+usarEquipe(equipeAtual)
 
 local function mostrar()
 	voltar.Visible = jogador.Character ~= nil
+	trocarEquipe.Position = UDim2.new(0.5, if voltar.Visible then -60 else 0, 1, -16)
 	tela.Enabled = true
 	ajustar()
 end
-trocar.Activated:Connect(mostrar)
+-- A equipe de verdade é a do servidor: quem só olhou o outro lado e voltou continua no seu.
+local function minhaEquipe(): any
+	return jogador.Team and Regras.porId(Equipes, jogador.Team:GetAttribute("Id")) or equipeAtual
+end
+trocar.Activated:Connect(function()
+	if minhaEquipe() ~= equipeAtual then
+		usarEquipe(minhaEquipe())
+	end
+	mostrar()
+end)
+jogador:GetPropertyChangedSignal("Team"):Connect(function()
+	trocar.Text = minhaEquipe().trocar
+end)
 voltar.Activated:Connect(function()
 	tela.Enabled = false
 end)
@@ -392,8 +392,17 @@ end)
 barra.Parent = interface
 tela.Parent = interface
 
+local mostrarEquipes = EscolhaEquipe.criar(interface, function(equipe)
+	usarEquipe(equipe)
+	mostrar()
+end)
+trocarEquipe.Activated:Connect(function()
+	tela.Enabled = false
+	mostrarEquipes()
+end)
+
 if not jogador.Character then
-	Abertura.mostrar(interface, mostrar)
+	Abertura.mostrar(interface, mostrarEquipes)
 	-- Até escolher, a câmera dá a volta na cidade. O Roblox pode trocar a câmera no começo, então insiste.
 	task.spawn(function()
 		local comeco = os.clock()

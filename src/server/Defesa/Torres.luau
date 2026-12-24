@@ -9,6 +9,7 @@ local RunService = game:GetService("RunService")
 local Alvos = require(script.Parent.Parent.Invasao.Alvos)
 local ConfigCidade = require(ReplicatedStorage.Shared.Config.Cidade)
 local ConfigDefesa = require(ReplicatedStorage.Shared.Config.Defesa)
+local Equipes = require(script.Parent.Parent.Ovni.Equipes)
 local Regras = require(ReplicatedStorage.Shared.Defesa.Regras)
 local Vida = require(script.Parent.Parent.Ovni.Vida)
 
@@ -86,9 +87,10 @@ function Torres.iniciar(cidade: Instance, estado: Instance)
 	soCidade.FilterType = Enum.RaycastFilterType.Include
 	soCidade.FilterDescendantsInstances = { cidade }
 
-	local function raizViva(jogador: Player): BasePart?
+	-- As torres defendem a cidade: quem é da União da Terra elas não veem nem acertam (M20).
+	local function raizDoAlvo(jogador: Player): BasePart?
 		local personagem = jogador.Character
-		if not personagem or Vida.destruido(jogador) then
+		if not personagem or Vida.destruido(jogador) or not Equipes.atacaCidade(jogador) then
 			return nil
 		end
 		return personagem:FindFirstChild("HumanoidRootPart") :: BasePart?
@@ -98,7 +100,7 @@ function Torres.iniciar(cidade: Instance, estado: Instance)
 	local function escolher(torre: Torre): BasePart?
 		local melhor, menor = nil, ConfigDefesa.alcance
 		for _, jogador in Players:GetPlayers() do
-			local raiz = raizViva(jogador)
+			local raiz = raizDoAlvo(jogador)
 			if
 				not raiz
 				or ((raiz:GetAttribute("PoderAte") or 0) :: number) > time()
@@ -139,7 +141,7 @@ function Torres.iniciar(cidade: Instance, estado: Instance)
 		local parede = workspace:Raycast(antes, passo, soCidade)
 		local fim = if parede then parede.Position else depois
 		for _, jogador in Players:GetPlayers() do
-			local raiz = raizViva(jogador)
+			local raiz = raizDoAlvo(jogador)
 			if raiz and Regras.acertou(tabela(antes), tabela(fim), tabela(raiz.Position), ConfigDefesa.raioAcerto) then
 				Vida.danificar(jogador, ConfigDefesa.dano)
 				acabar(tiro, fim)

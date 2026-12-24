@@ -9,6 +9,7 @@ local StarterPlayer = game:GetService("StarterPlayer")
 
 local Classes = require(ReplicatedStorage.Shared.Config.Classes)
 local ConfigDefesa = require(ReplicatedStorage.Shared.Config.Defesa)
+local Equipes = require(script.Parent.Equipes)
 local Modelo = require(script.Parent.Modelo)
 local Progresso = require(script.Parent.Parent.Progresso)
 local Regras = require(ReplicatedStorage.Shared.Classes.Regras)
@@ -28,6 +29,7 @@ end
 
 -- Devolve uma função que faz todo mundo que está jogando nascer de novo (usada entre as rodadas).
 function Entrada.iniciar(pontos: { Vector3 }): () -> ()
+	Equipes.iniciar()
 	Modelo.criar().Parent = StarterPlayer
 	Modelo.carregarTodos(Classes)
 
@@ -54,6 +56,7 @@ function Entrada.iniciar(pontos: { Vector3 }): () -> ()
 		local raiz = personagem:WaitForChild("HumanoidRootPart") :: BasePart
 		local humanoide = personagem:WaitForChild("Humanoid") :: Humanoid
 
+		Equipes.entrar(jogador, classe)
 		Modelo.vestir(personagem, classe)
 		Vida.aoNascer(jogador, personagem, humanoide, classe.vida)
 		raiz:SetAttribute("PoderProntoEm", prontoEm[jogador] or 0)
