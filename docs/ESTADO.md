@@ -1,15 +1,24 @@
 # Estado do projeto
 
 ## Agora
-- **Missão atual:** M13 — Naves mais realistas (#34)
-- **Branch:** `m13-naves-realistas`
-- **Situação:** pronta e testada no Studio; aguarda o PO jogar e aprovar (PR #35)
-- **Próxima missão:** duas equipes (D-004); antes dela, melhorar a velocidade
-- **Bloqueios:** nenhum
-- **Decisões pendentes:** aprovação da M13; PR #13
+- **Missão atual:** M14 — Abertura de Nova York (#36), junto com o piloto da M15 — OVNIs redesenhados (#37)
+- **Branch:** `m14-abertura-nova-york` e `m15-ovnis-redesenhados`
+- **Situação:** abertura escrita, falta testar no Studio; piloto do Recruta desenhado no Blender
+- **Próxima missão:** velocidade da cidade; depois duas equipes (D-004)
+- **Bloqueios:** o Studio estava em uso pelo PO; o visual do piloto espera a opinião dele
+- **Decisões pendentes:** visual da M15; envio dos modelos novos; PR #13
 
 ## Checkpoints
 <!-- Mais recente no topo. Formato: data — missão — o que mudou — testado/não testado — próximo passo -->
+
+### 2026-12-24 — M14 (parcial)
+- Ao entrar, a câmera dá a volta em Nova York, com o nome, a missão e o botão Começar; depois vem a escolha do OVNI. O nome aparece de novo quando o OVNI nasce.
+- **Testado:** StyLua, Lune e Rojo no Windows.
+- **Não testado:** nada disso foi visto no Studio ainda.
+- **Próximo passo:** testar no Studio e abrir o PR.
+
+### 2026-12-24 — M13 concluída
+- PR #35 aprovado pelo PO e juntado na `main`; issues #34 e #25 fechadas.
 
 ### 2026-12-24 — M13
 - As 8 imagens foram enviadas à conta do PO, com autorização dele, e os 26 OVNIs ganharam metal gasto.
