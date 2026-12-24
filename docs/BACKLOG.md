@@ -25,7 +25,7 @@ Toda linha aqui tem (ou terá) uma issue. Prioridade definida pelo PO com o PM.
 | 13 | M13 — Naves mais realistas | #34 | Concluída (PR #35) |
 | 14 | M14 — Abertura de Nova York | #36 | Concluída (PR #38) |
 | 15 | M15 — OVNIs redesenhados | #37 | Concluída (PR #39) |
-| 16 | M16 — Cidade mais leve | #40 | Aguardando o PO (PR #41) |
+| 16 | M16 — Cidade mais leve | #40 | Concluída (PR #41) |
 
 Depois da M16, na ordem combinada com o PO (a issue é criada quando a missão começar): duas equipes; a batalha entre elas; outros cenários.
 
