@@ -1,15 +1,20 @@
 # Estado do projeto
 
 ## Agora
-- **Missão atual:** M15 — OVNIs redesenhados (#37), PR #39; a M14 (#36, PR #38) vem antes
-- **Branch:** `m15-ovnis-redesenhados` (já contém a M14)
-- **Situação:** as duas testadas no Studio; aguardando o PO jogar e aprovar
-- **Próxima missão:** velocidade da cidade; depois duas equipes (D-004)
+- **Missão atual:** nenhuma em andamento; M14 e M15 concluídas
+- **Branch:** `m16-cidade-mais-leve` (só com este registro)
+- **Situação:** M14 e M15 juntadas na `main`; aguardando o PO dizer se a M16 começa
+- **Próxima missão:** M16 — cidade mais leve (a issue é criada ao começar); depois duas equipes (D-004)
 - **Bloqueios:** nenhum
 - **Decisões pendentes:** PR #13
 
 ## Checkpoints
 <!-- Mais recente no topo. Formato: data — missão — o que mudou — testado/não testado — próximo passo -->
+
+### 2026-12-24 — M14 e M15 concluídas
+- PRs #38 e #39 aprovados pelo PO e juntados na `main`; issues #36 e #37 fechadas.
+- **Testado:** StyLua, Lune (126) e Rojo na `main` depois de cada junção.
+- **Próximo passo:** M16, deixar a cidade mais leve, quando o PO disser para começar.
 
 ### 2026-12-24 — M15
 - As 78 malhas novas foram enviadas à conta do PO, com autorização dele, e os 26 OVNIs novos estão no jogo.

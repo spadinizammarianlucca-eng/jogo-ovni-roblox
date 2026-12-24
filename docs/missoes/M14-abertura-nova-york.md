@@ -3,7 +3,7 @@
 - **Issue:** #36
 - **Branch:** `m14-abertura-nova-york`
 - **PR:** #38
-- **Status:** Aguardando o PO testar
+- **Status:** Concluída (aprovada pelo PO em 2026-12-24)
 
 ## Resultado
 Agora dá para ver logo que o jogo se passa em Nova York.

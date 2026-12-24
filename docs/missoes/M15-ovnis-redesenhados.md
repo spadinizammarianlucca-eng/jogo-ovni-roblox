@@ -3,7 +3,7 @@
 - **Issue:** #37
 - **Branch:** `m15-ovnis-redesenhados` (contém a M14; juntar o PR #38 antes)
 - **PR:** #39
-- **Status:** Aguardando o PO testar
+- **Status:** Concluída (aprovada pelo PO em 2026-12-24)
 
 ## Resultado
 O PO achou os OVNIs feios e pouco realistas. Os 26 foram redesenhados, com desenho nosso.
