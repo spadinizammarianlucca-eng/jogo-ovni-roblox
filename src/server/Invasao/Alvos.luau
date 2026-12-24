@@ -97,7 +97,7 @@ function Alvos.acertar(autor: Naves.Autor, alvos: { BasePart }, dano: number, po
 				restantes -= 1
 			end
 			mudarEstado(predio, false)
-			Combate.premiar(autor, pontos)
+			Combate.premiar(autor, pontos, true)
 		end
 		table.insert(acertados, {
 			alvo = predio,

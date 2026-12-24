@@ -2,8 +2,8 @@
 
 - **Issue:** #50
 - **Branch:** `m21-batalha`
-- **PR:** aberto (`Closes #50`)
-- **Status:** Esperando a aprovação do PO
+- **PR:** #51
+- **Status:** Concluída (aprovada pelo PO em 2026-12-24)
 
 ## Resultado
 - Tiros e poderes machucam as naves da outra equipe, nunca as da própria.
@@ -30,6 +30,3 @@ No Roblox Studio (Windows), pelo Claude via MCP, com Play e 1 jogador:
 - Uma rodada inteira com os números finais.
 - Bomba acertando nave, empate e vitória por cidade destruída: só as contas foram testadas (Lune).
 - Celular, controle e jogo publicado.
-
-## Pendências
-- PO jogar e aprovar os números da batalha.

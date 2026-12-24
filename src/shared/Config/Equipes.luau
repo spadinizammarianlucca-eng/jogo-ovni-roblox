@@ -1,5 +1,6 @@
 -- As duas equipes da guerra (M20, D-004). Uma classe sem "equipe" em Config/Classes é dos Invasores.
 -- atacaCidade: os tiros dela estragam os prédios e as torres. As torres só atiram em quem ataca a cidade.
+-- capturaPedacos: pega os pedaços das naves inimigas e ganha tecnologia (M22).
 -- vitrine: a classe que aparece no cartão da equipe.
 
 return {
@@ -15,12 +16,13 @@ return {
 		titulo = "Escolha o seu OVNI",
 		trocar = "Trocar OVNI",
 		atacaCidade = true,
+		capturaPedacos = false,
 	},
 	{
 		id = "Terra",
 		nome = "União da Terra",
 		descricao = "Pilotos humanos que defendem a cidade.",
-		missao = "Derrube os invasores e proteja a cidade. As torres estão do seu lado.",
+		missao = "Derrube os invasores e pegue os pedaços deles para ficar mais forte.",
 		cor = { 70, 170, 255 },
 		corDoTime = "Bright blue",
 		vitrine = "Comandante",
@@ -28,5 +30,6 @@ return {
 		titulo = "Escolha a sua nave",
 		trocar = "Trocar nave",
 		atacaCidade = false,
+		capturaPedacos = true,
 	},
 }

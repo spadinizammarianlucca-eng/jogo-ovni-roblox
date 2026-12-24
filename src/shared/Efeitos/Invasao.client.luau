@@ -18,6 +18,7 @@ local SEGUNDOS_DA_BARRA = 2.5
 local efeitoTiro = ReplicatedStorage:WaitForChild("EfeitoTiro") :: UnreliableRemoteEvent
 local efeitoInvasao = ReplicatedStorage:WaitForChild("EfeitoInvasao") :: RemoteEvent
 local efeitoBatalha = ReplicatedStorage:WaitForChild("EfeitoBatalha") :: RemoteEvent
+local efeitoPedaco = ReplicatedStorage:WaitForChild("EfeitoPedaco") :: RemoteEvent
 
 efeitoTiro.OnClientEvent:Connect(function(raiz: BasePart?, fim: Vector3, id: string, acertou: boolean)
 	local classe = Regras.porId(Classes, id)
@@ -163,5 +164,11 @@ end)
 efeitoBatalha.OnClientEvent:Connect(function(dados: any)
 	if dados.caiu and dados.autor == Players.LocalPlayer then
 		mostrarPontos(dados.ponto, dados.pontos)
+	end
+end)
+
+efeitoPedaco.OnClientEvent:Connect(function(ponto: Vector3, jogador: Player?, pontos: number)
+	if jogador == Players.LocalPlayer then
+		mostrarPontos(ponto, pontos)
 	end
 end)

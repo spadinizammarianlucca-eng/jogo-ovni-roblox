@@ -9,6 +9,7 @@ local ConfigBatalha = require(ReplicatedStorage.Shared.Config.Batalha)
 local Equipes = require(ReplicatedStorage.Shared.Config.Equipes)
 local Naves = require(script.Parent.Naves)
 local Regras = require(ReplicatedStorage.Shared.Batalha.Regras)
+local Tecnologia = require(script.Parent.Tecnologia)
 local Vida = require(script.Parent.Parent.Ovni.Vida)
 
 assert(Regras.validar(ConfigBatalha))
@@ -22,6 +23,7 @@ efeito.Parent = ReplicatedStorage
 local pontos: { [string]: number } = {}
 local placar: Instance? = nil
 local aberto = false
+local avisarQueda: ((nave: Naves.Nave) -> ())? = nil
 
 local function zerar(jogador: Player)
 	jogador:SetAttribute("Pontos", 0)
@@ -69,22 +71,30 @@ function Combate.somarEquipe(equipe: any, valor: number)
 	end
 end
 
--- Pontos por derrubar alguma coisa. Contam para a equipe e, se foi um jogador, para ele também.
-function Combate.premiar(autor: Naves.Autor, valor: number)
+-- Quem quer saber quando uma nave cai (ver Pedacos).
+function Combate.aoCair(fn: (nave: Naves.Nave) -> ())
+	avisarQueda = fn
+end
+
+-- Pontos para a equipe e, se foi um jogador, para ele também. derrubou: conta no "destruiu" do placar.
+function Combate.premiar(autor: Naves.Autor, valor: number, derrubou: boolean)
 	Combate.somarEquipe(autor.equipe, valor)
 	local jogador = autor.jogador
 	if jogador and jogador.Parent then
 		jogador:SetAttribute("Pontos", ((jogador:GetAttribute("Pontos") or 0) :: number) + valor)
-		jogador:SetAttribute("Predios", ((jogador:GetAttribute("Predios") or 0) :: number) + 1)
+		if derrubou then
+			jogador:SetAttribute("Predios", ((jogador:GetAttribute("Predios") or 0) :: number) + 1)
+		end
 	end
 end
 
--- As naves do computador tiram só uma parte do dano normal.
+-- Quanto do dano normal vale: a tecnologia capturada aumenta, e as naves do computador tiram só uma parte.
 function Combate.forca(autor: Naves.Autor, emNave: boolean): number
+	local tecnologia = Tecnologia.dano(autor.equipe)
 	if autor.jogador then
-		return 1
+		return tecnologia
 	end
-	return if emNave then ConfigBatalha.robo.dano else ConfigBatalha.robo.danoPredio
+	return tecnologia * if emNave then ConfigBatalha.robo.dano else ConfigBatalha.robo.danoPredio
 end
 
 function Combate.ferir(alvo: Naves.Nave, dano: number, autor: Naves.Autor, ponto: Vector3)
@@ -98,7 +108,10 @@ function Combate.ferir(alvo: Naves.Nave, dano: number, autor: Naves.Autor, ponto
 	local valor = 0
 	if caiu then
 		valor = Regras.pontosDaNave(ConfigBatalha, alvo.humanoide.MaxHealth)
-		Combate.premiar(autor, valor)
+		Combate.premiar(autor, valor, true)
+		if avisarQueda then
+			avisarQueda(alvo)
+		end
 	end
 	efeito:FireAllClients({
 		autor = autor.jogador,

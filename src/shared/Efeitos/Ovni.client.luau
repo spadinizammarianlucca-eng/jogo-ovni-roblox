@@ -2,11 +2,13 @@
 -- Luz, propulsor, fumaça e faíscas dos OVNIs (M13). Só enfeite, no computador de cada jogador.
 
 local Players = game:GetService("Players")
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local RunService = game:GetService("RunService")
 
 local Shared = script.Parent.Parent
 local Classes = require(Shared.Config.Classes)
 local Config = require(Shared.Config.Visual).ovni
+local Equipes = require(Shared.Config.Equipes)
 local Naves = require(script.Parent.Naves)
 local Pecas = require(script.Parent.Pecas)
 local Regras = require(Shared.Classes.Regras)
@@ -14,6 +16,11 @@ local RegrasDefesa = require(Shared.Defesa.Regras)
 
 local FUMACA = "rbxasset://textures/particles/smoke_main.dds"
 local FAISCA = "rbxasset://textures/particles/sparkles_main.dds"
+
+-- Partículas por segundo.
+local PROPULSOR = 24
+
+local rodada = ReplicatedStorage:WaitForChild("Rodada")
 
 type Enfeite = {
 	parte: Part,
@@ -52,7 +59,7 @@ local function criar(classe: any): Enfeite
 	propulsor.Name = "Propulsor"
 	propulsor.Texture = FUMACA
 	propulsor.EmissionDirection = Enum.NormalId.Bottom
-	propulsor.Rate = 24
+	propulsor.Rate = PROPULSOR
 	propulsor.Lifetime = NumberRange.new(0.25, 0.45)
 	propulsor.Speed = NumberRange.new(14, 20)
 	propulsor.Size = encolher(2.6, 0.4)
@@ -112,6 +119,7 @@ end
 
 RunService.RenderStepped:Connect(function()
 	local agora = time()
+	local tecnologia = (rodada:GetAttribute("Tecnologia") or 0) :: number
 	local vistas: { [BasePart]: boolean } = {}
 	for _, nave in Naves.todas() do
 		local raiz, humanoide = nave.raiz, nave.humanoide
@@ -137,6 +145,9 @@ RunService.RenderStepped:Connect(function()
 		-- Muito estragado, a luz falha.
 		enfeite.luz.Brightness = Config.luzForca * (1 - estrago * 0.6 * math.abs(math.sin(agora * 17)))
 		enfeite.propulsor.Enabled = aparece
+		-- A tecnologia capturada deixa o propulsor da Terra mais forte (M22).
+		local captura = Regras.equipeDe(Equipes, classe).capturaPedacos
+		enfeite.propulsor.Rate = PROPULSOR * (1 + if captura then tecnologia else 0)
 		enfeite.fumaca.Enabled = aparece and estrago > 0
 		enfeite.fumaca.Rate = 4 + 10 * estrago
 		enfeite.faiscas.Enabled = aparece and estrago > 0

@@ -1,15 +1,21 @@
 # Estado do projeto
 
 ## Agora
-- **Missão atual:** M21 — A batalha entre as equipes (#50)
-- **Branch:** `m21-batalha`
+- **Missão atual:** M22 — Tecnologia capturada (#52)
+- **Branch:** `m22-tecnologia-capturada`
 - **Situação:** pronta e testada no Studio; PR aberto
-- **Próxima missão:** tecnologia capturada
-- **Bloqueios:** aprovação do PO (PR da M21 e números da batalha)
+- **Próxima missão:** missões, compra e desbloqueio de naves
+- **Bloqueios:** aprovação do PO (PR da M22 e números da tecnologia)
 - **Decisões pendentes:** PR #13
 
 ## Checkpoints
 <!-- Mais recente no topo. Formato: data — missão — o que mudou — testado/não testado — próximo passo -->
+
+### 2026-12-24 — M22 pronta para aprovação
+- M21 aprovada e juntada (PR #51), com os números da batalha.
+- Invasores derrubados soltam pedaços; a União da Terra pega e sobe de nível, com tiros e vida mais fortes. Barra e avisos para as duas equipes.
+- **Testado / não testado:** ver docs/missoes/M22-tecnologia-capturada.md.
+- **Próximo passo:** PO jogar e aprovar o PR.
 
 ### 2026-12-24 — M21 pronta para aprovação
 - M20 aprovada e juntada (PR #49), com os números das 6 naves.

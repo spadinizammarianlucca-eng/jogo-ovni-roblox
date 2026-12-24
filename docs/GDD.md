@@ -89,7 +89,7 @@ Números da União da Terra (aprovados pelo PO):
 | Comandante | 50 | 270 | 45 | Bomba, raio 65 | 11 s |
 
 ## Batalha entre as equipes (M21)
-Números em `src/shared/Config/Batalha.luau` *(aguardam a aprovação do PO)*.
+Números em `src/shared/Config/Batalha.luau` (aprovados pelo PO).
 
 - Tiros, lasers e bombas de uma equipe machucam as naves da outra, nunca as da própria equipe. O servidor decide.
 - Com uma nave inimiga perto do círculo, o tiro vai para ela. O laser persegue a nave, até ela explodir ou ficar invisível.
@@ -110,6 +110,23 @@ Números em `src/shared/Config/Batalha.luau` *(aguardam a aprovação do PO)*.
 - Pelo menos metade dos invasores ataca a cidade.
 
 **Marcas:** uma seta com a barra de vida em cima dos inimigos e um ponto em cima dos amigos, na cor da equipe. Nave invisível não tem marca.
+
+## Tecnologia capturada (M22)
+Ideia do PO. Números em `src/shared/Config/Tecnologia.luau` *(aguardam a aprovação do PO)*.
+
+- Cada invasor derrubado solta 3 pedaços, que somem em 20 segundos (piscam nos últimos 5).
+- As naves da União da Terra pegam chegando a 16 studs. Nos primeiros 4 segundos, só os jogadores podem pegar; depois, as naves do computador também, e uma por vez vai buscar.
+- Cada pedaço vale 5 pontos para a equipe e para o jogador que pegou, e enche a barra de tecnologia, que as duas equipes veem.
+
+| Nível | Pedaços na rodada | Dano dos tiros e poderes | Vida máxima |
+|---|---|---|---|
+| 1 | 6 | +15% | +15% |
+| 2 | 16 | +30% | +30% |
+| 3 | 30 | +45% | +45% |
+
+- Vale para todas as naves da Terra, na hora. As torres não mudam. O limite de meia vida por poder continua valendo.
+- O propulsor das naves da Terra fica mais forte a cada nível.
+- Na rodada seguinte, a tecnologia volta do zero. O servidor decide tudo.
 
 ## Cidade: Nova York (M01, M12)
 Gerada por código (D-002, aprovada) a partir de `src/shared/Config/Cidade.luau`. Valores atuais:

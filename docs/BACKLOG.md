@@ -30,9 +30,10 @@ Toda linha aqui tem (ou terá) uma issue. Prioridade definida pelo PO com o PM.
 | 18 | M18 — OVNIs sem listra mais detalhados | #44 | Concluída (PR #45) |
 | 19 | M19 — OVNIs com listras mais detalhados | #46 | Concluída (PR #47) |
 | 20 | M20 — Duas equipes | #48 | Concluída (PR #49) |
-| 21 | M21 — A batalha entre as equipes | #50 | Em andamento |
+| 21 | M21 — A batalha entre as equipes | #50 | Concluída (PR #51) |
+| 22 | M22 — Tecnologia capturada | #52 | Em andamento |
 
-Depois da M21, na ordem combinada com o PO (a issue é criada quando a missão começar): tecnologia capturada; missões, compra e desbloqueio de naves; outros cenários.
+Depois da M22, na ordem combinada com o PO (a issue é criada quando a missão começar): missões, compra e desbloqueio de naves; outros cenários.
 
 ## Defeitos abertos
 | Defeito | Issue | Status |
@@ -43,7 +44,6 @@ Depois da M21, na ordem combinada com o PO (a issue é criada quando a missão c
 Nenhuma. A D-004 (#32) foi aprovada em 2026-12-24.
 
 ## Ideias (sem issue ainda)
-- **Tecnologia capturada (pedido do PO, 2026-12-24):** quando um OVNI explode, a União da Terra pega partes dele e fica melhor, com mais tecnologia; a luta fica cada vez mais difícil para os invasores
 - **Desbloquear OVNIs (pedido do PO, 2026-12-24):** só o primeiro OVNI sem listra começa liberado; os outros exigem cumprir missões e desafios e depois comprar. Os 26 OVNIs atuais são comprados com pontos ganhos jogando (decisão do PO)
 - **Como conseguir um OVNI exclusivo:** falta o PO decidir (Robux ou outro jeito). Na M17 eles estão liberados para todos
 - Janelas e colunas dos prédios em imagem, para o jogo ficar mais leve (ver M16)
