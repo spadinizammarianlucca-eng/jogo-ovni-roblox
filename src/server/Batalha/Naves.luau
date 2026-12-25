@@ -19,12 +19,18 @@ export type Nave = {
 	jogador: Player?,
 	-- Parte do dano normal que ela tira; só as navezinhas do cargueiro têm (M23).
 	forca: number?,
+	-- Só a nave-mãe gigante tem (M24): o tamanho do alvo e quantos pontos vale.
+	raio: number?,
+	pontos: number?,
 }
 
 -- Quem fez um tiro. Fica guardado no projétil: a nave pode explodir ou mudar de equipe antes de ele chegar.
 export type Autor = { equipe: any, jogador: Player?, forca: number? }
 
 local Naves = {}
+
+-- A nave-mãe que pode ser destruída agora (ver Batalha/NavesMae). Só os tiros e os poderes a enxergam.
+Naves.gigante = nil :: Nave?
 
 -- Naves do computador. O cliente também procura esta pasta (ver Shared/Efeitos/Naves).
 local pasta = Instance.new("Folder")
@@ -68,6 +74,16 @@ function Naves.inimigas(equipe: any): { Nave }
 		if nave.equipe ~= equipe then
 			table.insert(lista, nave)
 		end
+	end
+	return lista
+end
+
+-- Tudo o que um tiro desta equipe pode acertar.
+function Naves.alvos(equipe: any): { Nave }
+	local lista = Naves.inimigas(equipe)
+	local gigante = Naves.gigante
+	if gigante and gigante.equipe ~= equipe and gigante.humanoide.Health > 0 then
+		table.insert(lista, gigante)
 	end
 	return lista
 end

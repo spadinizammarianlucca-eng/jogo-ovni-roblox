@@ -107,9 +107,9 @@ function Combate.ferir(alvo: Naves.Nave, dano: number, autor: Naves.Autor, ponto
 	end
 	local valor = 0
 	if caiu then
-		valor = Regras.pontosDaNave(ConfigBatalha, alvo.humanoide.MaxHealth)
+		valor = alvo.pontos or Regras.pontosDaNave(ConfigBatalha, alvo.humanoide.MaxHealth)
 		Combate.premiar(autor, valor, true)
-		if avisarQueda then
+		if avisarQueda and not alvo.raio then
 			avisarQueda(alvo)
 		end
 	end
@@ -136,19 +136,13 @@ function Combate.noCaminho(
 	if alcance < 1e-4 then
 		return nil, origem
 	end
-	local centros = {}
+	local centros, raios = {}, {}
 	for n, nave in naves do
 		centros[n] = tabela(nave.raiz.Position)
+		raios[n] = nave.raio or raio or ConfigBatalha.raioNave
 	end
 	local direcao = caminho / alcance
-	local n, distancia = Regras.primeiraNoCaminho(
-		tabela(origem),
-		tabela(direcao),
-		alcance,
-		centros,
-		raio or ConfigBatalha.raioNave,
-		ajuda
-	)
+	local n, distancia = Regras.primeiraNoCaminho(tabela(origem), tabela(direcao), alcance, centros, raios, ajuda)
 	if not n then
 		return nil, origem
 	end

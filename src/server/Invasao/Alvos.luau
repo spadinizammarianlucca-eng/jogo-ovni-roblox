@@ -112,6 +112,25 @@ function Alvos.acertar(autor: Naves.Autor, alvos: { BasePart }, dano: number, po
 	end
 end
 
+-- Derruba na hora, sem dar pontos: foi o destroço da nave-mãe que caiu em cima (M24).
+function Alvos.derrubar(alvos: { BasePart }, ponto: Vector3)
+	local caidos = {}
+	for _, predio in alvos do
+		if not Alvos.dePe(predio) then
+			continue
+		end
+		if predio:GetAttribute("Tipo") ~= "Torre" then
+			restantes -= 1
+		end
+		predio:SetAttribute("Vida", 0)
+		mudarEstado(predio, false)
+		table.insert(caidos, { alvo = predio, vida = 0, vidaMax = 1, caiu = true, pontos = 0 })
+	end
+	if #caidos > 0 then
+		efeito:FireAllClients(nil, ponto, caidos)
+	end
+end
+
 function Alvos.restantes(): number
 	return restantes
 end

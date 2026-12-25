@@ -2,13 +2,12 @@
 -- Desenha o cargueiro dos invasores (M23): warp, lasers contínuos e portões. Não muda nada no jogo de verdade.
 -- Tudo sai dos atributos da pasta Rodada (ver server/Batalha/Cargueiro), então quem entra no meio também vê.
 
-local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local RunService = game:GetService("RunService")
 
 local Shared = script.Parent.Parent
 local Config = require(Shared.Config.Cargueiro)
-local Estilo = require(Shared.Interface.Estilo)
+local Gigante = require(script.Parent.Gigante)
 local Pecas = require(script.Parent.Pecas)
 local Regras = require(Shared.Batalha.Cargueiro)
 
@@ -28,44 +27,7 @@ local lasers: { Laser } = {}
 local esticado = 1
 local ultimaFase = ""
 
--- Uma placa que diz onde ele está, mesmo quando o jogador olha para o outro lado.
-local tela = Instance.new("ScreenGui")
-tela.Name = "MarcaCargueiro"
-tela.ResetOnSpawn = false
-tela.IgnoreGuiInset = true
-tela.DisplayOrder = -1
-tela.Enabled = false
-local placa = Estilo.texto("Placa", "", 20)
-placa.AnchorPoint = Vector2.new(0.5, 0.5)
-placa.Size = UDim2.fromOffset(180, 26)
-placa.TextColor3 = LARANJA
-placa.TextStrokeTransparency = 0.3
-placa.Parent = tela
-tela.Parent = Players.LocalPlayer:WaitForChild("PlayerGui")
-
-local function mostrarPlaca(ponto: Vector3)
-	local camera = workspace.CurrentCamera
-	if not camera then
-		return
-	end
-	local tamanho = camera.ViewportSize
-	local lugar, naTela = camera:WorldToViewportPoint(ponto)
-	if naTela and lugar.Y > 200 then
-		placa.Text = "▼ CARGUEIRO"
-		placa.Position = UDim2.fromOffset(lugar.X, lugar.Y)
-		return
-	end
-	-- Fora da tela: fica na borda, do lado para onde é preciso virar.
-	local relativo = camera.CFrame:PointToObjectSpace(ponto)
-	if naTela or (relativo.Z < 0 and math.abs(relativo.X) < -relativo.Z * 0.6) then
-		placa.Text = "▲ CARGUEIRO"
-		placa.Position = UDim2.fromOffset(math.clamp(lugar.X, 110, tamanho.X - 110), 240)
-	else
-		local direita = relativo.X > 0
-		placa.Text = if direita then "CARGUEIRO ▶" else "◀ CARGUEIRO"
-		placa.Position = UDim2.fromOffset(if direita then tamanho.X - 110 else 110, tamanho.Y * 0.4)
-	end
-end
+local placa = Gigante.placa("MarcaCargueiro", LARANJA)
 
 local function juntar(parte: BasePart, tamanho: Vector3, lugar: CFrame, porta: number?)
 	parte.Size = tamanho
@@ -82,16 +44,12 @@ local function bloco(tamanho: Vector3, lugar: CFrame, cor: Color3, gasto: string
 end
 
 local function montar(): boolean
-	local modelos = ReplicatedStorage:FindFirstChild("Ovnis")
-	local modelo = modelos and modelos:FindFirstChild(Config.classe)
-	if not modelo then
+	local partes = Gigante.montar(Config.classe, E)
+	if not partes then
 		return false
 	end
-	for _, original in modelo:GetChildren() do
-		if original:IsA("BasePart") then
-			local lugar = original.CFrame
-			juntar(original:Clone(), original.Size * E, lugar.Rotation + lugar.Position * E)
-		end
+	for _, peca in partes do
+		table.insert(pecas, peca)
 	end
 	for _, medida in Config.portoes do
 		local x, y, z = medida[1], medida[2], medida[3]
@@ -127,7 +85,7 @@ local function desmontar()
 	table.clear(pecas)
 	table.clear(lasers)
 	esticado = 1
-	tela.Enabled = false
+	placa.esconder()
 end
 
 local ESCONDIDO = CFrame.new(0, -5000, 0)
@@ -220,8 +178,11 @@ RunService.RenderStepped:Connect(function(dt)
 		end
 		peca.parte.CFrame = centro * onde
 	end
-	tela.Enabled = agoraFase ~= "Partindo"
-	mostrarPlaca((centro * CFrame.new(0, 9 * E, 0)).Position)
+	if agoraFase == "Partindo" then
+		placa.esconder()
+	else
+		placa.mostrar("CARGUEIRO", (centro * CFrame.new(0, 9 * E, 0)).Position)
+	end
 	for n, laser in lasers do
 		desenharLaser(n, laser, centro, agoraFase, t, dt)
 	end

@@ -1,15 +1,27 @@
 # Estado do projeto
 
 ## Agora
-- **Missão atual:** M23 — O cargueiro dos invasores (#54)
-- **Branch:** `m23-cargueiro`
-- **Situação:** pronta e testada no Studio; PR aberto
-- **Próxima missão:** M24 — A batalha das naves-mãe
-- **Bloqueios:** aprovação do PO (PR da M23 e números do cargueiro)
+- **Missão atual:** M24 — A batalha das naves-mãe (#56)
+- **Branch:** `m24-naves-mae`
+- **Situação:** pronta e testada no Studio; PR #57 aguardando a aprovação do PO
+- **Próxima missão:** missões, compra e desbloqueio de naves
+- **Bloqueios:** nenhum
 - **Decisões pendentes:** PR #13
 
 ## Checkpoints
 <!-- Mais recente no topo. Formato: data — missão — o que mudou — testado/não testado — próximo passo -->
+
+### 2026-12-24 — M24 pronta para aprovação
+- As 3 malhas do Encouraçado foram enviadas com a permissão do PO e estão no jogo.
+- **Testado / não testado:** ver docs/missoes/M24-naves-mae.md.
+- **Próximo passo:** PO jogar e aprovar o PR.
+
+### 2026-12-24 — M24: a batalha funciona
+- M23 aprovada e juntada (PR #55), com os números do cargueiro.
+- As duas naves-mãe, escudo, evacuação, laser gigante, queda e destroço, para os dois lados. Dá para salvar a nave-mãe.
+- Nave nova desenhada no Blender: o Encouraçado, da Terra.
+- **Testado / não testado:** ver docs/missoes/M24-naves-mae.md. Um teste do Lune falha até o modelo ser enviado.
+- **Próximo passo:** PO permitir o envio do modelo; testar com ele e abrir o PR.
 
 ### 2026-12-24 — M23 pronta para aprovação
 - M22 aprovada e juntada (PR #53), com os números da tecnologia.
