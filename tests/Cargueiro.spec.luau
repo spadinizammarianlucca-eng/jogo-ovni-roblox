@@ -38,11 +38,23 @@ return function(esperar)
 	casos["cargueiro: só vem com os invasores perdendo e com tempo"] = function()
 		local passou, falta = Config.esperaInicial, Regras.duracao(Config) + Config.sobraDepois
 		esperar(passou + falta <= ConfigInvasao.duracaoRodada, "cabe numa rodada")
-		esperar(Regras.deveVir(Config, Config.diferenca, passou, falta), "perdendo e com tempo")
-		esperar(not Regras.deveVir(Config, Config.diferenca - 1, passou, falta), "quase empatado")
-		esperar(not Regras.deveVir(Config, -500, passou, falta), "ganhando")
-		esperar(not Regras.deveVir(Config, 500, passou - 1, falta), "cedo demais")
-		esperar(not Regras.deveVir(Config, 500, passou, falta - 1), "tarde demais")
+		esperar(Regras.deveVir(Config, Config.diferenca, passou, falta, 0, 0), "perdendo e com tempo")
+		esperar(not Regras.deveVir(Config, Config.diferenca - 1, passou, falta, 0, 0), "quase empatado")
+		esperar(not Regras.deveVir(Config, -500, passou, falta, 0, 0), "ganhando")
+		esperar(not Regras.deveVir(Config, 500, passou - 1, falta, 0, 0), "cedo demais")
+		esperar(not Regras.deveVir(Config, 500, passou, falta - 1, 0, 0), "tarde demais")
+	end
+
+	casos["cargueiro: volta depois do descanso, até o limite da rodada"] = function()
+		local dura, descanso = Regras.duracao(Config), Config.intervalo
+		local todas = Config.vezes * dura + (Config.vezes - 1) * descanso
+		esperar(
+			Config.esperaInicial + todas + Config.sobraDepois <= ConfigInvasao.duracaoRodada,
+			"todas as vezes cabem numa rodada"
+		)
+		esperar(Regras.deveVir(Config, 500, 90, 90, 1, descanso), "descansou")
+		esperar(not Regras.deveVir(Config, 500, 90, 90, 1, descanso - 1), "ainda descansando")
+		esperar(not Regras.deveVir(Config, 500, 90, 90, Config.vezes, 999), "já veio todas as vezes")
 	end
 
 	casos["cargueiro: passa pelas fases em ordem e vai embora"] = function()

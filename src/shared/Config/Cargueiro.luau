@@ -5,9 +5,11 @@ return {
 	classe = "Cargueiro", -- o modelo 3D usado
 	escala = 8, -- quantas vezes maior que o OVNI Cargueiro
 
-	-- Quando vem: no máximo uma vez por rodada.
-	diferenca = 60, -- pontos que os invasores precisam estar atrás
-	esperaInicial = 40, -- segundos de rodada antes de ele poder vir
+	-- Quando vem
+	diferenca = 25, -- pontos que os invasores precisam estar atrás
+	esperaInicial = 20, -- segundos de rodada antes de ele poder vir
+	vezes = 2, -- no máximo, por rodada
+	intervalo = 30, -- segundos entre ele ir embora e poder voltar
 	sobraDepois = 15, -- e só se ainda der tempo de ir embora e sobrar isto
 
 	-- Onde fica parado, virado para o centro da cidade.

@@ -1,15 +1,21 @@
 # Estado do projeto
 
 ## Agora
-- **Missão atual:** M24 — A batalha das naves-mãe (#56)
-- **Branch:** `m24-naves-mae`
-- **Situação:** pronta e testada no Studio; PR #57 aguardando a aprovação do PO
-- **Próxima missão:** missões, compra e desbloqueio de naves
+- **Missão atual:** M25 — Naves gigantes mais vezes (#58)
+- **Branch:** `m25-naves-gigantes-mais-vezes`
+- **Situação:** pronta e testada no Studio; PR #59 aguardando a aprovação do PO
+- **Próxima missão:** M26 — missões, compra e desbloqueio de naves (proposta de preços feita ao PO)
 - **Bloqueios:** nenhum
 - **Decisões pendentes:** PR #13
 
 ## Checkpoints
 <!-- Mais recente no topo. Formato: data — missão — o que mudou — testado/não testado — próximo passo -->
+
+### 2026-12-25 — M25 pronta para aprovação
+- M24 aprovada e juntada (PR #57), com os números das naves-mãe.
+- Pedido do PO: o cargueiro e as naves-mãe vêm mais cedo e com menos diferença de pontos, e o cargueiro pode vir 2 vezes por rodada.
+- **Testado / não testado:** ver docs/missoes/M25-naves-gigantes-mais-vezes.md.
+- **Próximo passo:** PO jogar e aprovar o PR.
 
 ### 2026-12-24 — M24 pronta para aprovação
 - As 3 malhas do Encouraçado foram enviadas com a permissão do PO e estão no jogo.

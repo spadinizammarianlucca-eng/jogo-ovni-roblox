@@ -29,8 +29,8 @@ return {
 
 	-- Quando vem: no máximo uma vez por rodada, e nunca junto com o cargueiro.
 	-- Os invasores precisam estar bem atrás, porque o cargueiro já ajuda quando é pouco.
-	diferenca = { Terra = 60, Invasores = 150 },
-	esperaInicial = 40, -- segundos de rodada antes de poder vir
+	diferenca = { Terra = 30, Invasores = 80 },
+	esperaInicial = 20, -- segundos de rodada antes de poder vir
 	sobraDepois = 10, -- e só se der tempo de terminar e sobrar isto
 
 	altura = 330,

@@ -42,7 +42,8 @@ soCidade.FilterType = Enum.RaycastFilterType.Include
 
 local comecou, termina = 0, 0
 local jogando = false
-local jaVeio = false
+-- Quantas vezes já veio nesta rodada, e quando foi embora.
+local vieram, foiEm = 0, 0
 -- Quando ele apareceu, ou nil.
 local desde: number? = nil
 local lugar = CFrame.identity
@@ -70,7 +71,7 @@ local function sumir()
 end
 
 local function aparecer(agora: number)
-	jaVeio = true
+	vieram += 1
 	desde = agora
 	danoEm, avisoEm, soltas = 0, 0, 0
 	local angulo = sorte:NextNumber(0, 2 * math.pi)
@@ -195,13 +196,14 @@ function Cargueiro.iniciar(cidade: Instance, pasta: Instance)
 			-- Nunca no meio da batalha das naves-mãe (M24); com o destroço no chão, pode.
 			local mae = estado:GetAttribute("MaeFase")
 			local livre = mae == "" or mae == "Destroco"
-			if livre and not jaVeio and Regras.deveVir(Config, atras, agora - comecou, termina - agora) then
+			if livre and Regras.deveVir(Config, atras, agora - comecou, termina - agora, vieram, agora - foiEm) then
 				aparecer(agora)
 			end
 			return
 		end
 		local fase, t = Regras.fase(Config, agora - desde)
 		if not fase then
+			foiEm = agora
 			sumir()
 			return
 		end
@@ -219,7 +221,7 @@ end
 
 function Cargueiro.comecar(agora: number, fim: number)
 	comecou, termina = agora, fim
-	jogando, jaVeio = true, false
+	jogando, vieram = true, 0
 	sumir()
 end
 

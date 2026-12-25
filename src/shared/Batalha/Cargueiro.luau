@@ -53,9 +53,19 @@ function Cargueiro.validar(config: any): (boolean, string?)
 end
 
 -- atras: quantos pontos a equipe está atrás. passou e falta: segundos de rodada.
-function Cargueiro.deveVir(config: any, atras: number, passou: number, falta: number): boolean
+-- vieram: quantas vezes já veio nesta rodada. descanso: segundos desde que foi embora.
+function Cargueiro.deveVir(
+	config: any,
+	atras: number,
+	passou: number,
+	falta: number,
+	vieram: number,
+	descanso: number
+): boolean
 	return atras >= config.diferenca
 		and passou >= config.esperaInicial
+		and vieram < config.vezes
+		and (vieram == 0 or descanso >= config.intervalo)
 		and falta >= Cargueiro.duracao(config) + config.sobraDepois
 end
 
