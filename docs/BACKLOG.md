@@ -34,9 +34,10 @@ Toda linha aqui tem (ou terá) uma issue. Prioridade definida pelo PO com o PM.
 | 22 | M22 — Tecnologia capturada | #52 | Concluída (PR #53) |
 | 23 | M23 — O cargueiro dos invasores | #54 | Concluída (PR #55) |
 | 24 | M24 — A batalha das naves-mãe | #56 | Concluída (PR #57) |
-| 25 | M25 — Naves gigantes mais vezes | #58 | Em andamento |
+| 25 | M25 — Naves gigantes mais vezes | #58 | Concluída (PR #59) |
+| 26 | M26 — Cargueiro a cada 55 segundos | #60 | Em andamento |
 
-Depois da M25, na ordem combinada com o PO (a issue é criada quando a missão começar): missões, compra e desbloqueio de naves; outros cenários.
+Depois da M26, na ordem combinada com o PO (a issue é criada quando a missão começar): missões, compra e desbloqueio de naves; outros cenários.
 
 ## Defeitos abertos
 | Defeito | Issue | Status |

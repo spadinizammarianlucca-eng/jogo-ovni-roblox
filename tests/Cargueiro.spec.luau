@@ -35,26 +35,39 @@ return function(esperar)
 		end
 	end
 
-	casos["cargueiro: só vem com os invasores perdendo e com tempo"] = function()
+	casos["cargueiro: vem pelo relógio, e só com tempo de ir embora"] = function()
 		local passou, falta = Config.esperaInicial, Regras.duracao(Config) + Config.sobraDepois
-		esperar(passou + falta <= ConfigInvasao.duracaoRodada, "cabe numa rodada")
-		esperar(Regras.deveVir(Config, Config.diferenca, passou, falta, 0, 0), "perdendo e com tempo")
-		esperar(not Regras.deveVir(Config, Config.diferenca - 1, passou, falta, 0, 0), "quase empatado")
-		esperar(not Regras.deveVir(Config, -500, passou, falta, 0, 0), "ganhando")
-		esperar(not Regras.deveVir(Config, 500, passou - 1, falta, 0, 0), "cedo demais")
-		esperar(not Regras.deveVir(Config, 500, passou, falta - 1, 0, 0), "tarde demais")
+		esperar(Regras.deveVir(Config, passou, falta, 0), "na hora e com tempo")
+		esperar(not Regras.deveVir(Config, passou - 1, falta, 0), "cedo demais")
+		esperar(not Regras.deveVir(Config, passou, falta - 1, 0), "tarde demais")
+		local colado = table.clone(Config) :: any
+		colado.intervalo = Regras.duracao(Config)
+		esperar(not Regras.validar(colado), "voltaria antes de ir embora")
 	end
 
-	casos["cargueiro: volta depois do descanso, até o limite da rodada"] = function()
-		local dura, descanso = Regras.duracao(Config), Config.intervalo
-		local todas = Config.vezes * dura + (Config.vezes - 1) * descanso
-		esperar(
-			Config.esperaInicial + todas + Config.sobraDepois <= ConfigInvasao.duracaoRodada,
-			"todas as vezes cabem numa rodada"
-		)
-		esperar(Regras.deveVir(Config, 500, 90, 90, 1, descanso), "descansou")
-		esperar(not Regras.deveVir(Config, 500, 90, 90, 1, descanso - 1), "ainda descansando")
-		esperar(not Regras.deveVir(Config, 500, 90, 90, Config.vezes, 999), "já veio todas as vezes")
+	-- Passa uma rodada inteira, segundo a segundo. De ocupadoDe a ocupadoAte, as naves-mãe estão lutando.
+	local function chegadas(ocupadoDe: number, ocupadoAte: number): { number }
+		local vezes, livreEm = {}, 0
+		for passou = 0, ConfigInvasao.duracaoRodada do
+			local livre = passou >= livreEm and not (passou >= ocupadoDe and passou < ocupadoAte)
+			if livre and Regras.deveVir(Config, passou, ConfigInvasao.duracaoRodada - passou, #vezes) then
+				table.insert(vezes, passou)
+				livreEm = passou + Regras.duracao(Config)
+			end
+		end
+		return vezes
+	end
+
+	casos["cargueiro: vem a cada 55 segundos, 3 vezes por rodada"] = function()
+		local vezes = chegadas(0, 0)
+		esperar(#vezes == 3, `veio {#vezes} vezes`)
+		esperar(vezes[2] - vezes[1] == 55 and vezes[3] - vezes[2] == 55, "a cada 55 segundos")
+	end
+
+	casos["cargueiro: espera as naves-mãe, e a vez seguinte não atrasa"] = function()
+		local normal, vezes = chegadas(0, 0), chegadas(52, 94)
+		esperar(vezes[2] == 94, "veio logo que elas terminaram")
+		esperar(vezes[3] == normal[3], "a terceira veio na hora de sempre")
 	end
 
 	casos["cargueiro: passa pelas fases em ordem e vai embora"] = function()

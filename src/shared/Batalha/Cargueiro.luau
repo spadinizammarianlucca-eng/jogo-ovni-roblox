@@ -45,6 +45,9 @@ function Cargueiro.validar(config: any): (boolean, string?)
 	if config.carregar >= Cargueiro.segundosDa(config, "Canhoes") then
 		return false, "carregar demora mais que a fase dos canhões"
 	end
+	if config.intervalo <= Cargueiro.duracao(config) then
+		return false, "o cargueiro voltaria antes de ir embora"
+	end
 	local saida = config.abrir * 2 + config.enxame.intervalo * (config.enxame.quantidade - 1)
 	if saida > Cargueiro.segundosDa(config, "Portoes") then
 		return false, "o enxame não consegue sair antes de o portão fechar"
@@ -52,20 +55,10 @@ function Cargueiro.validar(config: any): (boolean, string?)
 	return true, nil
 end
 
--- atras: quantos pontos a equipe está atrás. passou e falta: segundos de rodada.
--- vieram: quantas vezes já veio nesta rodada. descanso: segundos desde que foi embora.
-function Cargueiro.deveVir(
-	config: any,
-	atras: number,
-	passou: number,
-	falta: number,
-	vieram: number,
-	descanso: number
-): boolean
-	return atras >= config.diferenca
-		and passou >= config.esperaInicial
-		and vieram < config.vezes
-		and (vieram == 0 or descanso >= config.intervalo)
+-- passou e falta: segundos de rodada. vieram: quantas vezes já veio nesta rodada.
+-- As horas são fixas: se ele atrasar esperando as naves-mãe, a vez seguinte não atrasa.
+function Cargueiro.deveVir(config: any, passou: number, falta: number, vieram: number): boolean
+	return passou >= config.esperaInicial + vieram * config.intervalo
 		and falta >= Cargueiro.duracao(config) + config.sobraDepois
 end
 

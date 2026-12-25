@@ -1,15 +1,21 @@
 # Estado do projeto
 
 ## Agora
-- **Missão atual:** M25 — Naves gigantes mais vezes (#58)
-- **Branch:** `m25-naves-gigantes-mais-vezes`
-- **Situação:** pronta e testada no Studio; PR #59 aguardando a aprovação do PO
-- **Próxima missão:** M26 — missões, compra e desbloqueio de naves (proposta de preços feita ao PO)
+- **Missão atual:** M26 — Cargueiro a cada 55 segundos (#60)
+- **Branch:** `m26-cargueiro-a-cada-55-segundos`
+- **Situação:** pronta e testada no Studio; PR #61 aguardando a aprovação do PO
+- **Próxima missão:** M27 — missões, compra e desbloqueio de naves (proposta de preços feita ao PO)
 - **Bloqueios:** nenhum
 - **Decisões pendentes:** PR #13
 
 ## Checkpoints
 <!-- Mais recente no topo. Formato: data — missão — o que mudou — testado/não testado — próximo passo -->
+
+### 2026-12-25 — M26 pronta para aprovação
+- M25 aprovada e juntada (PR #59).
+- O PO quase não via o cargueiro: ele só vinha com os invasores perdendo. Agora vem pelo relógio, a cada 55 segundos.
+- **Testado / não testado:** ver docs/missoes/M26-cargueiro-a-cada-55-segundos.md.
+- **Próximo passo:** PO jogar e aprovar o PR.
 
 ### 2026-12-25 — M25 pronta para aprovação
 - M24 aprovada e juntada (PR #57), com os números das naves-mãe.

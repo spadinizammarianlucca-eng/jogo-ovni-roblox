@@ -3,7 +3,7 @@
 - **Issue:** #58
 - **Branch:** `m25-naves-gigantes-mais-vezes`
 - **PR:** #59 (`Closes #58`)
-- **Status:** Pronta, aguardando a aprovação do PO
+- **Status:** Concluída (aprovada e juntada em 2026-12-25)
 
 ## Resultado
 Pedido do PO: ver o cargueiro e a nave gigante da União da Terra com mais frequência.
@@ -31,4 +31,4 @@ No Roblox Studio (Windows), pelo Claude via MCP, com 1 jogador na União da Terr
 - Mais de um jogador de verdade, celular, controle e jogo publicado.
 
 ## Pendências
-- PO jogar e aprovar os números.
+- Nenhuma. O PO aprovou os números; depois achou o cargueiro ainda raro, e a M26 mudou a regra dele.

@@ -26,12 +26,10 @@ type Canhao = { boca: Vector3, mira: Vector3, nave: Naves.Nave?, predio: BasePar
 local Cargueiro = {}
 
 local sorte = Random.new()
-local EQUIPE, OUTRA
+local EQUIPE
 for _, equipe in Equipes do
 	if equipe.atacaCidade then
 		EQUIPE = equipe
-	else
-		OUTRA = equipe
 	end
 end
 local AUTOR: Naves.Autor = { equipe = EQUIPE }
@@ -42,8 +40,8 @@ soCidade.FilterType = Enum.RaycastFilterType.Include
 
 local comecou, termina = 0, 0
 local jogando = false
--- Quantas vezes já veio nesta rodada, e quando foi embora.
-local vieram, foiEm = 0, 0
+-- Quantas vezes já veio nesta rodada.
+local vieram = 0
 -- Quando ele apareceu, ou nil.
 local desde: number? = nil
 local lugar = CFrame.identity
@@ -191,19 +189,16 @@ function Cargueiro.iniciar(cidade: Instance, pasta: Instance)
 		end
 		local agora = workspace:GetServerTimeNow()
 		if not desde then
-			local pontos = Combate.pontos()
-			local atras = pontos[OUTRA.id] - pontos[EQUIPE.id]
 			-- Nunca no meio da batalha das naves-mãe (M24); com o destroço no chão, pode.
 			local mae = estado:GetAttribute("MaeFase")
 			local livre = mae == "" or mae == "Destroco"
-			if livre and Regras.deveVir(Config, atras, agora - comecou, termina - agora, vieram, agora - foiEm) then
+			if livre and Regras.deveVir(Config, agora - comecou, termina - agora, vieram) then
 				aparecer(agora)
 			end
 			return
 		end
 		local fase, t = Regras.fase(Config, agora - desde)
 		if not fase then
-			foiEm = agora
 			sumir()
 			return
 		end
