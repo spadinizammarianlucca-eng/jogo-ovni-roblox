@@ -8,6 +8,7 @@ local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local StarterPlayer = game:GetService("StarterPlayer")
 
 local Classes = require(ReplicatedStorage.Shared.Config.Classes)
+local ConfigCargueiro = require(ReplicatedStorage.Shared.Config.Cargueiro)
 local ConfigDefesa = require(ReplicatedStorage.Shared.Config.Defesa)
 local ConfigEquipes = require(ReplicatedStorage.Shared.Config.Equipes)
 local ConfigNavesMae = require(ReplicatedStorage.Shared.Config.NavesMae)
@@ -37,6 +38,7 @@ function Entrada.iniciar(pontos: { [string]: { Vector3 } }): () -> ()
 	Modelo.criar().Parent = StarterPlayer
 	Modelo.carregarTodos(Classes)
 	Modelo.carregarTodos(ConfigNavesMae.modelos)
+	Modelo.carregarTodos(ConfigCargueiro.modelos)
 
 	-- O Roblox põe em todo personagem um script chamado Health, que recupera vida sozinho.
 	-- Um script vazio com o mesmo nome fica no lugar dele: quem cuida da vida é o módulo Vida.

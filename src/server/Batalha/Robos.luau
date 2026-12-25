@@ -144,7 +144,7 @@ local function criar(equipe: any)
 	montar(equipe, sortearClasse(equipe), CFrame.lookAt(ponto, Vector3.new(0, ponto.Y, 0)))
 end
 
--- Uma navezinha do cargueiro (M23). enxame: a parte "enxame" de Config/Cargueiro.
+-- Uma navezinha de um cargueiro ou de uma nave-mãe. enxame: a parte "enxame" da Config, mais a classe.
 function Robos.soltar(equipe: any, enxame: any, lugar: CFrame)
 	montar(equipe, RegrasClasses.porId(Classes, enxame.classe), lugar, enxame)
 end

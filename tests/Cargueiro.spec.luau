@@ -1,7 +1,9 @@
 local Classes = require("../src/shared/Config/Classes")
 local Config = require("../src/shared/Config/Cargueiro")
 local ConfigInvasao = require("../src/shared/Config/Invasao")
+local ConfigNavesMae = require("../src/shared/Config/NavesMae")
 local Equipes = require("../src/shared/Config/Equipes")
+local Modelos = require("../src/shared/Config/Modelos")
 local Regras = require("../src/shared/Batalha/Cargueiro")
 local RegrasClasses = require("../src/shared/Classes/Regras")
 
@@ -27,12 +29,26 @@ return function(esperar)
 		esperar(not Regras.validar(semFase), "sem fases")
 	end
 
-	casos["cargueiro: usa três canhões e classes dos invasores"] = function()
-		esperar(#Config.canhoes == 3, "três canhões")
-		for _, id in { Config.classe, Config.enxame.classe } do
-			local classe = RegrasClasses.porId(Classes, id)
-			esperar(classe ~= nil and RegrasClasses.equipeDe(Equipes, classe).atacaCidade, id)
+	casos["cargueiro: cada equipe tem o seu, com modelo e navezinhas"] = function()
+		local carregados = {}
+		for _, lista in { Classes :: any, Config.modelos, ConfigNavesMae.modelos } do
+			for _, modelo in lista do
+				esperar(not carregados[modelo.id], `modelo repetido: {modelo.id}`)
+				carregados[modelo.id] = true
+			end
 		end
+		for _, equipe in Equipes do
+			local nave = Config.naves[equipe.id]
+			esperar(nave ~= nil and #nave.canhoes == 3 and #nave.portoes == 2, equipe.id)
+			esperar(carregados[nave.modelo] ~= nil, `ninguém carrega o modelo {nave.modelo}`)
+			esperar(Modelos[nave.modelo] ~= nil, `falta o modelo {nave.modelo}`)
+			local enxame = RegrasClasses.porId(Classes, nave.enxame)
+			esperar(enxame.id == nave.enxame, `enxame de {equipe.id}`)
+			esperar(RegrasClasses.equipeDe(Equipes, enxame) == equipe, `enxame de {equipe.id}`)
+		end
+		local semCanhao = table.clone(Config) :: any
+		semCanhao.naves = { Terra = { escala = 6, canhoes = {}, portoes = Config.naves.Terra.portoes } }
+		esperar(not Regras.validar(semCanhao), "nave sem canhões")
 	end
 
 	casos["cargueiro: vem pelo relógio, e só com tempo de ir embora"] = function()

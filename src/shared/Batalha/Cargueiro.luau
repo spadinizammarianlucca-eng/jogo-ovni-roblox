@@ -1,5 +1,5 @@
 --!strict
--- Contas do cargueiro dos invasores (M23). Módulo PURO: sem APIs do Roblox, testado com Lune.
+-- Contas dos cargueiros (M23, M27). Módulo PURO: sem APIs do Roblox, testado com Lune.
 
 export type Vetor = { x: number, y: number, z: number }
 
@@ -33,8 +33,13 @@ function Cargueiro.validar(config: any): (boolean, string?)
 		end
 	end
 	for campo, valor in config.enxame do
-		if campo ~= "classe" and not positivo(valor) then
+		if not positivo(valor) then
 			return false, `enxame.{campo} deve ser um número positivo`
+		end
+	end
+	for id, nave in config.naves do
+		if not positivo(nave.escala) or #nave.canhoes ~= 3 or #nave.portoes ~= 2 then
+			return false, `naves.{id} está incompleta`
 		end
 	end
 	for _, nome in { "Chegando", "Canhoes", "Portoes", "Partindo" } do
