@@ -3,7 +3,7 @@
 - **Issue:** #56
 - **Branch:** `m24-naves-mae`
 - **PR:** #57 (`Closes #56`)
-- **Status:** Pronta, aguardando a aprovação do PO
+- **Status:** Concluída (aprovada pelo PO em 2026-12-25)
 
 ## Resultado
 - Quando uma equipe está perdendo por bastante, a nave-mãe dela chega por warp e atira nos inimigos. Depois chega a da outra equipe, a primeira liga um escudo, saem navezinhas e vem o laser gigante.
@@ -31,4 +31,4 @@ Com o Encouraçado o computador estava ocupado com outros programas: entre 21 e 
 - Celular, controle e jogo publicado.
 
 ## Pendências
-- PO jogar e aprovar os números.
+- Nenhuma. O PO aprovou os números.
