@@ -138,13 +138,13 @@ Cada equipe tem o seu, e os dois chegam juntos, um de cada lado da cidade.
 - **Chegada (4 s):** chegam por warp e param no alto, virados para o centro da cidade. O dos invasores é o OVNI Cargueiro, 8 vezes maior; o da Terra é o Transportador, nave nova. As duas equipes recebem um aviso, e uma placa na tela mostra onde está cada um.
 - **Canhões (14 s):** junta energia por 1,5 segundo e liga 3 lasers contínuos. No dos invasores, o do meio ataca prédios e os dos lados preferem naves da Terra. No da Terra, os três só atacam invasores e nunca estragam a cidade. Cada laser escolhe uma nave diferente. A mira anda a 50 studs por segundo: quem se mexe escapa. Cada laser tira 40 de vida por segundo de uma nave e 60 de um prédio.
 - **Portões (10 s):** abrem em cima, e de cada cargueiro saem 10 navezinhas (Vigia nos invasores e Guardião na Terra, com 45% do tamanho e 30 de vida). Elas atacam as naves inimigas, e as dos invasores também os prédios, com um quarto da força de uma nave do computador. Derrubar uma vale 10 pontos, e ela não solta pedaços nem volta.
-- **Partida (4 s):** vai embora por warp. As navezinhas ficam até serem derrubadas ou até a rodada acabar.
+- **Partida (4 s):** vai embora por warp. As navezinhas ficam até serem derrubadas, até os próximos cargueiros chegarem ou até a rodada acabar.
 - Os cargueiros não podem ser derrubados, e as naves passam por eles. O que eles e os enxames derrubam dá pontos só para a equipe.
 
 ## A batalha das naves-mãe (M24)
 Ideia do PO. Números em `src/shared/Config/NavesMae.luau` (aprovados pelo PO).
 
-- **Quando vem:** com a União da Terra 30 pontos atrás, ou os invasores 80 (porque o cargueiro já os ajuda). Depois dos primeiros 20 segundos e faltando pelo menos 52 para a rodada acabar. No máximo uma vez por rodada, e nunca junto com o cargueiro.
+- **Quando vem:** com a União da Terra 30 pontos atrás, ou os invasores 80 (porque o cargueiro já os ajuda). Depois dos primeiros 21 segundos (aos 20 é a vez dos cargueiros) e faltando pelo menos 52 para a rodada acabar. No máximo uma vez por rodada, e nunca junto com o cargueiro.
 - **Chegada (4 s):** a nave-mãe da equipe que está perdendo chega por warp. A da Terra é o Encouraçado; a dos invasores é o OVNI Nave-Mãe, 10 vezes maior.
 - **Proteção (10 s):** 3 torres atiram, cada uma numa nave inimiga diferente, uma vez por segundo. Cada tiro tira 15 de vida; quem voa rápido escapa mais. A dos invasores atira em prédios quando não vê naves (40 de dano). As torres continuam atirando até o laser.
 - **A rival (4 s):** a nave-mãe da outra equipe chega do outro lado da cidade, e a primeira liga um escudo.

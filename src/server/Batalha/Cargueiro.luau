@@ -78,6 +78,7 @@ end
 
 local function aparecer(agora: number)
 	vieram += 1
+	Robos.recolher()
 	desde = agora
 	danoEm, avisoEm, soltas = 0, 0, 0
 	local angulo = sorte:NextNumber(0, 2 * math.pi)

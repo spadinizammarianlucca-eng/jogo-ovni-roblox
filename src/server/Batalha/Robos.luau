@@ -149,6 +149,17 @@ function Robos.soltar(equipe: any, enxame: any, lugar: CFrame)
 	montar(equipe, RegrasClasses.porId(Classes, enxame.classe), lugar, enxame)
 end
 
+-- As navezinhas que sobraram vão embora: sem isto elas se juntam e o jogo fica lento (M27).
+function Robos.recolher()
+	for n = #robos, 1, -1 do
+		local robo = robos[n]
+		if robo.enxame then
+			table.remove(robos, n)
+			robo.personagem:Destroy()
+		end
+	end
+end
+
 -- Deixa cada equipe do tamanho certo. Quando entra um jogador, sai uma nave do computador.
 local function completar()
 	local jogadores, dela = {}, {}
