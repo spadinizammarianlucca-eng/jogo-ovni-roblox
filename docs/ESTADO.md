@@ -1,15 +1,27 @@
 # Estado do projeto
 
 ## Agora
-- **Missão atual:** M26 — Cargueiro a cada 55 segundos (#60)
-- **Branch:** `m26-cargueiro-a-cada-55-segundos`
-- **Situação:** pronta e testada no Studio; PR #61 aguardando a aprovação do PO
-- **Próxima missão:** M27 — missões, compra e desbloqueio de naves (proposta de preços feita ao PO)
+- **Missão atual:** M27 — Cargueiro da União da Terra (#62)
+- **Branch:** `m27-cargueiro-da-terra`
+- **Situação:** pronta e testada no Studio; PR #63 aguardando a aprovação do PO
+- **Próxima missão:** M28 — missões, compra e desbloqueio de naves (proposta de preços feita ao PO)
 - **Bloqueios:** nenhum
 - **Decisões pendentes:** PR #13
 
 ## Checkpoints
 <!-- Mais recente no topo. Formato: data — missão — o que mudou — testado/não testado — próximo passo -->
+
+### 2026-12-26 — M27 pronta para aprovação
+- As 3 malhas do Transportador foram enviadas com a permissão do PO e estão no jogo.
+- Os cargueiros vêm 3 vezes por rodada; as navezinhas que sobram somem quando os próximos chegam.
+- **Testado / não testado:** ver docs/missoes/M27-cargueiro-da-terra.md.
+- **Próximo passo:** PO jogar e aprovar o PR.
+
+### 2026-12-25 — M27: a batalha dos cargueiros funciona
+- M26 aprovada e juntada (PR #61).
+- Nave nova desenhada no Blender: o Transportador (`arte/cargueiro_terra.py`). Os cargueiros das duas equipes chegam juntos.
+- **Testado / não testado:** ver docs/missoes/M27-cargueiro-da-terra.md. Um teste do Lune falha até o modelo ser enviado.
+- **Próximo passo:** PO permitir o envio do modelo; testar com ele e abrir o PR.
 
 ### 2026-12-25 — M26 pronta para aprovação
 - M25 aprovada e juntada (PR #59).
